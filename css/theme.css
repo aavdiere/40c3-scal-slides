@@ -1,0 +1,649 @@
+/* SCal 40C3 talk: theme for reveal.js
+   Converted from the Claude Slides artifact deck.css (40C3 "Model Citizens" style guide). */
+
+@font-face { font-family: 'Jersey 10'; src: url('../assets/fonts/Jersey10-latin-ext.woff2') format('woff2'); font-weight: 400;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jersey 10'; src: url('../assets/fonts/Jersey10-latin.woff2') format('woff2'); font-weight: 400;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Hack'; src: url('../assets/fonts/Hack-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Hack Bold'; src: url('../assets/fonts/Hack-Bold.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Fira Sans Packetry'; src: url('../assets/fonts/FiraSans-Packetry.woff') format('woff'); font-weight: 400; }   /* ASCII subset */
+/* only Ω and µ, drawn on Jersey 10's pixel grid, because Jersey 10 doesn't have them */
+@font-face { font-family: 'Pixel Omega'; src: url('../assets/fonts/PixelOmega.woff?v=2') format('woff'); font-weight: 400; }
+
+/* 40C3 “Model Citizens” style guide: key colours 0, A, B; Jersey 10 headings; Hack body */
+:root {
+  --c0: #75B54B;   /* key green */
+  --cA: #DFEED5;   /* key light */
+  --cB: #031202;   /* key dark */
+  --c4: #EB5D9D;   /* pink, sub-colour */
+  --c8: #7EAE83;   /* sage, sub-colour */
+  --c9: #3B5831;   /* forest, sub-colour */
+  --body-dark: #C3D6B8;
+  --head: 'Jersey 10', 'Pixel Omega', 'Courier New', monospace;
+  --mono: 'Hack', 'Courier New', monospace;
+  --mono-bold: 'Hack Bold', 'Courier New', monospace;
+}
+
+.reveal .slides > section {
+  background: var(--cB);
+  color: var(--cA);
+  font-family: var(--mono);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  }
+
+.reveal .slides > section.light { background: var(--cA); color: var(--cB); }
+.reveal .slides > section.accent { background: var(--c0); color: var(--cB); }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; color: var(--c0); }
+h1 { font-size: 160px; line-height: 0.95; letter-spacing: 2px; }
+h2 { font-size: 96px; line-height: 1; letter-spacing: 2px; }
+h3 { font-size: 44px; line-height: 1.1; letter-spacing: 1px; }
+.light h1, .light h2, .light h3, .accent h1, .accent h2, .accent h3 { color: var(--cB); }
+
+p { margin: 0; font-size: 28px; line-height: 1.45; color: var(--body-dark); }
+.light p, .accent p { color: var(--cB); }
+b { font-family: var(--mono-bold); font-weight: 400; }
+
+/* “A LOUD HEADER!” — boxed Jersey label */
+.eyebrow {
+  align-self: flex-start;
+  font-family: var(--head);
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--c0);
+  color: var(--cB);
+  padding: 4px 18px 6px;
+  margin-bottom: 32px;
+}
+.light .eyebrow { background: var(--cB); color: var(--cA); }
+.accent .eyebrow { background: var(--cB); color: var(--c0); }
+
+.lede { font-size: 40px; line-height: 1.35; color: var(--cA); margin-top: 48px; max-width: 1560px; }
+.light .lede, .accent .lede { color: var(--cB); }
+
+.hl { color: var(--c0); font-family: var(--mono-bold); font-weight: 400; }
+.light .hl { color: var(--c9); }
+.accent .hl { color: var(--cB); text-decoration: underline; }
+.cy { color: var(--c4); }
+
+ul.pts { margin: 48px 0 0; padding-left: 40px; font-size: 28px; line-height: 1.45; color: var(--body-dark); }
+ul.pts li { margin-bottom: 20px; }
+.light ul.pts { color: var(--cB); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; align-items: start; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 56px; align-items: start; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-top: 56px; align-items: start; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 48px; align-items: center; flex: 1; }
+
+/* Infobox 0: outlined; Infobox 1 (.cyan): filled forest with sage title bar */
+.card { border: 3px solid var(--c0); background: var(--cB); padding: 0 0 32px; }
+.card h3 {
+  background: var(--c0);
+  color: var(--cB);
+  padding: 8px 28px 10px;
+  margin-bottom: 24px;
+}
+.card p { font-size: 24px; line-height: 1.5; padding: 0 28px; }
+.card.cyan { background: var(--c9); border-color: var(--c8); }
+.card.cyan h3 { background: var(--c8); color: var(--cB); }
+.card.cyan p { color: var(--cA); }
+.card.cyan .hl { color: var(--cA); text-decoration: underline; }
+.light .card { background: var(--cA); border-color: var(--cB); }
+.light .card h3 { background: var(--cB); color: var(--cA); }
+.light .card p { color: var(--cB); }
+.light .card.cyan { background: #CCE2BE; border-color: var(--c9); }
+.light .card.cyan h3 { background: var(--c9); color: var(--cA); }
+.light .card.cyan .hl { color: var(--cB); }
+
+.big { font-family: var(--head); font-size: 140px; line-height: 1; color: var(--c0); padding: 24px 28px 0; }
+.light .big { color: var(--c9); }
+.card.cyan .big { color: var(--cA); }
+.cap { font-size: 24px; margin-top: 12px; }
+
+.ph {
+  border: 3px dashed var(--c9);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+.light .ph { border-color: var(--c9); }
+.ph p { font-size: 24px; text-align: center; color: var(--c8); }
+.light .ph p { color: var(--c9); }
+
+pre.code {
+  font-family: var(--mono);
+  font-size: 24px;
+  line-height: 1.5;
+  background: #0B2208;
+  color: var(--cA);
+  border-left: 8px solid var(--c0);
+  padding: 32px 36px;
+  margin: 0;
+}
+
+table.tbl { font-family: var(--mono); font-size: 24px; color: var(--cA); width: 100%; margin-top: 40px; }
+table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400; text-align: left; }
+.light table.tbl { color: var(--cB); }
+.light table.tbl th { color: var(--c9); }
+
+.plot { background: #FBFDF9; padding: 20px; border: 3px solid var(--c0); }
+.light .plot { border-color: var(--cB); }
+.shot { border: 3px solid var(--c0); }
+
+.logo { position: absolute; right: 128px; top: 104px; width: 92px; height: 120px; object-fit: contain; }
+
+.cover-meta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.cover-meta p { font-size: 28px; }
+.cover-meta .cover-name { color: var(--c0); font-family: var(--mono-bold); font-weight: 400; text-decoration: underline; }
+
+.stack > * + * { margin-top: 24px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.reveal .present .in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* ---- reveal.js integration ---- */
+.reveal-viewport { background: #031202; }
+.reveal { font-family: var(--mono); color: var(--cA); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section {
+  width: 1920px;
+  height: 1080px;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  line-height: normal;
+}
+.reveal .slides > section.light { background: var(--cA); }
+.reveal .slides > section.accent { background: var(--c0); }
+.reveal img { max-width: none; max-height: none; margin: 0; }
+.reveal table { border-collapse: collapse; }
+.reveal table.tbl th, .reveal table.tbl td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--c9); }
+.reveal pre.code { width: auto; box-shadow: none; white-space: pre; }
+
+/* the card padding rule (.card p) would otherwise shrink the big numbers */
+.card p.big { font-size: 140px; line-height: 1; padding: 24px 28px 0; }
+.card p.cap { font-size: 24px; margin-top: 12px; }
+/* equal-height cards, with the .used line at the bottom of its card */
+.cols3.equal { align-items: stretch; }
+.cols3.equal .card { display: flex; flex-direction: column; }
+.cols3.equal .card p.used { margin-top: auto; padding-top: 12px; }
+/* questions in full-width rows, with what was known or guessed on the right */
+.qrows { margin-top: 64px; }
+.qrows > div { display: grid; grid-template-columns: 810px 1fr; align-items: center; min-height: 196px; border-top: 3px solid var(--c9); }
+.qrows h3 { font-size: 80px; }
+.qrows .ref { display: block; margin-top: 8px; font-size: 22px; color: var(--c9); text-decoration: underline; }
+/* four equal-height boxes, each with a product photo under the title bar */
+.cols4.equal { align-items: stretch; }
+.cols4.equal .card h3 { margin-bottom: 0; }
+.cols4.equal .pic { background: var(--cA); height: 320px; padding: 16px; box-sizing: border-box; margin-bottom: 24px; }
+.cols4.equal .pic img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; mix-blend-mode: multiply; }
+
+/* iteration 2 slide: exploded view with leader lines to its labels, and a photo */
+.exploded { position: relative; height: 700px; margin-top: 24px; flex: none; }
+.exploded > * { position: absolute; margin: 0; }
+.exploded > div { width: 460px; }
+.exploded p { font-size: 24px; margin-top: 8px; }
+.exploded .parts { left: 480px; top: 0; height: 700px; }
+.exploded .photo { left: 1120px; top: 216px; width: 544px; height: 484px; object-fit: cover; }
+.exploded svg { inset: 0; width: 100%; height: 100%; }
+.exploded path { fill: none; stroke: var(--c0); stroke-width: 3; }
+.exploded circle { fill: var(--c0); stroke: var(--cB); stroke-width: 3; }
+/* pogo pin slide: dim the slide, light up the pins, put the disclaimer over the photo */
+.exploded > .pogo { inset: 0; width: auto; }
+.pogo::before { content: ''; position: absolute; inset: -400px; background: rgb(3 18 2 / 0.65); }
+.pogo > * { position: absolute; margin: 0; }
+.exploded .pogo path { stroke: var(--c4); stroke-width: 4; }
+.pogo .disclaimer { left: 1120px; top: 216px; width: 544px; height: 484px; box-sizing: border-box; padding: 28px 36px; background: var(--cA); border: 6px solid var(--c4); }
+.pogo .disclaimer h3 { font-size: 64px; color: var(--cB); }
+.pogo .disclaimer p { font-size: 32px; margin-top: 12px; color: var(--cB); }
+.pogo .disclaimer p.by { font-size: 26px; margin-top: 24px; color: var(--c9); }
+
+/* heater slide: three equal-height pictures, each with its text below; the plot is wider */
+.cols3.heatfigs { grid-template-columns: 1fr 1fr 1.5fr; }
+.heatfigs :is(img, svg) { display: flex; width: 100%; height: 400px; margin: 0 0 28px; box-sizing: border-box; }
+.heatfigs img { object-fit: contain; }
+.heatfigs div:first-child > img { object-fit: cover; }
+.heatplot text { fill: var(--body-dark); font-family: var(--mono); font-size: 20px; }
+.heatplot text.hl2 { fill: var(--cA); stroke: var(--cB); stroke-width: 6; paint-order: stroke; font-family: var(--mono-bold); }
+.heatplot .hg { stroke: var(--c9); stroke-width: 1; opacity: .6; }
+.heatplot .hr { fill: none; stroke: var(--c9); stroke-width: 2; stroke-linejoin: round; }
+.heatplot .hr.hi { stroke: var(--c0); stroke-width: 4; }
+.heatrc :is(path, circle, rect) { fill: none; stroke: var(--cA); stroke-width: 3; }
+.heatrc .node { fill: var(--cA); }
+
+/* Student heater control: warm-up plot beside the findings */
+.studentfig { display: grid; grid-template-columns: 980px 1fr; gap: 72px; margin-top: 48px; align-items: start; }
+.studentfig svg { display: block; overflow: visible; width: 100%; height: auto; margin-bottom: 24px; }
+.studentfig h3 { margin-bottom: 8px; }
+.studentfig p + h3 { margin-top: 32px; }
+.studentfig .heatplot text { fill: var(--cB); font-size: 24px; }
+.studentfig .heatplot .hr { stroke: var(--cB); stroke-width: 5; }
+.studentfig .heatplot .hr.dig { stroke: var(--c0); }
+.studentfig .heatplot :is(.an, .dig):is(text) { font-family: var(--mono-bold); }
+.studentfig .heatplot text.dig { fill: var(--c9); }
+.studentfig .set { stroke: var(--cB); stroke-width: 2; stroke-dasharray: 10 8; }
+
+/* setup slide: cards stacked with the title bar on the left, next to a full-height 3:4 portrait photo */
+.rows { display: grid; gap: 24px; margin-top: 48px; }
+.rows .card { display: grid; grid-template-columns: 250px 1fr; align-items: center; padding: 0; }
+.rows .card h3 { align-self: stretch; display: flex; align-items: center; margin: 0; }
+.rows .card p { padding: 20px 28px; }
+/* USB sniffer setup: line drawings of the devices joined by a dashed USB cable; .hot is the sniffer */
+.usbfig { margin-top: 40px; }
+.usbfig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.usbfig text { font-family: var(--mono); font-size: 24px; fill: var(--body-dark); }
+.usbfig text.name { font-family: var(--head); font-size: 44px; letter-spacing: 1px; fill: var(--c0); }
+.usbfig .dev { fill: var(--cB); stroke: var(--c0); stroke-width: 4; }
+.usbfig .thin { fill: none; stroke: var(--c8); stroke-width: 3; }
+.usbfig .trace { fill: none; stroke: var(--cA); stroke-width: 4; }
+.usbfig .led { fill: var(--c0); }
+.usbfig .cable { fill: none; stroke: var(--c0); stroke-width: 6; stroke-dasharray: 18 12; }
+.usbfig .hot { stroke: var(--c4); }
+.usbfig text.name.hot { fill: var(--c4); stroke: none; }
+.reveal .tallpic { position: absolute; top: 0; right: 0; width: 810px; height: 1080px; box-sizing: border-box; object-fit: cover; }
+/* die photo: whole die first, then zoom to SCal's bond pads, the 248x294 px at (733, 290) in the 1272x1906 photo.
+   That part is wider than the die, so the frame widens along with the zoom.
+   Then the circuit between the pads, turned 90° clockwise. The origin is the centre of that circuit. */
+.reveal .diezoom { width: 721px; overflow: hidden; transition: width 1200ms ease-in-out; }
+.reveal .diezoom img { display: block; width: 721px; height: 1080px; max-width: none; max-height: none; margin: 0; transform-origin: 483.8px 247.9px; transition: transform 1200ms ease-in-out; }
+.reveal .diezoom:has(.fragment.visible) { width: 911px; }
+.reveal .diezoom:has(.fragment.visible) img { transform: translate(-40px, 294px) rotate(0deg) scale(6.481); }
+.reveal .diezoom:has(.core.visible) img { transform: translate(-28px, 292px) rotate(90deg) scale(10.3); }
+.diezoom svg { position: absolute; left: 0; top: 0; width: 911px; height: 1080px; opacity: 0; }
+.diezoom:has(.core.visible) svg { opacity: 1; transition: opacity 400ms 1100ms; }
+.diezoom svg :is(rect, path) { fill: none; stroke: var(--c4); stroke-width: 3; }
+.diezoom svg text { fill: #fff; font-family: var(--mono-bold); font-size: 28px; }
+.diezoom svg text.port { fill: var(--c4); }
+
+/* patents slide: the SOLT drawing under the table, the line drawing next to it */
+.patfigs { display: grid; grid-template-columns: 780px 1fr; gap: 56px; margin-top: 24px; align-items: end; }
+.patfigs table.tbl { margin: 0 0 20px; }
+.patfigs figure { margin: 0; }
+.patfigs figcaption { font-size: 24px; line-height: 1.4; margin-bottom: 6px; color: var(--cB); }
+.patfigs img { display: block; width: 100%; box-sizing: border-box; padding: 12px; object-fit: contain; background: #fff; border: 3px solid var(--cB); }
+
+.reveal .progress { color: var(--c0); }
+
+/* Impedance slide: interactive line diagram */
+.zdiag { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.zdiag svg { width: 100%; height: auto; display: block; overflow: visible; }
+.zdiag .zline { fill: none; stroke: var(--cA); stroke-width: 3; }
+.zdiag .zthick { stroke-width: 7; }
+.zdiag .zfill { fill: var(--cA); }
+.zdiag .zwire { stroke-width: 4; }
+.zdiag .zdot { fill: var(--c0); }
+.zdiag .zeq { fill: none; stroke: var(--c0); stroke-width: 3; stroke-dasharray: 8 6; }
+.zdiag .zzero { stroke: var(--c9); stroke-width: 2; stroke-dasharray: 6 6; }
+.zdiag .zguide { stroke: var(--c9); stroke-width: 2; stroke-dasharray: 2 6; }
+.zdiag .zwave { fill: none; stroke: var(--c0); stroke-width: 4; stroke-linejoin: round; }
+.zdiag .zlab { fill: var(--body-dark); font-family: 'Hack', monospace; font-size: 22px; }
+.zdiag .zsmall { font-size: 18px; }
+.zdiag .zacc { fill: var(--c0); color: var(--c0); }
+.zdiag .zsrc { cursor: pointer; }
+.zdiag .zsrc .zbody { fill: var(--cB); stroke: var(--cA); stroke-width: 3; transition: stroke .15s, filter .15s; }
+.zdiag .zsrc:hover .zbody { stroke: var(--c0); filter: drop-shadow(0 0 10px var(--c0)); }
+.zdiag .zctl { display: flex; align-items: center; gap: 40px; font-family: 'Hack', monospace; font-size: 28px; color: var(--body-dark); }
+.zdiag .zctl label { display: flex; align-items: center; gap: 16px; }
+.zdiag .zctl input[type=range] { accent-color: var(--c0); width: 560px; }
+.zdiag .zctl2 { font-size: 22px; opacity: .75; }
+.zdiag .zctl2 input[type=range] { width: 520px; }
+.zdiag .zctl span { white-space: nowrap; }
+.zdiag .zctl { gap: 32px; font-size: 26px; }
+.zdiag .zctl input[type=range] { width: 480px; }
+.zdiag .zctl label { white-space: nowrap; }
+.zdiag .zpink { fill: var(--c4); }
+/* resistors being changed: pink at once, then a slow fade back when the script drops .zhot */
+.zdiag :is([data-z="rout"], [data-z="rin"]) { transition: stroke 1.2s ease-out; }
+.zdiag :is([data-z="routlab"], [data-z="rinlab"]) { transition: fill 1.2s ease-out; }
+.zdiag :is([data-z="rout"], [data-z="rin"]).zhot { stroke: var(--c4); transition: none; }
+.zdiag :is([data-z="routlab"], [data-z="rinlab"]).zhot { fill: var(--c4); transition: none; }
+.zdiag { gap: 6px; margin-top: 12px; }
+.zdiag .zshield { fill: none; stroke: var(--c8); stroke-width: 3; }
+.zdiag .zret { fill: none; stroke: var(--c4); stroke-width: 3; }
+.zdiag .zbig { font-size: 34px; font-weight: 700; }
+/* pin the diagram so it sits in exactly the same place on every slide that uses it */
+.reveal .slides > section .zdiag { position: absolute; top: 418px; left: 128px; right: 128px; margin: 0; }
+/* telegraph slide portraits */
+.portraits { display: flex; gap: 28px; align-items: flex-start; }
+.portraits figure { margin: 0; flex: 1; }
+.portraits img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 3px solid var(--c0); display: block; }
+.portraits figcaption { font-size: 22px; line-height: 1.35; margin-top: 12px; color: var(--body-dark); }
+.reveal .slides > section .credit { position: absolute; left: 128px; bottom: 36px; font-size: 18px; color: var(--c9); }
+/* diagram slides driven by the MIDI controller: keep the f/λ readout, hide the sliders */
+.zdiag[data-sliders="off"] .zctl label, .zdiag[data-sliders="off"] .zctl2 { display: none; }
+.zdiag .zbubble { fill: var(--cB); stroke: var(--cA); stroke-width: 3; }
+.zdiag .zbubtext { fill: var(--cA); font-family: 'Hack', monospace; font-size: 26px; font-weight: 700; }
+.zdiag .zletter { font-size: 40px; }
+
+/* LC matching example: circuit and reflection curve */
+.lcfig { margin-top: 48px; }
+.lcfig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.lcfig text { fill: var(--body-dark); font-family: var(--mono); font-size: 24px; }
+.lcfig .lcval { fill: var(--cA); font-family: var(--mono-bold); }
+.lcfig .lcline { fill: none; stroke: var(--cA); stroke-width: 4; }
+.lcfig .lcnode { fill: var(--cA); }
+.lcfig .lcdot { fill: var(--c0); }
+.lcfig .lcgrid { stroke: var(--c9); stroke-width: 2; }
+.lcfig .lccurve { fill: none; stroke: var(--c0); stroke-width: 5; stroke-linejoin: round; }
+.lcfig .lcmark { fill: var(--c4); stroke: var(--cB); stroke-width: 3; }
+.lcfig .lcbox { fill: none; stroke: var(--c4); stroke-width: 3; }
+/* switches: dashed outline, contacts and the selected position */
+.lcfig .lcswitch { fill: none; stroke: var(--c8); stroke-width: 3; stroke-dasharray: 10 6; }
+.lcfig .lcterm circle { fill: var(--cB); stroke: var(--cA); stroke-width: 4; }
+.lcfig .lcarm { fill: none; stroke: var(--c0); stroke-width: 5; stroke-linecap: round; }
+
+/* ECal state bits and switch topology: one colour per field; the last click marks the opens and shorts */
+.statefig { --b5: var(--c4); --b4: #F6B8D3; --pb: var(--c8); --pa: var(--c0); }
+.statefig i { font-style: normal; transition: color 200ms; }
+.reveal .statefig table.tbl .dec { text-align: right; padding-right: 72px; }
+.statefig td.dec { color: var(--body-dark); }
+.statefig td.bin { font-family: var(--mono-bold); }
+.statefig td.bin > i + i { margin-left: 12px; }
+.statefig .bitkey { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+.statefig .bitkey text { font-family: var(--mono); font-size: 24px; }
+.statefig .bitkey path { fill: none; stroke-width: 3; }
+.statefig .bitkey .b5 { --bit: var(--b5); }
+.statefig .bitkey .b4 { --bit: var(--b4); }
+.statefig .bitkey .pb { --bit: var(--pb); }
+.statefig .bitkey .pa { --bit: var(--pa); }
+.statefig .bitkey g text { fill: var(--bit); }
+.statefig .bitkey g path { stroke: var(--bit); }
+.statefig:has(.bitkey.visible) i.b5 { color: var(--b5); }
+.statefig:has(.bitkey.visible) i.b4 { color: var(--b4); }
+.statefig:has(.bitkey.visible) i.pb { color: var(--pb); }
+.statefig:has(.bitkey.visible) i.pa { color: var(--pa); }
+.statefig text .b5, .statefig text.b5 { fill: var(--b5); }
+.statefig text .b4, .statefig text.b4 { fill: var(--b4); }
+.statefig text.pa, .statefig .pa text { fill: var(--pa); }
+.statefig .lcswitch.b5 { stroke: var(--b5); }
+.statefig .lcswitch.b4 { stroke: var(--b4); }
+.statefig .lcswitch.pa { stroke: var(--pa); }
+.statefig .lcarm { stroke: var(--cA); }
+.statefig .chip rect { fill: none; }
+.statefig:has(.concl.visible) .chip rect { fill: var(--c0); }
+.statefig:has(.concl.visible) .chip text { fill: var(--cB); }
+.statefig .lcarm.fragment { transition: none; }
+.statefig tr.fragment td { transition: background-color 200ms; }
+.statefig tr.current-fragment td { background: color-mix(in srgb, var(--c9) 50%, var(--cB)); }
+/* fade the bits that do not matter for the state being shown, in the table and in the arrows below it */
+.statefig td.bin i, .statefig .bitkey g { transition: opacity 200ms, color 200ms; }
+.statefig table:has(tr.current-fragment) tr:not(.current-fragment) :is(.b5, .b4, .pb, .pa),
+.statefig:has(.use-a.current-fragment, .use-ab.current-fragment) :is(td.bin .b5, td.bin .b4, .bitkey .b5, .bitkey .b4),
+.statefig:has(.use-a.current-fragment, .use-line.current-fragment) :is(td.bin .pb, .bitkey .pb) { opacity: 0.25; }
+.statefig .concl { position: absolute; left: 80px; bottom: 16px; font-size: 36px; line-height: 1.35; }
+
+/* VNA block diagram (on top of .lcfig): green = sent wave, pink = what comes back or through */
+.vnafig .vbox { fill: none; stroke: var(--c0); stroke-width: 4; }
+.vnafig .vname { fill: var(--c0); font-family: var(--head); font-size: 56px; }
+.lcfig .vwave { font-family: var(--mono-bold); font-size: 32px; }
+.vnafig .vratio { fill: var(--cA); font-family: var(--mono-bold); font-size: 44px; }
+.lcfig .lcline.vg { stroke: var(--c0); }
+.lcfig .lcline.vp { stroke: var(--c4); }
+.lcfig text.vg, .lcfig tspan.vg { fill: var(--c0); }
+.lcfig text.vp, .lcfig tspan.vp { fill: var(--c4); }
+
+/* Interconnect build-up: VNA front-end next to a Smith chart, pinned so both slides line up */
+.reveal .slides > section .errfig { position: absolute; top: 430px; left: 128px; right: 128px; display: grid; grid-template-columns: 1040px 540px; justify-content: space-between; }
+.errfig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.errfig .stack { margin-top: 28px; }
+.errfig text { fill: var(--body-dark); font-family: var(--mono); font-size: 24px; }
+.errfig .lcval { fill: var(--cA); font-family: var(--mono-bold); }
+.errfig .lcline { fill: none; stroke: var(--cA); stroke-width: 4; }
+.errfig .lcdot { fill: var(--c0); }
+.errfig .vbox { fill: none; stroke: var(--c0); stroke-width: 4; }
+.errfig .vname { fill: var(--c0); font-family: var(--head); font-size: 56px; }
+.errfig .vwave { font-family: var(--mono-bold); font-size: 32px; }
+.errfig .lcline.vg { stroke: var(--c0); }
+.errfig .lcline.vp { stroke: var(--c4); }
+.errfig text.vg { fill: var(--c0); }
+.errfig text.vp { fill: var(--c4); }
+.errfig .vbad { fill: var(--c9); fill-opacity: .6; stroke: var(--c8); stroke-width: 4; }   /* unwanted elements */
+.errfig .sgrid * { fill: none; stroke: var(--c9); stroke-width: 2; }
+.errfig .srim { fill: none; stroke: var(--c8); stroke-width: 4; }
+.errfig .strail { fill: none; stroke: var(--c4); stroke-width: 4; stroke-linejoin: round; }
+.errfig .sdot { fill: var(--c4); }
+.errfig .lcnode { fill: var(--cA); }
+.errfig .strueline { stroke: var(--c0); stroke-width: 3; opacity: .7; }
+/* Smith slide: text, circuit and frequency slider; the chart stays where the next slides have it */
+.errfig .tune { margin-top: -70px; }
+.errfig .tune .stack { margin: 0 0 28px; }
+.errfig .fctl { display: flex; align-items: center; gap: 20px; margin-top: 8px; font-size: 28px; font-family: var(--mono-bold); }
+.errfig .fctl input { width: 960px; accent-color: var(--c9); }
+.errfig .sread { font-size: 32px; }
+.errfig .sname { font-family: var(--head); font-size: 56px; }
+.light .errfig text, .light .errfig .lcnode { fill: var(--cB); }
+.light .errfig .lcline { stroke: var(--cB); }
+/* parts of the matching circuit: --on is set by the tuning script, 0 % plain to 100 % accent */
+.errfig .tune .lcpart .lcline { stroke: color-mix(in srgb, var(--c4) var(--on, 0%), var(--cB)); }
+.errfig .tune .lcpart text { fill: color-mix(in srgb, var(--c4) var(--on, 0%), var(--cB)); }
+.light .errfig .lcdot, .light .errfig .smark { fill: var(--c9); }
+.light .errfig .sgrid * { stroke: var(--c8); }
+.light .errfig .srim { stroke: var(--c9); }
+.light .errfig .slab { paint-order: stroke; stroke: var(--cA); stroke-width: 8px; }
+/* VNA slide: a1, b1 and S11 as arrows (phasors) */
+.vnafig .phrim { fill: none; stroke: var(--c8); stroke-width: 3; }
+.vnafig .phaxis { fill: none; stroke: var(--c9); stroke-width: 2; }
+.vnafig .pharc { fill: none; stroke: var(--cA); stroke-width: 3; }
+.vnafig .phw { fill: var(--cA); }
+
+/* Calibration slide: balance scale */
+.reveal .slides > section .scalefig { position: absolute; top: 270px; left: 128px; right: 128px; }
+.scalefig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.scalefig .brass { fill: var(--c0); stroke: var(--cB); stroke-width: 4; stroke-linejoin: round; }
+.scalefig .pivot, .scalefig .needle { fill: var(--cB); }
+.scalefig .chain { fill: none; stroke: var(--c9); stroke-width: 5; stroke-dasharray: 12 5; }
+.scalefig .sbox { fill: var(--cA); stroke: var(--cB); stroke-width: 4; }
+.scalefig .sbar { fill: var(--cB); }
+.scalefig text { fill: var(--cB); font-family: var(--mono); font-size: 24px; }
+.scalefig .stitle { fill: var(--cA); font-family: var(--head); font-size: 44px; letter-spacing: 1px; }
+.scalefig .weights path { fill: var(--c9); stroke: var(--cB); stroke-width: 4; stroke-linejoin: round; }
+
+/* Project timeline: full width, pinned so that the arrow is in the same place on every timeline slide */
+.reveal .slides > section .tlfig { position: absolute; top: 340px; left: 0; width: 1920px; height: 700px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.tlfig svg { width: 100%; height: 100%; display: block; }
+.tlfig text { text-anchor: middle; font-family: var(--mono); font-size: 24px; fill: var(--body-dark); }
+.tlfig .tlaxis { fill: none; stroke: var(--cA); stroke-width: 5; }
+.tlfig .tlhead { fill: var(--cA); }
+.tlfig .tltick { stroke: var(--c8); stroke-width: 2; }
+.tlfig .tlyear { fill: var(--c8); }
+.tlfig .tlstem { stroke: var(--c9); stroke-width: 2; }
+.tlfig .tltitle { font-family: var(--head); font-size: 40px; letter-spacing: 1px; fill: var(--cA); }
+.tlfig .tlline { font-size: 16px; opacity: 0; }
+/* outline: still to come, green: told already, pink: this stop */
+.tlfig circle { fill: var(--cB); stroke: var(--c0); stroke-width: 4; transition: r .4s; }
+.tlfig .told circle { fill: var(--c0); }
+.tlfig .told .tltitle { fill: var(--c0); }
+.tlfig .now circle { r: 16px; fill: var(--c4); stroke: var(--cA); }
+.tlfig .now .tlstem { stroke: var(--c4); }
+.tlfig .now .tltitle { fill: var(--c4); }
+/* zoomed in: gray out everything but this stop; told stops stay filled, later ones outlined */
+.tlfig { --dim: #5C665A; }
+.tlfig :is(text, path, circle) { transition: fill .4s, stroke .4s, r .4s; }
+.tlfig .focus :is(.tlaxis, .tltick), .tlfig .focus .tlstop:not(.now) circle { stroke: var(--dim); }
+.tlfig .focus :is(.tlhead, .tlyear), .tlfig .focus .tlstop:not(.now) text, .tlfig .focus .told circle { fill: var(--dim); }
+.tlfig .focus .tlstop:not(.now) .tlstem { stroke: #333D31; }
+.tlfig .focus .now .tldate, .tlfig .focus .now .tlline { fill: var(--cA); }
+
+/* AI timeline (#ai-overview): labels like flags on their stems; outline: by hand, filled: with AI */
+.aifig text { text-anchor: start; white-space: pre; }
+.aifig .tlline { font-size: 24px; opacity: 1; }
+.aifig .ai circle { fill: var(--c0); }
+.aifig .hand .tltitle { fill: var(--cA); }
+.aifig .ai .tltitle { fill: var(--c0); }
+.aifig .span { fill: none; stroke: var(--c0); stroke-width: 9; }
+.aifig .got { fill: var(--c0); }
+.aifig .missed { fill: var(--c4); }
+
+/* Iteration 1 results: thin pink (my board) on top of wide forest (Keysight), so both show where they overlap */
+.resfig { width: 100%; height: auto; display: block; margin-top: 24px; overflow: visible; }
+.resfig text { fill: var(--cB); font-family: var(--mono); font-size: 24px; }
+.resfig .rtitle { font-family: var(--head); font-size: 44px; letter-spacing: 1px; }
+.resfig .rgrid, .resfig .rgrid * { fill: none; stroke: var(--c8); stroke-width: 1.5; stroke-opacity: .7; }
+.resfig .rover { fill: var(--c8); fill-opacity: .38; }   /* above the frequency rating of the switches */
+.resfig .rrim { fill: none; stroke: var(--cB); stroke-width: 3; }
+.resfig .rref, .resfig .rmine { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.resfig .rref { stroke: var(--c9); stroke-width: 9; }
+.resfig .rmine { stroke: var(--c4); stroke-width: 4; }
+.nanofig { margin-top: 32px; grid-template-columns: 480px 1fr; gap: 64px; }
+.nanofig img { display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; }
+.nanofig .resfig { margin-top: 0; }
+.nanofig .rexp { fill: none; stroke: #8c8c8c; stroke-width: 4; stroke-dasharray: 12 8; }   /* EM simulation */
+.nanofig .ngrid { stroke: var(--c8); stroke-width: 1.5; }
+.nanofig .ngrid.zero { stroke: var(--cB); stroke-width: 3; }
+
+/* Why 50 Ω: power handling and loss of coax against impedance */
+.coaxfig { width: 100%; height: auto; display: block; margin-top: 24px; overflow: visible; }
+.coaxfig text { fill: var(--body-dark); font-family: var(--mono); font-size: 24px; }
+.coaxfig .cgrid { fill: none; stroke: var(--c9); stroke-width: 1.5; }
+.coaxfig .caxis { fill: none; stroke: var(--c8); stroke-width: 2; }
+.coaxfig .cval path { fill: none; stroke: var(--c8); stroke-width: 2; stroke-dasharray: 6 8; }
+.coaxfig .cval .cnum { font-family: var(--head); font-size: 80px; fill: var(--c0); }
+.coaxfig .cval .cu { font-family: var(--mono-bold); fill: var(--c0); }
+.coaxfig .cmid path { stroke: var(--cA); stroke-width: 3; stroke-dasharray: none; }
+.coaxfig .cmid text, .coaxfig .cmid .cnum, .coaxfig .cnote { fill: var(--cA); }
+.coaxfig use { fill: none; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.coaxfig use.cpower { stroke: var(--c0); }
+.coaxfig use.closs { stroke: var(--c4); }
+.coaxfig circle { stroke: var(--cB); stroke-width: 3; }
+.coaxfig circle.cpower { fill: var(--c0); }
+.coaxfig circle.closs { fill: var(--c4); }
+/* one impedance at a time: 30 Ω, then 77 Ω, then 50 Ω; the curves only light up near the marker */
+.coaxfig .cdim { opacity: 0.2; }
+.coaxfig :is(.at30, .at77, .at50) { transition: opacity 300ms; }
+section:not(:has(.to77.visible)) > .coaxfig :is(.at77, .at50),
+section:has(.to77.visible):not(:has(.to50.visible)) > .coaxfig :is(.at30, .at50),
+section:has(.to50.visible) > .coaxfig :is(.cval, circle, .cnear):is(.at30, .at77) { opacity: var(--off, 0.2); }
+.coaxfig .cnear { --off: 0; }
+
+/* Packetry capture (#packetry): list redrawn from the capture, with labels on top until it scrolls */
+.pkfig { position: relative; flex: none; width: 1664px; height: 640px; margin-top: 44px; }
+.pkfig svg { position: absolute; inset: 0; width: 1664px; height: 640px; max-width: none; max-height: none; }
+.pkfig path { fill: none; stroke-width: 3; }
+.pkfig text { font-family: var(--mono); font-size: 24px; fill: var(--body-dark); }
+.pkfig text.k { font-family: var(--mono-bold); font-size: 34px; }
+.pklist { position: absolute; left: 0; top: 0; width: 1664px; height: 629px; overflow: hidden; background: #1e1e20; color: #fff; }
+.pklist div { position: absolute; left: 0; top: 0; width: 100%; height: 37px; line-height: 37px; white-space: pre; will-change: transform; }
+.pklist div > * { position: absolute; top: 0; font-style: normal; font-weight: 400; text-decoration: none; }
+.pklist b { left: 8px; font-family: var(--mono); font-size: 23px; color: #ccc; }
+.pklist u { left: 151px; top: 11px; border: 6px solid transparent; border-left: 8px solid #ccc; border-right: 0; }
+.pklist span { left: 170px; font-family: 'Fira Sans Packetry', sans-serif; font-size: 23px; }
+.pklist .v4 span, .pklist .v2 span { left: 160px; top: 1px; min-width: 548px; height: 34px; line-height: 31px; box-sizing: border-box; padding: 0 7px; border: 3px solid var(--c4); }
+.pklist .v2 span { border-color: var(--c0); }
+.pklist em { position: absolute; right: 3px; top: 0; width: 5px; height: 48px; background: #77777c; }
+/* larger rows, for a short capture (#setstate) */
+.pklist.roomy { height: 540px; }
+.pklist.roomy div { height: 54px; line-height: 54px; }
+.pklist.roomy b { left: 12px; font-size: 32px; }
+.pklist.roomy u { left: 168px; top: 18px; border-width: 9px; border-left-width: 12px; }
+.pklist.roomy span { left: 200px; font-size: 33px; }
+.pklist.roomy .v1 span { left: 190px; top: 3px; width: 802px; height: 48px; line-height: 42px; box-sizing: border-box; padding: 0 7px; border: 3px solid var(--c0); }
+.pklist.roomy .v1 .hl { font-style: normal; margin: 0 8px; }
+/* pink box around the column of values to remember */
+.pklist.roomy .keep { position: absolute; left: 698px; top: 266px; width: 96px; height: 274px; box-sizing: border-box; border: 5px solid var(--c4); }
+.pklist.roomy .v1::after { content: ''; position: absolute; left: 992px; width: 88px; top: 26px; border-top: 3px solid var(--c0); }
+.pklist.roomy strong { left: 1104px; font-family: var(--mono-bold); font-size: 36px; color: var(--c0); }
+
+/* the original instrument, shown for one click over the EEPROM slide */
+#eeprom .hp85060c { position: absolute; top: 411px; left: 1079px; width: 963px; max-width: none; max-height: none; margin: 0; }
+
+/* annotated EEPROM hex dump (#eeprom), coloured by data type */
+.hexdump { flex: none; height: 618px; margin-top: 32px; font-size: 24px; line-height: 30px; clip-path: inset(0 -128px); }
+/* scrolls down to the pointers (0x0190, 498px down) and the data they point to, and back up for the last clicks */
+.hexdump .dumprows { transition: transform 900ms ease-in-out; }
+.hexdump:has(.to-data.visible, .to-data.done) .dumprows { transform: translateY(-498px); }
+.hexdump:has(.to-top.visible) .dumprows { transform: none; }
+.hexdump span { white-space: pre; }
+.hexdump .dumprows > div { display: grid; grid-template-columns: 116px 592px 272px 1fr; }
+.hexdump .gap { margin-top: 12px; }
+.hexdump .skip { height: 22px; line-height: 22px; }
+.hexdump b { color: var(--c9); }
+.hexdump em { font-style: normal; white-space: nowrap; }
+.hexdump i, .hexkey i { font-style: normal; }
+.hexdump i { display: inline-block; height: 26px; line-height: 26px; }
+.hexdump .x { opacity: 0.3; }
+.hexdump .s, .hexkey .s { background: var(--c0); }
+.hexdump .i, .hexkey .i { box-shadow: inset 0 0 0 2px var(--cB); }
+.hexdump .d, .hexkey .d { background: var(--c4); }
+.hexdump .f, .hexkey .f { box-shadow: inset 0 0 0 2px var(--c4); }
+.hexdump .a, .hexkey .a { background: var(--c9); color: var(--cA); }
+/* each click colours one field and shows its name; until then its bytes are plain */
+.hexdump i.fragment { transition: background-color 200ms, box-shadow 200ms, color 200ms, opacity 200ms; }
+.hexdump i.fragment:not(.visible) { background: none; box-shadow: none; color: inherit; }
+/* ASCII column: gray like the ff bytes, except for the strings */
+.hexdump .dumprows > div > span:nth-of-type(2) { color: rgb(3 18 2 / 0.3); }
+.hexdump .dumprows > div > span:nth-of-type(2) i:is(.fragment, .done) { color: var(--cB); }
+/* focus on the latest click: from the first one on, all other bytes are faded and earlier labels gray */
+.hexdump .n { transition: opacity 200ms; }
+.hexdump:has(.fragment.visible) i.fragment:not(.current-fragment), .hexdump:has(.fragment.visible) .n { opacity: 0.4; }
+/* #eeprom-data continues the dump: .done and .now are the earlier clicks and the last one, which stays lit until the next */
+.hexdump i:is(.done, .now) { transition: opacity 200ms; }
+.hexdump:has(.now) i:is(.done, .n, .fragment:not(.current-fragment)), .hexdump:has(.fragment.visible) i.now { opacity: 0.4; }
+.hexdump:has(.sec1.now):not(:has(.fragment.visible)) i.ptr1.done,
+.hexdump:has(.sec2.current-fragment) i.ptr2.done,
+.hexdump:has(.sec3.current-fragment) i.ptr3.done,
+.hexdump:has(.sec4.current-fragment) i.ptr4.done { opacity: 1; }
+/* the point count is stored twice: the header's copy lights up again with the one in the frequency table */
+.hexdump:has(.npts-table.current-fragment) i.fragment.npts-header.visible { opacity: 1; }
+/* the addresses light up again with the section they point to */
+.hexdump:has(.sec0.current-fragment) i.fragment.ptr0.visible,
+.hexdump:has(.sec1.current-fragment) i.fragment.ptr1.visible,
+.hexdump:has(.sec2.current-fragment) i.fragment.ptr2.visible,
+.hexdump:has(.sec3.current-fragment) i.fragment.ptr3.visible,
+.hexdump:has(.sec4.current-fragment) i.fragment.ptr4.visible { opacity: 1; }
+.hexdump em, .hexdump em .fragment { color: rgb(3 18 2 / 0.4); }
+.hexdump:not(:has(.fragment.visible)) em.now, .hexdump em.current-fragment, .hexdump em .current-fragment { color: var(--cB); }
+.hexkey { display: flex; align-items: center; gap: 20px; margin-top: 24px; font-size: 24px; }
+.hexkey i { padding: 0 12px; }
+
+/* schematic slides: text on the left, on the right the KiCad sheet, which zooms to the block of the current click */
+.reveal .slides > section.schslide { padding: 128px 0 0 128px; }
+.schslide > .txt { width: 540px; }
+.schslide h2 { font-size: 88px; }
+.schsteps { display: grid; margin-top: 48px; }
+.schsteps > * { grid-area: 1 / 1; }
+.schsteps:has(.fragment.visible) > .all { visibility: hidden; }
+.schsteps p { margin-top: 16px; }
+.sch { position: absolute; left: 720px; top: 0; width: 1200px; height: 1080px; overflow: hidden; border-left: 3px solid var(--c9); box-sizing: border-box; }
+.sch img { position: absolute; left: 0; top: 0; width: 297.0022px; height: 210.0072px; transform-origin: 0 0; }
+.sch i { position: absolute; box-shadow: 0 0 0 3000px rgb(3 18 2 / 0.75); }
+.sch.anim img { transition: transform 900ms ease-in-out; }
+.sch.anim i { transition: all 900ms ease-in-out; }
+
+/* case slide: three photos where the schematics have their sheet */
+.casepics { position: absolute; left: 720px; top: 0; width: 1200px; height: 1080px; display: grid; grid-template: 620px 1fr / 1fr 1fr; gap: 6px; }
+.casepics img { width: 100%; height: 100%; min-height: 0; max-width: none; max-height: none; margin: 0; object-fit: cover; }
+.casepics img:first-child { grid-column: 1 / -1; }
+
+/* board flights: clips in a layer below the slides. The previous slide fades out on top, the new one fades in at the end.
+   A slide's own picture of what flies (.landed board, .parts of the exploded view) gives way to the clip meanwhile */
+.reveal .slides > section > .landed { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; margin: 0; pointer-events: none; }
+.flight { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.flight video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; margin: 0; visibility: hidden; }
+.flight video.on { visibility: visible; }
+.reveal .slides > section:is(.flying, .landing, .leaving) { background: none; }   /* shows the clips; the page has the same colour */
+section.flying > * { opacity: 0; }
+section.landing > :not(.landed) { animation: flight-land 450ms both; }
+@keyframes flight-land { from { opacity: 0; } }
+.reveal .slides > section.leaving { display: flex !important; visibility: visible !important; opacity: 1; z-index: 30; pointer-events: none; animation: flight-leave 450ms both; }
+@keyframes flight-leave { to { opacity: 0; } }
+:is(.flying, .landing, .lifted) :is(.exploded > .parts, .landed) { opacity: 0; transition: opacity 150ms; }
+.landing.settled :is(.exploded > .parts, .landed) { opacity: 1; }
+
+/* demo slide: once the FieldFox sends its screen, it fills the full height (4:3) and the text moves beside it */
+#demo .ffscreen { display: none; position: absolute; top: 0; right: 0; width: 1440px; height: 1080px; max-width: none; max-height: none; margin: 0; object-fit: contain; object-position: right center; }
+#demo h1 br { display: none; }
+#demo.live img.ffscreen, #demo.playing video.ffscreen, #demo:is(.live, .playing) h1 br { display: inline; }
+#demo.playing img.ffscreen { display: none; }
+#demo:is(.live, .playing) { padding-left: 64px; }
+#demo:is(.live, .playing) .logo { left: 64px; right: auto; }
+#demo.lost img.ffscreen { opacity: .4; }
+#demo .ffplay { display: none; align-self: flex-start; margin-top: 48px; padding: 16px 28px; border: 0; background: var(--cB); color: var(--cA); font: 48px/1 var(--head); white-space: nowrap; cursor: pointer; }
+#demo .ffplay:is(:hover, :focus-visible) { color: var(--c0); }
+#demo.offline.recorded:is(:not(.playing), .ended) .ffplay { display: block; }

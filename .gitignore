@@ -1,0 +1,6 @@
+# original camera photos; the deck uses the cutout assets/img/scal-board.webp
+assets/img/scal/
+
+# python
+__pycache__/
+.mypy_cache/

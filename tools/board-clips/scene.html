@@ -1,0 +1,80 @@
+<!doctype html><!-- one board, or the case, flying out of the exploded view; loaded by build.sh through capture.js --><style>body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","a/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'a/loaders/GLTFLoader.js'; import {STLLoader} from 'a/loaders/STLLoader.js';
+import {RoomEnvironment} from 'a/environments/RoomEnvironment.js'; import {toCreasedNormals} from 'a/utils/BufferGeometryUtils.js';
+try{
+const q=new URLSearchParams(location.search);
+const W=1920,H=1080,SS=2;
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,logarithmicDepthBuffer:true});
+r.setSize(W,H);r.setPixelRatio(SS);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.85;
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;s.environmentIntensity=.75;
+const root=new T.Group();s.add(root);
+const info={};
+async function board(f,cx,cy,zbot,flip,lift){
+  const g=(await new GLTFLoader().loadAsync(f+'.glb')).scene;g.updateMatrixWorld(true);
+  let best=new T.Box3(),names=[];g.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;names.push(o.material.name)});
+  const last='mat_'+Math.max(...names.map(x=>+x.slice(4)));g.traverse(o=>{if(o.isMesh&&o.material.name===last)best.expandByObject(o)});
+  if(f=='ecal_heater_control')g.traverse(o=>{if(o.name==='U3')o.visible=false});
+  const seen=new Set(),silk=new Set();g.traverse(o=>{if(!o.isMesh||seen.has(o.material))return;const m=o.material;seen.add(m);const h=m.color.getHexString();
+    if(m.metalness==1&&m.roughness==1){const me=['e4c23a','c0c0c0','d2d1c7','cad1ee','dacd00','818181'].includes(h);m.metalness=me?1:0;m.roughness=me?.32:.6}
+    if(h=='dacd00'||h=='e4c23a')m.color.set(0xd9a03c);
+    if(h=='bcbcbc'){m.color.set(f=='ecal_simple_solt'?0xd9a03c:0xc8c8c4)}
+    if(h=='507c69'||h=='476f5e'){m.color.set(0x0b4f2c);m.roughness=.45;m.opacity=.86;m.depthWrite=false}
+    if(m.transparent&&h=='ffffff')silk.add(m);
+    if(m.name===last)m.color.set(0x5d6b3c)});
+  g.traverse(o=>{if(o.isMesh&&silk.has(o.material))o.renderOrder=2});   // silkscreen after the solder mask, whatever the angle
+  info[f]=best&&[best.min.toArray(),best.max.toArray()];
+  const cols={};g.traverse(o=>{if(o.isMesh){const m=o.material;cols[m.name]=[m.color.getHexString(),m.opacity,m.metalness,m.roughness];if(m.transparent)o.castShadow=false}});info[f+'_m']=cols;
+  const c=best.getCenter(new T.Vector3());
+  const a=new T.Group();g.position.copy(c).negate();a.add(g);a.scale.setScalar(1000);
+  const b=new T.Group();b.add(a);a.rotation.x=Math.PI/2; const h=(best.max.y-best.min.y)*500;
+  const w=new T.Group();w.add(b);if(flip)b.rotation.y=Math.PI;w.position.set(cx,cy,zbot+h+lift);root.add(w);return w}
+async function metal(f,lift){let g=await new STLLoader().loadAsync(f+'.stl');g=toCreasedNormals(g,.5);
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0xaab0b5,metalness:.9,roughness:.36}));m.castShadow=m.receiveShadow=true;m.position.z=lift;root.add(m);return m}
+const L={bot:16,rf:38,top:66,usb:24};
+const [heater,rf,usb,bot,top]=await Promise.all([board('ecal_heater_control',0,15,-11.65,false,0),board('ecal_simple_solt',0,0,0,false,L.rf),
+ board('ecal_controller',0,43.75,-.6,true,L.usb),metal('bot',L.bot),metal('top',L.top)]);
+const box=new T.Box3().setFromObject(root),ctr=box.getCenter(new T.Vector3());info.box0=[box.min.toArray(),box.max.toArray()];
+const az=-35*Math.PI/180,el=30*Math.PI/180,D=600;
+const cam=new T.PerspectiveCamera(11.4,W/H,50,2000);cam.up.set(0,0,1);
+cam.position.set(Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)).multiplyScalar(D).add(ctr);cam.lookAt(ctr);cam.updateMatrixWorld();
+const k=new T.DirectionalLight(0xffffff,2.2);k.position.copy(ctr).add(new T.Vector3(90,-60,220));k.target.position.copy(ctr);s.add(k,k.target);
+Object.assign(k.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:10,far:500});k.shadow.mapSize.set(4096,4096);k.shadow.bias=-.0005;k.shadow.normalBias=.05;k.shadow.radius=4;
+
+// deck framing: the still scal-v2-exploded.webp is the crop 809x948+554+115 of this camera, shown 700 px high at (608, TOP)
+const K=700/948,TOP=334;
+cam.setViewOffset(W*K,H*K,554*K-608,115*K-TOP,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+// the case: both halves in one group around its centre, which close on the way (gap: how far each is from closed)
+const cc=new T.Group(),gap=(L.top-L.bot)/2;let shut=()=>{};
+if(q.get('b')==='case'){const c=new T.Box3().setFromObject(bot).translate(new T.Vector3(0,0,-L.bot)).union(new T.Box3().setFromObject(top).translate(new T.Vector3(0,0,-L.top))).getCenter(new T.Vector3());
+  root.add(cc);cc.add(bot,top);cc.position.copy(c).add(new T.Vector3(0,0,(L.top+L.bot)/2));
+  shut=m=>{bot.position.copy(c).negate();top.position.copy(c).negate();bot.position.z-=gap*(1-m);top.position.z+=gap*(1-m)};shut(0)}
+const B={rf,heater,usb,case:cc},A=B[q.get('b')];
+const q0=A.quaternion.clone(),p0=A.position.clone();
+const q1=q.get('b')==='case'?q0.clone():cam.quaternion.clone();   // the case keeps its angle
+// Landing: facing the viewer at slide position x, y; dist in mm from the camera; turn in the screen plane; flip: 180 shows the
+// underside. rf: the gap in the middle of its schematic; the others: below the text.
+const {x:PX,y:PY,dist,turn=0,flip=0}={rf:{x:1290,y:605,dist:626},heater:{x:408,y:915,dist:643,turn:-90},usb:{x:263,y:910,dist:522,flip:180},case:{x:290,y:890,dist:600}}[q.get('b')];
+q1.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),turn*Math.PI/180))
+ .multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),flip*Math.PI/180));
+const fwd=cam.getWorldDirection(new T.Vector3()),d0=p0.clone().sub(cam.position).dot(fwd),n0=p0.clone().project(cam);
+// straight line on the screen, with an even change in size
+const place=m=>{const v=new T.Vector3(T.MathUtils.lerp(n0.x,PX/W*2-1,m),T.MathUtils.lerp(n0.y,1-PY/H*2,m),.5).unproject(cam).sub(cam.position).normalize();
+  A.position.copy(cam.position).addScaledVector(v,d0*(dist/d0)**m/v.dot(fwd))};
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const out=document.createElement('canvas');out.width=W;out.height=H;const c2=out.getContext('2d');c2.imageSmoothingQuality='high';
+const vis=on=>root.children.forEach(o=>{if(o!==A)o.visible=on});
+const draw=al=>{r.render(s,cam);c2.globalAlpha=al;c2.drawImage(r.domElement,0,0,W,H)};
+const frame=async(t,i)=>{
+  const m=ss(0,1,t),f=ss(0,.45,t),rot=ss(0,.8,t);
+  place(m);shut(m);
+  A.quaternion.slerpQuaternions(q0,q1,rot);
+  c2.globalCompositeOperation='source-over';c2.clearRect(0,0,W,H);c2.globalCompositeOperation='lighter';
+  if(f<1){vis(true);draw(1-f)} if(f>0){vis(false);draw(f)}
+  return new Promise(z=>out.toBlob(async b=>{await fetch('/put/'+q.get('b')+'/'+String(i).padStart(3,'0')+'.png',{method:'POST',body:b});z()},'image/png'))};
+const N=+q.get('n');for(let i=0;i<N;i++)await frame(i/(N-1),i);
+document.title='DONE'}catch(e){document.title='ERR'+e.stack}
+</script>
