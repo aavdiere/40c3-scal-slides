@@ -1,5 +1,5 @@
-# original camera photos; the deck uses the cutout assets/img/scal-board.webp
-assets/img/scal/
+# full-size originals (camera photos, raw recordings) of the compressed assets the deck uses
+assets/originals/
 
 # python
 __pycache__/
