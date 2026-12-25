@@ -354,7 +354,7 @@
                 <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
               </defs>
               <!-- instrument -->
-              <rect class="vbox" x="2" y="2" width="598" height="508" />
+              <rect class="vbox" x="2" y="2" width="558" height="508" />
               <text class="vname" x="24" y="52">VNA</text>
 
               <!-- source and main line, a wire pair: signal, and ground right below it -->
@@ -365,29 +365,29 @@
               <path class="lcline" d="M104,380 H735 M70,414 V480 H130 V412 H745 V480" />
 
               <!-- couplers, and a1 and b1 as phasors in one dial, so the phase between them shows; the script turns them -->
-              <path class="lcline vg" d="M120,358 H150 V150 H224" marker-end="url(#vna-g)" />
-              <path class="lcline vp" d="M500,358 H470 V150 H396" marker-end="url(#vna-p)" />
-              <g data-ph="ab" transform="translate(310 150)">
+              <path class="lcline vg" d="M145,358 H190 V200 H229" marker-end="url(#vna-g)" />
+              <path class="lcline vp" d="M485,358 H440 V200 H401" marker-end="url(#vna-p)" />
+              <g data-ph="ab" transform="translate(315 200)">
                 <circle class="phrim" r="82" /><path class="phaxis" d="M-82,0 H82 M0,-82 V82" />
                 <path class="pharc" data-ph="arc" />
                 <path class="lcline vg" data-ph="a" d="M0,0 H82" marker-end="url(#vna-g)" />
                 <path class="lcline vp" data-ph="b" d="M0,0 H82" marker-end="url(#vna-p)" />
                 <text class="lcval" data-ph="phi" text-anchor="middle">φ</text>
               </g>
-              <text x="218" y="126" text-anchor="end">sent <tspan class="vwave vg">a₁</tspan></text>
-              <text x="402" y="126">reflected <tspan class="vwave vp">b₁</tspan></text>
+              <text x="190" y="108" text-anchor="middle">sent <tspan class="vwave vg">a₁</tspan></text>
+              <text x="440" y="108" text-anchor="middle">reflected <tspan class="vwave vp">b₁</tspan></text>
 
               <!-- the ratio, plotted on the Smith chart -->
-              <text class="vratio" x="310" y="296" text-anchor="middle" style="font-size:34px">S₁₁ = <tspan class="vp">b₁</tspan> / <tspan class="vg">a₁</tspan></text>
-              <text class="lcval" data-ph="val" x="310" y="330" text-anchor="middle"></text>
+              <text class="vratio" x="315" y="324" text-anchor="middle" style="font-size:28px">S₁₁ = <tspan class="vp">b₁</tspan> / <tspan class="vg">a₁</tspan></text>
+              <text class="lcval" data-ph="val" x="315" y="354" text-anchor="middle"></text>
 
               <!-- port and device under test -->
-              <circle class="lcdot" cx="600" cy="380" r="10" /><circle class="lcdot" cx="600" cy="412" r="10" />
-              <text class="lcval" x="622" y="482">port 1</text>
+              <circle class="lcdot" cx="560" cy="380" r="10" /><circle class="lcdot" cx="560" cy="412" r="10" />
+              <text class="lcval" x="582" y="482">port 1</text>
               <g data-pi="small" transform="translate(735 380)"></g>
               <text class="lcval" x="905" y="326" text-anchor="middle">our circuit</text>
-              <path class="lcline vg" d="M630,354 H704" marker-end="url(#vna-g)" />
-              <path class="lcline vp" d="M704,438 H630" marker-end="url(#vna-p)" />
+              <path class="lcline vg" d="M590,354 H704" marker-end="url(#vna-g)" />
+              <path class="lcline vp" d="M704,438 H590" marker-end="url(#vna-p)" />
             </svg>
             <label class="fctl">f <input data-err="slider" type="range" min="0" max="1000" step="any" value="0"></label>
           </div>
@@ -412,7 +412,7 @@
         <h2>An ideal VNA shows the circuit,<br>and nothing but the circuit</h2>
         <div class="errfig" data-err="ideal">
           <div>
-            <svg viewBox="0 0 1040 400" role="img"
+            <svg viewBox="0 0 1040 514" role="img"
               aria-label="Simplified VNA front-end: a source, two couplers that tap the sent wave a1 and the reflected wave b1, and the matching circuit directly on port 1.">
               <!-- own arrowheads: reveal.js unloads slides further away, and their markers with them -->
               <defs>
@@ -421,8 +421,10 @@
               </defs>
               <!-- front-end; the interconnect slide reuses it and moves the data-fe parts -->
               <g id="vna-frontend">
-                <rect class="vbox" data-fe="box" x="2" y="2" width="558" height="396" />
+                <rect class="vbox" data-fe="box" x="2" y="2" width="558" height="508" />
                 <text class="vname" x="24" y="52">VNA</text>
+                <!-- 100 lower than drawn, at the height of the VNA slide's wires -->
+                <g transform="translate(0 100)">
                 <circle class="lcline" cx="70" cy="280" r="34" />
                 <path class="lcline" d="M50,280 q10,-22 20,0 t20,0" />
                 <path class="lcline" d="M104,280 H735 M70,314 V380 H130 V312 H745 V380" />
@@ -441,6 +443,7 @@
                 <g data-pi="small" transform="translate(735 280)"></g>
                 <g data-fe="port"><circle class="lcdot" cx="560" cy="280" r="10" /><circle class="lcdot" cx="560" cy="312" r="10" /></g>
                 <text class="lcval" x="905" y="226" text-anchor="middle">our circuit</text>
+                </g>
               </g>
             </svg>
           </div>
@@ -459,13 +462,13 @@
         <h2>But... cables and other interconnects</h2>
         <div class="errfig" data-err="real">
           <div>
-            <svg viewBox="0 0 1040 400" role="img"
+            <svg viewBox="0 0 1040 514" role="img"
               aria-label="The same VNA front-end, now with delays inside the instrument and a cable between port 1 and the matching circuit, and an adapter at both ends of the cable. On click the measuring points move past the cable and the VNA outline extends to the edge of the circuit; a dim line marks where the instrument itself ends.">
               <!-- where the instrument itself ends, once the outline has moved on to the circuit -->
-              <g data-err="edge" opacity="0"><path class="vbox" d="M560,2 V398" /><circle class="lcdot" cx="560" cy="280" r="10" /><circle class="lcdot" cx="560" cy="312" r="10" /></g>
+              <g data-err="edge" opacity="0"><path class="vbox" d="M560,2 V510" /><circle class="lcdot" cx="560" cy="380" r="10" /><circle class="lcdot" cx="560" cy="412" r="10" /></g>
               <g data-err="frontend"></g>   <!-- filled by the script -->
               <!-- unwanted elements: delays inside the VNA, adapters and cable; the script fades the groups in one by one -->
-              <g data-err="bad">
+              <g transform="translate(0 100)"><g data-err="bad">
                 <g><rect class="vbad" x="173" y="164" width="34" height="68" rx="12" /></g>
                 <g>
                   <rect class="vbad" x="272" y="260" width="86" height="72" rx="12" />
@@ -481,7 +484,7 @@
                   <rect class="vbad" x="710" y="250" width="24" height="92" />
                   <text x="665" y="226" text-anchor="middle">adapters</text>
                 </g>
-              </g>
+              </g></g>
             </svg>
           </div>
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
