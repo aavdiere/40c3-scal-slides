@@ -416,7 +416,6 @@ table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400
 .errfig tspan.vp { fill: var(--c4); }
 .errfig .smark { fill: var(--c8); }
 .errfig .slab { paint-order: stroke; stroke: var(--cB); stroke-width: 8px; }
-.errfig .s11 { fill: none; stroke: var(--cA); stroke-width: 4; }
 .errfig .fctl { display: flex; align-items: center; gap: 20px; margin-top: 8px; font-size: 28px; font-family: var(--mono-bold); }
 .errfig .fctl input { width: 960px; accent-color: var(--c9); }
 .errfig .sread { font-size: 32px; }

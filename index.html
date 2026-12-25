@@ -397,8 +397,8 @@
         <aside class="notes">A wave goes in, part of it bounces back. Each wave has a size and a phase, so each is a complex
           number: an arrow. Length is the size, angle is the phase. Both arrows turn at the signal frequency (slowed down
           enormously here), but the angle φ between them never changes. Divide them and the turning cancels: S11 stands still.
-          Its length says how much comes back, its angle how far b1 is shifted against a1. That standing arrow is the line
-          from the centre of the Smith chart to the pink dot, and from it we can calculate impedance (shown below the chart).
+          Its length says how much comes back, its angle how far b1 is shifted against a1. That standing arrow is the pink dot
+          on the Smith chart, and from it we can calculate impedance (shown below the chart).
           Only teach the three points the audience needs for the results slides. The dot starts at 0 Hz: only the 1 kΩ is
           left, so b1 is 90 % the size of a1 (82 % of the power), both arrows line up, close to open. Turn the f knob (pot 1)
           or drag the slider, linear from 0 to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
@@ -2494,7 +2494,7 @@
     })();
   </script>
   <script>
-    // Smith charts of the piMatch circuit. "tune": S11 as a line from the centre to a dot, at the frequency of the slider or MIDI pot 1. "ideal": the
+    // Smith charts of the piMatch circuit. "tune": S11 as a dot, at the frequency of the slider or MIDI pot 1. "ideal": the
     // finished curve, 0 to 2 GHz. "real": on arrival that curve curls into the one seen through cable and adapters, and back on click. Green: true, pink: what the VNA shows.
     (() => {
       const R = 250, CX = 270, CY = 262, FMAX = 2e9, MS = 2500, N = 1600;
@@ -2567,15 +2567,13 @@
           add(svg, 'circle', { class: 'smark', cx: CX + R * re, cy: CY, r: 9 });
           add(svg, 'text', { class: 'lcval slab', x: CX + R * re + dx, y: CY - 26, 'text-anchor': anchor }, label);
         }
-        const s11 = add(svg, 'path', { class: 's11' }), dot = add(svg, 'circle', { class: 'sdot', r: 13 });
+        const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
           pos = Math.max(0, Math.min(1000, v));
           slider.value = pos;
           const f = freqAt(pos);
-          const at = px(gamma(f));
-          place(dot, at);
-          s11.setAttribute('d', `M${CX},${CY} L${at.map(v => v.toFixed(2)).join()}`);
+          place(dot, px(gamma(f)));
           accent(pos);
           const [re, im] = z(f).map(x => Math.abs(x) < 9.95 ? Math.round(x * 10) / 10 : Math.round(x));
           const label = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
