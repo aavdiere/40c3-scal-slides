@@ -1502,8 +1502,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>And that brings us to today</h2>
         <div class="tlfig" data-stop="now"></div>   <!-- filled by the timeline script -->
-        <span class="fragment" data-tl-zoom></span>
-        <aside class="notes">Zooms out to the full arrow: everything so far, up to 40C3. Then click to zoom in on today. From here on it is about what comes next.</aside>
+        <aside class="notes">Pans straight on to 40C3: everything so far brings us to today. From here on it is about what comes next.</aside>
       </section>
 
       <section id="multivendor" data-background-color="#031202">
@@ -3169,7 +3168,7 @@
 
       document.querySelectorAll('.tlfig[data-stop]').forEach(fig => {
         const slide = fig.closest('section'), index = STOPS.findIndex(s => s.id === fig.dataset.stop), stop = STOPS[index];
-        const zoom = slide.querySelector('[data-tl-zoom]');             // first and last one: full arrow until this fragment
+        const zoom = slide.querySelector('[data-tl-zoom]');             // first one: full arrow until this fragment
         const prevCam = index ? camera(STOPS[index - 1]) : FULL;
         let from = prevCam, to = camera(stop);
         fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Project timeline from 2023 to 2026, now at ${month(stop)} ${stop.y}: ${stop.title}. ${stop.line}">${markup()}</svg>`;
