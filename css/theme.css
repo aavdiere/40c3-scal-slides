@@ -584,13 +584,6 @@ section:has(.to50.visible) > .coaxfig :is(.cval, circle, .cnear):is(.at30, .at77
 /* focus on the latest click: from the first one on, all other bytes are faded and earlier labels gray */
 .hexdump .n { transition: opacity 200ms; }
 .hexdump:has(.fragment.visible) i.fragment:not(.current-fragment), .hexdump:has(.fragment.visible) .n { opacity: 0.4; }
-/* #eeprom-data continues the dump: .done and .now are the earlier clicks and the last one, which stays lit until the next */
-.hexdump i:is(.done, .now) { transition: opacity 200ms; }
-.hexdump:has(.now) i:is(.done, .n, .fragment:not(.current-fragment)), .hexdump:has(.fragment.visible) i.now { opacity: 0.4; }
-.hexdump:has(.sec1.now):not(:has(.fragment.visible)) i.ptr1.done,
-.hexdump:has(.sec2.current-fragment) i.ptr2.done,
-.hexdump:has(.sec3.current-fragment) i.ptr3.done,
-.hexdump:has(.sec4.current-fragment) i.ptr4.done { opacity: 1; }
 /* the point count is stored twice: the header's copy lights up again with the one in the frequency table */
 .hexdump:has(.npts-table.current-fragment) i.fragment.npts-header.visible { opacity: 1; }
 /* the addresses light up again with the section they point to */

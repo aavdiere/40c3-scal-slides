@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Liberating RF calibration: build your own electronic calibration module</title>
   <link rel="stylesheet" href="assets/reveal.js/reveal.css">
-  <link rel="stylesheet" href="css/theme.css?v=38">
+  <link rel="stylesheet" href="css/theme.css?v=39">
 </head>
 
 <body>
@@ -1154,112 +1154,13 @@
         <aside class="notes">Click 1 also shows the instrument the firmware name comes from; it goes away on the next click.
           This is the start of the N4691-60006 EEPROM; rows with only ff are left out. The serial number, lot code and frequency break
           stay gray: they come with another click, to skip over them. At click 13 it scrolls
-          to the data: frequencies, then the port A states at 0x1490, the values to remember. The next slide decodes them, then
-          the dump continues (#eeprom-data, made from this slide by a script). At click 8
+          to the data: frequencies, then the port A states at 0x1490, the values to remember (decoded in the backup slide #states).
+          Then port B, thru, confidence, end of data. The addresses on top light up with the section they point to. The data ends
+          at 0x13824; back at the top, 0x13888 and 0x13c70 are that plus 100 and plus 1100. The ECal carries its own
+          characterisation, so the VNA needs no per-unit data. That is what makes emulation possible. Binwalk entropy helped
+          confirm the address scheme. At click 8
           (the frequencies): everything is little-endian, so read the bytes backwards: 47 02 is 0x0247, or 583. The N4691D has the
           same layout, only the USB speed differs. The VNA reads the rest in 0x1000 chunks, the last one at 0x13000.</aside>
-      </section>
-
-      <section id="states" data-background-color="#031202">
-        <p class="eyebrow">ECal port A states → switch settings</p>
-        <h2>The state byte is just switch bits</h2>
-        <div class="split statefig" style="grid-template-columns:680px 1fr; gap:64px; align-items:start">
-          <div>
-          <table class="tbl" style="margin-top:0">
-            <tr><th>Standards</th><th class="dec"><span style="display:inline-block; min-width:7ch">Hex</span></th><th>Binary</th></tr>
-            <tr class="fragment custom use-a" data-fragment-index="1"><td>Open</td><td class="dec">0x24</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">00</i></td></tr>
-            <tr class="fragment custom use-a" data-fragment-index="2"><td>Short</td><td class="dec">0x27</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">11</i></td></tr>
-            <tr class="fragment custom use-line" data-fragment-index="6"><td>Load</td><td class="dec">0x25</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
-            <tr class="fragment custom use-line" data-fragment-index="7"><td>Mismatch</td><td class="dec">0x35</td><td class="bin"><i><i class="b5">1</i><i class="b4">1</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
-            <tr class="fragment custom use-line" data-fragment-index="4"><td>Offset open</td><td class="dec">0x05</td><td class="bin"><i><i class="b5">0</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
-            <tr class="fragment custom use-line" data-fragment-index="5"><td>Offset short</td><td class="dec">0x15</td><td class="bin"><i><i class="b5">0</i><i class="b4">1</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
-            <tr><td>Offset short</td><td class="dec">0x26</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">10</i></td></tr>
-            <tr class="fragment custom use-ab" data-fragment-index="3"><td>Thru</td><td class="dec">0x2A</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">10</i> <i class="pa">10</i></td></tr>
-            <tr><td>Confidence</td><td class="dec">0x28</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">10</i> <i class="pa">00</i></td></tr>
-          </table>
-          <svg class="bitkey fragment" data-fragment-index="0" viewBox="0 0 680 172" aria-label="Bit 5 switches the load, bit 4 the short, bits 3 to 2 set the port B switch, bits 1 to 0 the port A switch">
-            <g class="b5"><path d="M494,7 V48 H476 M489,15 L494,7 L499,15" /><text x="464" y="56" text-anchor="end">bit 5: load on/off</text></g>
-            <g class="b4"><path d="M509,7 V84 H476 M504,15 L509,7 L514,15" /><text x="464" y="92" text-anchor="end">bit 4: short on/off</text></g>
-            <g class="pb"><path d="M543,5 V12 H571 V5 M557,15 V120 H476 M551,24 L557,16 L563,24" /><text x="464" y="128" text-anchor="end">bits 3:2: port B switch</text></g>
-            <g class="pa"><path d="M598,5 V12 H626 V5 M612,15 V156 H476 M606,24 L612,16 L618,24" /><text x="464" y="164" text-anchor="end">bits 1:0: port A switch</text></g>
-          </svg>
-          </div>
-          <div class="lcfig" style="margin:0; position:relative">
-            <svg viewBox="0 0 920 620" role="img"
-              aria-label="Switch topology of ECal port A. The port switch selects thru, open, short or a line with two 1-bit switches to ground. Bit 5 connects a 50 ohm load, bit 4 a short; with both off the line is open. That makes two opens and two shorts.">
-              <!-- one state per click; the arms are drawn once per position and shown only in their own step -->
-              <g class="fragment" data-fragment-index="1">
-                <path class="lcline" d="M30,230 H97 M213,180 H250" />
-                <rect class="lcswitch pa" x="80" y="40" width="150" height="380" />
-                <text x="80" y="24" class="pa">port switch</text><text x="-24" y="200">Port A</text>
-                <text x="190" y="166" class="pa" text-anchor="end">00</text>
-                <g class="chip"><rect x="262" y="162" width="78" height="36" /><text class="lcval" x="272" y="188">open</text></g>
-              </g>
-              <g class="fragment" data-fragment-index="2">
-                <path class="lcline" d="M213,280 H270 V300 M254,300 H286 M260,308 H280 M265,316 H275" />
-                <text x="204" y="309" class="pa" text-anchor="end">11</text>
-                <g class="chip"><rect x="302" y="278" width="92" height="36" /><text class="lcval" x="312" y="304">short</text></g>
-              </g>
-              <g class="fragment" data-fragment-index="3">
-                <path class="lcline" d="M213,80 H690" />
-                <text x="190" y="88" class="pa" text-anchor="end">10</text>
-                <text class="lcval" x="706" y="88">thru to port B</text>
-              </g>
-              <g class="fragment" data-fragment-index="4">
-                <path class="lcline" d="M213,380 H780" />
-                <text x="150" y="388" class="pa" text-anchor="end">01</text>
-                <g class="chip"><rect x="792" y="362" width="78" height="36" /><text class="lcval" x="802" y="388">open</text></g>
-                <text x="480" y="166"><tspan class="b5">0</tspan><tspan class="b4">0</tspan><tspan dx="20">open</tspan></text>
-              </g>
-              <g class="fragment" data-fragment-index="5">
-                <path class="lcline" d="M690,380 V420 M690,490 V530 M674,530 H706 M680,538 H700 M685,546 H695" />
-                <rect class="lcswitch b4" x="634" y="402" width="84" height="106" />
-                <circle class="lcnode" cx="690" cy="380" r="7" />
-                <text x="690" y="358" text-anchor="middle" class="b4">bit 4</text>
-                <g class="chip"><rect x="724" y="516" width="92" height="36" /><text class="lcval" x="734" y="542">short</text></g>
-                <text x="480" y="202"><tspan class="b5">0</tspan><tspan class="b4">1</tspan><tspan dx="20">short</tspan></text>
-              </g>
-              <g class="fragment" data-fragment-index="6">
-                <path class="lcline" d="M500,380 V420 M500,490 V520 M500,566 V584 M484,584 H516 M490,592 H510 M495,600 H505" />
-                <rect class="lcline" x="489" y="520" width="22" height="46" />
-                <rect class="lcswitch b5" x="444" y="402" width="84" height="106" />
-                <circle class="lcnode" cx="500" cy="380" r="7" />
-                <text x="500" y="358" text-anchor="middle" class="b5">bit 5</text>
-                <text class="lcval" x="528" y="552">50 Ω</text>
-                <text x="480" y="238"><tspan class="b5">1</tspan><tspan class="b4">0</tspan><tspan dx="20">load</tspan></text>
-              </g>
-              <g class="fragment" data-fragment-index="7">
-                <text x="480" y="274"><tspan class="b5">1</tspan><tspan class="b4">1</tspan><tspan dx="20">load and short</tspan></text>
-              </g>
-              <path class="lcarm fragment current-visible" data-fragment-index="1" d="M110,226 L200,183" />
-              <path class="lcarm fragment current-visible" data-fragment-index="2" d="M110,234 L200,277" />
-              <path class="lcarm fragment current-visible" data-fragment-index="3" d="M108,224 L200,86" />
-              <path class="lcarm fragment" data-fragment-index="4" d="M108,236 L200,374" />
-              <path class="lcarm fragment current-visible" data-fragment-index="5" d="M690,427 V483" />
-              <path class="lcarm fragment current-visible" data-fragment-index="6" d="M687,484 L658,434" />
-              <path class="lcarm fragment current-visible" data-fragment-index="7" d="M690,427 V483" />
-              <path class="lcarm fragment current-visible" data-fragment-index="8" d="M687,484 L658,434" />
-              <path class="lcarm fragment current-visible" data-fragment-index="6" d="M500,427 V483" />
-              <path class="lcarm fragment current-visible" data-fragment-index="7" d="M500,427 V483" />
-              <path class="lcarm fragment current-visible" data-fragment-index="8" d="M497,484 L468,434" />
-              <g class="lcterm fragment" data-fragment-index="1"><circle cx="104" cy="230" r="7" /><circle cx="206" cy="80" r="7" /><circle cx="206" cy="180" r="7" /><circle cx="206" cy="280" r="7" /><circle cx="206" cy="380" r="7" /></g>
-              <circle class="lcdot fragment" data-fragment-index="1" cx="30" cy="230" r="10" />
-              <g class="lcterm fragment" data-fragment-index="5"><circle cx="690" cy="420" r="7" /><circle cx="690" cy="490" r="7" /></g>
-              <g class="lcterm fragment" data-fragment-index="6"><circle cx="500" cy="420" r="7" /><circle cx="500" cy="490" r="7" /></g>
-            </svg>
-            <p class="fragment concl" data-fragment-index="8">Port A:<br><span class="hl">2 opens<br>2 shorts</span></p>
-          </div>
-        </div>
-        <aside class="notes">State values come from Keysight’s own SCPI documentation (ECAL state table, in decimal there; shown in hex here), here for the N469xA/B and N755x
-          modules; the N469xD has a different bit layout. The bit decoding is mine. The table lists the port A states; for port B, open is
-          0x21, short 0x2D and the last offset short 0x29, the rest is the same. Bits 7:6 are always 0 and left out. Click 1: the fields in the
-          byte. Then one state per click, highlighted in the table. The port switch: open (0x24), short (0x27), thru (0x2A). Position 01 is a
-          line, open at the end (0x05), with two 1-bit switches to ground: bit 4 a short (0x15), bit 5 the load (0x25), and both at once (0x35).
-          Last click: count them. Mismatch (0x35) is load and short at once. 0x26 looks into the thru while port B is not connected to it; an
-          unselected switch output is probably shorted, so that is an offset short too. Keysight calls 0x05, 0x15 and 0x26 impedance 5, 6 and 7.
-          Check against the N4694 factory data at 10 MHz: with 12.7 Ω for the port switch and 24 Ω per bit switch, this circuit gives
-          36.7, 86.7 and 30.8 Ω for 0x15, 0x25 and 0x35; the EEPROM says 36.5, 86.1 and 29.3 Ω. It is an equivalent circuit: only the
-          resistance is fitted, so the physical layout can differ.</aside>
       </section>
 
       <section id="emulate" class="light" style="padding:128px 0 0 128px" data-background-color="#DFEED5">
@@ -2060,6 +1961,108 @@
           as the exception.</aside>
       </section>
 
+      <section id="states" data-visibility="uncounted" data-background-color="#031202">
+        <p class="eyebrow">ECal port A states → switch settings</p>
+        <h2>The state byte is just switch bits</h2>
+        <div class="split statefig" style="grid-template-columns:680px 1fr; gap:64px; align-items:start">
+          <div>
+          <table class="tbl" style="margin-top:0">
+            <tr><th>Standards</th><th class="dec"><span style="display:inline-block; min-width:7ch">Hex</span></th><th>Binary</th></tr>
+            <tr class="fragment custom use-a" data-fragment-index="1"><td>Open</td><td class="dec">0x24</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">00</i></td></tr>
+            <tr class="fragment custom use-a" data-fragment-index="2"><td>Short</td><td class="dec">0x27</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">11</i></td></tr>
+            <tr class="fragment custom use-line" data-fragment-index="6"><td>Load</td><td class="dec">0x25</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
+            <tr class="fragment custom use-line" data-fragment-index="7"><td>Mismatch</td><td class="dec">0x35</td><td class="bin"><i><i class="b5">1</i><i class="b4">1</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
+            <tr class="fragment custom use-line" data-fragment-index="4"><td>Offset open</td><td class="dec">0x05</td><td class="bin"><i><i class="b5">0</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
+            <tr class="fragment custom use-line" data-fragment-index="5"><td>Offset short</td><td class="dec">0x15</td><td class="bin"><i><i class="b5">0</i><i class="b4">1</i></i> <i class="pb">01</i> <i class="pa">01</i></td></tr>
+            <tr><td>Offset short</td><td class="dec">0x26</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">01</i> <i class="pa">10</i></td></tr>
+            <tr class="fragment custom use-ab" data-fragment-index="3"><td>Thru</td><td class="dec">0x2A</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">10</i> <i class="pa">10</i></td></tr>
+            <tr><td>Confidence</td><td class="dec">0x28</td><td class="bin"><i><i class="b5">1</i><i class="b4">0</i></i> <i class="pb">10</i> <i class="pa">00</i></td></tr>
+          </table>
+          <svg class="bitkey fragment" data-fragment-index="0" viewBox="0 0 680 172" aria-label="Bit 5 switches the load, bit 4 the short, bits 3 to 2 set the port B switch, bits 1 to 0 the port A switch">
+            <g class="b5"><path d="M494,7 V48 H476 M489,15 L494,7 L499,15" /><text x="464" y="56" text-anchor="end">bit 5: load on/off</text></g>
+            <g class="b4"><path d="M509,7 V84 H476 M504,15 L509,7 L514,15" /><text x="464" y="92" text-anchor="end">bit 4: short on/off</text></g>
+            <g class="pb"><path d="M543,5 V12 H571 V5 M557,15 V120 H476 M551,24 L557,16 L563,24" /><text x="464" y="128" text-anchor="end">bits 3:2: port B switch</text></g>
+            <g class="pa"><path d="M598,5 V12 H626 V5 M612,15 V156 H476 M606,24 L612,16 L618,24" /><text x="464" y="164" text-anchor="end">bits 1:0: port A switch</text></g>
+          </svg>
+          </div>
+          <div class="lcfig" style="margin:0; position:relative">
+            <svg viewBox="0 0 920 620" role="img"
+              aria-label="Switch topology of ECal port A. The port switch selects thru, open, short or a line with two 1-bit switches to ground. Bit 5 connects a 50 ohm load, bit 4 a short; with both off the line is open. That makes two opens and two shorts.">
+              <!-- one state per click; the arms are drawn once per position and shown only in their own step -->
+              <g class="fragment" data-fragment-index="1">
+                <path class="lcline" d="M30,230 H97 M213,180 H250" />
+                <rect class="lcswitch pa" x="80" y="40" width="150" height="380" />
+                <text x="80" y="24" class="pa">port switch</text><text x="-24" y="200">Port A</text>
+                <text x="190" y="166" class="pa" text-anchor="end">00</text>
+                <g class="chip"><rect x="262" y="162" width="78" height="36" /><text class="lcval" x="272" y="188">open</text></g>
+              </g>
+              <g class="fragment" data-fragment-index="2">
+                <path class="lcline" d="M213,280 H270 V300 M254,300 H286 M260,308 H280 M265,316 H275" />
+                <text x="204" y="309" class="pa" text-anchor="end">11</text>
+                <g class="chip"><rect x="302" y="278" width="92" height="36" /><text class="lcval" x="312" y="304">short</text></g>
+              </g>
+              <g class="fragment" data-fragment-index="3">
+                <path class="lcline" d="M213,80 H690" />
+                <text x="190" y="88" class="pa" text-anchor="end">10</text>
+                <text class="lcval" x="706" y="88">thru to port B</text>
+              </g>
+              <g class="fragment" data-fragment-index="4">
+                <path class="lcline" d="M213,380 H780" />
+                <text x="150" y="388" class="pa" text-anchor="end">01</text>
+                <g class="chip"><rect x="792" y="362" width="78" height="36" /><text class="lcval" x="802" y="388">open</text></g>
+                <text x="480" y="166"><tspan class="b5">0</tspan><tspan class="b4">0</tspan><tspan dx="20">open</tspan></text>
+              </g>
+              <g class="fragment" data-fragment-index="5">
+                <path class="lcline" d="M690,380 V420 M690,490 V530 M674,530 H706 M680,538 H700 M685,546 H695" />
+                <rect class="lcswitch b4" x="634" y="402" width="84" height="106" />
+                <circle class="lcnode" cx="690" cy="380" r="7" />
+                <text x="690" y="358" text-anchor="middle" class="b4">bit 4</text>
+                <g class="chip"><rect x="724" y="516" width="92" height="36" /><text class="lcval" x="734" y="542">short</text></g>
+                <text x="480" y="202"><tspan class="b5">0</tspan><tspan class="b4">1</tspan><tspan dx="20">short</tspan></text>
+              </g>
+              <g class="fragment" data-fragment-index="6">
+                <path class="lcline" d="M500,380 V420 M500,490 V520 M500,566 V584 M484,584 H516 M490,592 H510 M495,600 H505" />
+                <rect class="lcline" x="489" y="520" width="22" height="46" />
+                <rect class="lcswitch b5" x="444" y="402" width="84" height="106" />
+                <circle class="lcnode" cx="500" cy="380" r="7" />
+                <text x="500" y="358" text-anchor="middle" class="b5">bit 5</text>
+                <text class="lcval" x="528" y="552">50 Ω</text>
+                <text x="480" y="238"><tspan class="b5">1</tspan><tspan class="b4">0</tspan><tspan dx="20">load</tspan></text>
+              </g>
+              <g class="fragment" data-fragment-index="7">
+                <text x="480" y="274"><tspan class="b5">1</tspan><tspan class="b4">1</tspan><tspan dx="20">load and short</tspan></text>
+              </g>
+              <path class="lcarm fragment current-visible" data-fragment-index="1" d="M110,226 L200,183" />
+              <path class="lcarm fragment current-visible" data-fragment-index="2" d="M110,234 L200,277" />
+              <path class="lcarm fragment current-visible" data-fragment-index="3" d="M108,224 L200,86" />
+              <path class="lcarm fragment" data-fragment-index="4" d="M108,236 L200,374" />
+              <path class="lcarm fragment current-visible" data-fragment-index="5" d="M690,427 V483" />
+              <path class="lcarm fragment current-visible" data-fragment-index="6" d="M687,484 L658,434" />
+              <path class="lcarm fragment current-visible" data-fragment-index="7" d="M690,427 V483" />
+              <path class="lcarm fragment current-visible" data-fragment-index="8" d="M687,484 L658,434" />
+              <path class="lcarm fragment current-visible" data-fragment-index="6" d="M500,427 V483" />
+              <path class="lcarm fragment current-visible" data-fragment-index="7" d="M500,427 V483" />
+              <path class="lcarm fragment current-visible" data-fragment-index="8" d="M497,484 L468,434" />
+              <g class="lcterm fragment" data-fragment-index="1"><circle cx="104" cy="230" r="7" /><circle cx="206" cy="80" r="7" /><circle cx="206" cy="180" r="7" /><circle cx="206" cy="280" r="7" /><circle cx="206" cy="380" r="7" /></g>
+              <circle class="lcdot fragment" data-fragment-index="1" cx="30" cy="230" r="10" />
+              <g class="lcterm fragment" data-fragment-index="5"><circle cx="690" cy="420" r="7" /><circle cx="690" cy="490" r="7" /></g>
+              <g class="lcterm fragment" data-fragment-index="6"><circle cx="500" cy="420" r="7" /><circle cx="500" cy="490" r="7" /></g>
+            </svg>
+            <p class="fragment concl" data-fragment-index="8">Port A:<br><span class="hl">2 opens<br>2 shorts</span></p>
+          </div>
+        </div>
+        <aside class="notes">State values come from Keysight’s own SCPI documentation (ECAL state table, in decimal there; shown in hex here), here for the N469xA/B and N755x
+          modules; the N469xD has a different bit layout. The bit decoding is mine. The table lists the port A states; for port B, open is
+          0x21, short 0x2D and the last offset short 0x29, the rest is the same. Bits 7:6 are always 0 and left out. Click 1: the fields in the
+          byte. Then one state per click, highlighted in the table. The port switch: open (0x24), short (0x27), thru (0x2A). Position 01 is a
+          line, open at the end (0x05), with two 1-bit switches to ground: bit 4 a short (0x15), bit 5 the load (0x25), and both at once (0x35).
+          Last click: count them. Mismatch (0x35) is load and short at once. 0x26 looks into the thru while port B is not connected to it; an
+          unselected switch output is probably shorted, so that is an offset short too. Keysight calls 0x05, 0x15 and 0x26 impedance 5, 6 and 7.
+          Check against the N4694 factory data at 10 MHz: with 12.7 Ω for the port switch and 24 Ω per bit switch, this circuit gives
+          36.7, 86.7 and 30.8 Ω for 0x15, 0x25 and 0x35; the EEPROM says 36.5, 86.1 and 29.3 Ω. It is an equivalent circuit: only the
+          resistance is fitted, so the physical layout can differ.</aside>
+      </section>
+
     </div>
   </div>
   <script src="assets/reveal.js/reveal.js"></script>
@@ -2072,30 +2075,6 @@
       const copy = [...document.querySelectorAll('#v2 > :not(aside)')].map(el => el.cloneNode(true));
       pogo.before(...copy);
       copy.find(el => el.matches('.exploded')).append(pogo);
-    })();
-  </script>
-  <script>
-    // EEPROM dump: after click 15 (0x1490, the port A states) the #states slide explains those values, then a copy of the
-    // dump, #eeprom-data, picks up where it stopped. In the copy, .done and .now stand for the clicks already made.
-    (() => {
-      const LAST = 15, first = document.querySelector('#eeprom'), rest = first.cloneNode(true);
-      const index = el => +el.dataset.fragmentIndex;
-      rest.id = 'eeprom-data';
-      rest.querySelectorAll('.current-visible').forEach(el => el.remove());
-      for (const el of rest.querySelectorAll('.fragment')) {
-        if (index(el) > LAST) continue;
-        el.classList.remove('fragment', 'custom');
-        el.classList.add(index(el) === LAST ? 'now' : 'done');
-      }
-      for (const el of first.querySelectorAll('.fragment')) {
-        if (index(el) <= LAST) continue;
-        if (el.matches('i')) el.className = 'n'; else el.remove();   // bytes stay, without colour; their labels go
-      }
-      rest.querySelector('.notes').textContent = `Back in the dump, still at the port A states. Next clicks: port B, thru,
-        confidence, end of data. The addresses on top light up with the section they point to. The data ends at 0x13824; back at
-        the top, 0x13888 and 0x13c70 are that plus 100 and plus 1100. The ECal carries its own characterisation, so the VNA
-        needs no per-unit data. That is what makes emulation possible. Binwalk entropy helped confirm the address scheme.`;
-      document.querySelector('#states').after(rest);
     })();
   </script>
   <script>
