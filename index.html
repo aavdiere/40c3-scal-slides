@@ -1106,6 +1106,63 @@
           Pause here and ask the audience to keep these values in mind: they come back in the EEPROM.</aside>
       </section>
 
+      <section id="vendor-requests" data-background-color="#031202">
+        <p class="eyebrow">Vendor requests</p>
+        <h2>Eight requests, plus two bulk endpoints</h2>
+        <!-- the requests stm-scal/src/usb.c lists as used by the VNA; the SCal-only 0x40 is left out -->
+        <table class="tbl" style="font-size:30px; margin-top:48px">
+          <tr>
+            <th style="width:14%">Request</th>
+            <th style="width:12%">Dir</th>
+            <th>What it does</th>
+          </tr>
+          <tr>
+            <td class="hl">0x01</td>
+            <td>OUT/IN</td>
+            <td>Set / get the switch state</td>
+          </tr>
+          <tr>
+            <td class="hl">0x02</td>
+            <td>OUT</td>
+            <td>Read N bytes, sent on bulk IN 0x81</td>
+          </tr>
+          <tr>
+            <td>0x03</td>
+            <td>OUT</td>
+            <td>Write N bytes, sent on bulk OUT 0x01</td>
+          </tr>
+          <tr>
+            <td class="hl">0x04</td>
+            <td>OUT</td>
+            <td>Set the EEPROM address</td>
+          </tr>
+          <tr>
+            <td>0x05</td>
+            <td>OUT</td>
+            <td>Erase an EEPROM sector</td>
+          </tr>
+          <tr>
+            <td>0x10</td>
+            <td>IN</td>
+            <td>Firmware revision</td>
+          </tr>
+          <tr>
+            <td>0x11</td>
+            <td>OUT/IN</td>
+            <td>LED colour and blinking</td>
+          </tr>
+          <tr>
+            <td>0x12</td>
+            <td>IN</td>
+            <td>Temperature and humidity</td>
+          </tr>
+        </table>
+        <aside class="notes">The vendor requests the Keysight software uses, as implemented in the SCal firmware. The
+          highlighted three (0x01, 0x02, 0x04) are the ones from the captures, and all the emulator needs. The others
+          write the EEPROM, read the firmware revision, drive the LEDs and read the sensors. Reads and writes share one
+          address, which moves on after every packet.</aside>
+      </section>
+
       <section id="eeprom" class="light" data-background-color="#DFEED5">
         <p class="eyebrow">Mapping the EEPROM</p>
         <h2>Everything the VNA needs lives in EEPROM</h2>
