@@ -463,7 +463,7 @@
         <div class="errfig" data-err="real">
           <div>
             <svg viewBox="0 0 1040 514" role="img"
-              aria-label="The same VNA front-end, now with delays inside the instrument and a cable between port 1 and the matching circuit, and an adapter at both ends of the cable. On click the measuring points move past the cable and the VNA outline extends to the edge of the circuit; a dim line marks where the instrument itself ends.">
+              aria-label="The same VNA front-end with only the 1 kilo-ohm resistor on port 1, behind a dashed box with a question mark where a matching circuit will go. On click, delays inside the instrument, a cable and an adapter at both ends of the cable appear. On the next click the measuring points move past the cable and the VNA outline extends to the edge of the circuit; a dim line marks where the instrument itself ends. On the last click the box is replaced by the matching circuit.">
               <!-- where the instrument itself ends, once the outline has moved on to the circuit -->
               <g data-err="edge" opacity="0"><path class="vbox" d="M560,2 V510" /><circle class="lcdot" cx="560" cy="380" r="10" /><circle class="lcdot" cx="560" cy="412" r="10" /></g>
               <g data-err="frontend"></g>   <!-- filled by the script -->
@@ -488,17 +488,22 @@
             </svg>
           </div>
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
-            aria-label="Smith chart. The true curve of the circuit stays visible in green, while the measured curve in pink curls away from it, twisted around the centre and no longer passing through it. On click the errors are removed and the curve lands on the true one again."></svg>
-          <span class="fragment" data-err="fix"></span>
+            aria-label="Smith chart at 868 megahertz with one dot. It starts at 1 kilo-ohm near open. With the interconnects it moves to the other side, about 2.3 ohm near short. Calibration brings it back to 1 kilo-ohm, and the matching circuit then moves it to 50 ohm in the centre."></svg>
+          <span class="fragment" data-step="bad"></span>
+          <span class="fragment" data-step="fix"></span>
+          <span class="fragment" data-step="match"></span>
         </div>
-        <aside class="notes">On arrival the delays, adapters and cable fade in one by one while the measured curve (0 to 2 GHz) curls away from the true one. Green: the circuit itself, as on the previous slide.
-          Pink: what the VNA shows. Delays inside the instrument and the cable all add up and turn the curve clockwise, about one and a
-          half extra turns per GHz; calculated for 15.8 cm of ideal cable in total. A delay only rotates, but the two imperfect adapters
-          (modelled as 0.6 and 0.9 pF to ground) add reflections of their own: even the match at 868 MHz is gone.
-          Fixtures do the same, and wireless isn’t better.
+        <aside class="notes">One frequency only, 868 MHz, and for now only the 1 kΩ: the dashed box is where our matching circuit will go.
+          An ideal VNA reads 1 kΩ, a dot near open.
+          [click] But: delays inside the instrument, a cable, and an adapter at both ends. They come in one by one from the circuit
+          outwards, and the dot follows each one: an adapter (modelled as 0.6 and 0.9 pF to ground) kinks it, a line only turns it
+          around the centre. 15.8 cm of ideal cable in total. The VNA now reads about 2.3 Ω: the 1 kΩ looks like almost a short, the
+          other side of the chart. Fixtures do the same, and wireless isn’t better.
           The circuit never changed. All of this is systematic, so we can calculate it away: calibration. don't say original, say physically correct.
-          [click] The correction: the same motion backwards, all errors shrink together until none is left. Meanwhile a₁ and b₁ move past the cable and become a′₁ and b′₁, and the VNA extends to the edge of our circuit:
-          that edge is the new calibration plane. The dim line is where the instrument itself ends. Cable, adapters and delay are still there (dimmed), but no longer in the result: pink is back on the physically correct green curve.</aside>
+          [click] The correction: the same path backwards. Meanwhile a₁ and b₁ move past the cable and become a′₁ and b′₁, and the VNA extends to the edge of our circuit:
+          that edge is the new calibration plane. The dim line is where the instrument itself ends. Cable, adapters and delay are still there (dimmed), but no longer in the result: the dot is back on the physically correct 1 kΩ.
+          [click] Only now does the matching circuit go in, and it does its job: 1 pF along a circle of constant conductance, 39 nH along a circle of constant resistance,
+          2 pF into the centre. 50 Ω.</aside>
       </section>
 
       <section id="calibration" class="light" data-background-color="#DFEED5">
@@ -2282,7 +2287,7 @@
         const [re, im] = z(f), [a, b] = inv([re + Z0, im]);
         return [(re - Z0) * a - im * b, (re - Z0) * b + im * a];
       };
-      window.piMatch = { F0, Z0, z, gamma };
+      window.piMatch = { F0, Z0, RL, C1, L, C2, z, gamma };
 
       // y = 0 is the top wire, which starts at x = 0. wide: with values and the waves a1 and b1; flat: with values and Z_in; small: symbols only, return wire from x = 10.
       const draw = (g, { c1, l, a, c2, r, h, values, waves }) => {
@@ -2529,6 +2534,18 @@
         return el;
       };
       const place = (el, [x, y]) => { el.setAttribute('cx', x.toFixed(2)); el.setAttribute('cy', y.toFixed(2)); };
+      // short, 50 Ω and open, marked and named
+      const marks = svg => {
+        for (const [re, label, anchor, dx] of [[-1, 'short', 'start', 16], [0, '50 Ω', 'middle', 0], [1, 'open', 'end', -16]]) {
+          add(svg, 'circle', { class: 'smark', cx: CX + R * re, cy: CY, r: 9 });
+          add(svg, 'text', { class: 'lcval slab', x: CX + R * re + dx, y: CY - 26, 'text-anchor': anchor }, label);
+        }
+      };
+      // impedance [re, im] as text, one decimal below 10 Ω
+      const zText = zz => {
+        const [re, im] = zz.map(x => Math.abs(x) < 9.95 ? Math.round(x * 10) / 10 : Math.round(x));
+        return `Z = ${re}${im ? ` ${im < 0 ? '−' : '+'} j${Math.abs(im)}` : ''} Ω`;
+      };
       const chart = (svg, id) => {
         add(add(svg, 'clipPath', { id }), 'circle', { cx: CX, cy: CY, r: R });
         const grid = add(svg, 'g', { class: 'sgrid', 'clip-path': `url(#${id})` });
@@ -2568,10 +2585,7 @@
         };
         let pos = 0, held = 0;
         add(svg, 'text', { class: 'sname', x: CX, y: -20, 'text-anchor': 'middle' }, '(Phillip) Smith Chart');
-        for (const [re, label, anchor, dx] of [[-1, 'short', 'start', 16], [0, '50 Ω', 'middle', 0], [1, 'open', 'end', -16]]) {
-          add(svg, 'circle', { class: 'smark', cx: CX + R * re, cy: CY, r: 9 });
-          add(svg, 'text', { class: 'lcval slab', x: CX + R * re + dx, y: CY - 26, 'text-anchor': anchor }, label);
-        }
+        marks(svg);
         const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
@@ -2580,10 +2594,9 @@
           const f = freqAt(pos);
           place(dot, px(gamma(f)));
           accent(pos);
-          const [re, im] = z(f).map(x => Math.abs(x) < 9.95 ? Math.round(x * 10) / 10 : Math.round(x));
           const label = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
           window.vnaPhasors(f, label);                                 // the phasors next to it show the same frequency
-          zval.textContent = `Z = ${re}${im ? ` ${im < 0 ? '−' : '+'} j${Math.abs(im)}` : ''} Ω`;
+          zval.textContent = zText(z(f));
         };
         slider.addEventListener('input', () => show(Math.abs(slider.value - MATCH) < PULL ? MATCH : +slider.value));
         slider.addEventListener('change', () => slider.blur());       // arrow keys keep changing slides
@@ -2606,14 +2619,39 @@
         range(svg);
       }
 
-      // starts out identical to the ideal slide, then the pink curve curls off the green one while the
-      // unwanted elements fade in one by one, the last one finishing together with the curve.
-      // On click the same motion runs back: the curve uncurls in one go, back onto the green one, while the parts dim one by one.
-      // The calibration plane moves along: a₁ and b₁ slide past the cable, and the VNA extends to the edge of the circuit.
+      // One impedance at F0, as a dot. It starts as the bare 1 kΩ on an ideal VNA, with a dashed box where the matching circuit
+      // will go. Click 1: the unwanted elements fade in one by one from the circuit outwards, and the dot takes each one in turn:
+      // a kink for an adapter, a turn for a line. Click 2: calibration, the same path backwards while the calibration plane moves
+      // along (a₁ and b₁ slide past the cable, the VNA extends to the edge of the circuit). Click 3: the matching circuit replaces
+      // the box, and the dot walks the textbook path to the centre: shunt C2, series L, shunt C1.
       function curl(fig, slide, svg) {
-        add(svg, 'polyline', { class: 'strail strueline', points: toPoints(curve(0)) });
-        const trail = add(svg, 'polyline', { class: 'strail' }), bad = [...fig.querySelector('[data-err="bad"]').children];
-        const trigger = fig.querySelector('[data-err="fix"]');
+        const { RL, C1, L, C2 } = window.piMatch, f = F0, MS_BAD = 4000, MS_MATCH = 3000;
+        const series = ([re, im], Lx) => {                           // z = (1 + Γ)/(1 − Γ) + jωL/Z0, back to Γ
+          const d = (1 - re) ** 2 + im * im, r = (1 - re * re - im * im) / d, x = 2 * im / d + 2 * Math.PI * f * Lx / Z0;
+          const e = (r + 1) ** 2 + x * x;
+          return [(r * r + x * x - 1) / e, 2 * x / e];
+        };
+        const G0 = [(RL - Z0) / (RL + Z0), 0];
+        const clamp = v => Math.max(0, Math.min(1, v));
+        const ease = v => { const c = clamp(v); return c * c * (3 - 2 * c); };
+        // progress of each stage, 0–1, from the load outwards: 0.6 pF adapter, cable, 0.9 pF adapter, delay inside the VNA
+        const seenAt = p => line(shunt(line(shunt(G0, f, p[0] * CA), f, p[1] * CABLE), f, p[2] * CB), f, p[3] * INNER);
+        const matchAt = q => shunt(series(shunt(G0, f, q[0] * C2), q[1] * L), f, q[2] * C1);
+        const stages = (t, n) => Array.from({ length: n }, (_, i) => ease(t * n - i));
+        const zOf = ([re, im]) => { const d = (1 - re) ** 2 + im * im; return [Z0 * (1 - re * re - im * im) / d, Z0 * 2 * im / d]; };
+
+        // the front-end, without the matching circuit: a dashed box with a through in its place
+        const pi = fig.querySelector('[data-pi]');
+        const parts = [...pi.querySelectorAll('[data-part="c1"], [data-part="l"], [data-part="c2"], .lcnode')];
+        const part = k => pi.querySelector(`[data-part="${k}"]`);
+        const hint = add(pi, 'g', {});
+        add(hint, 'path', { class: 'lcline', d: 'M50,0 H225' });
+        add(hint, 'rect', { class: 'vhint', x: 22, y: -34, width: 226, height: 168, rx: 14 });
+        add(hint, 'text', { class: 'lcval', x: 135, y: 64, 'text-anchor': 'middle', style: 'font-size:44px' }, '?');
+
+        const bad = [...fig.querySelector('[data-err="bad"]').children];
+        const steps = ['bad', 'fix', 'match'].map(k => fig.querySelector(`[data-step="${k}"]`));
+        const STAGE = [3, 1, 3, 2, 1, 0];                            // stage of each unwanted element: taps and delay with the delay
         const DIM = .25;                                             // opacity of a corrected part
         // how far everything moves along x. The original edge moves with the cable, so the cable stays outside the instrument
         const TAP_A = 320, TAP_B = 210, PLANE = 175, DELAY = -124, CABLE_X = -300, EDGE = .4;
@@ -2628,52 +2666,76 @@
           old.after(next);
           return [old, next];
         });
-        range(svg);
-        let raf = null, now = null;                                  // now: the frame on screen
-        const ease = v => { const c = Math.max(0, Math.min(1, v)); return c * c * (3 - 2 * c); };
-        const draw = (k, opacity, m) => {                            // m: 0 is the plane inside the VNA, 1 at the circuit
-          now = { k, opacity };
-          trail.setAttribute('points', toPoints(curve(k)));
+
+        marks(svg);
+        const trail = add(svg, 'polyline', { class: 'strail', opacity: .35 });
+        const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
+        const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
+
+        // one frame of a step at progress t: step 0 is the start, 1–3 the step that the click of that number brings in
+        const scene = (step, t) => {
+          // where the dot is, as a function of the step's progress, and the unwanted elements' opacity
+          const at = { 0: () => G0, 1: u => seenAt(stages(u, 4)), 2: u => seenAt(stages(1 - u, 4)),
+            3: u => matchAt(stages((u - .2) / .8, 3)) }[step];
+          const opacity = bad.map((_, i) => {
+            const s = STAGE[i], gone = GONE.includes(i) ? 0 : DIM;
+            if (step === 0) return 0;
+            if (step === 1) return ease((t * 4 - s) * 2);
+            if (step === 2) return 1 + (gone - 1) * ease(((1 - t) * 4 - s) * -2 + 2);
+            return gone;
+          });
+          const m = step < 2 ? 0 : step === 2 ? ease(t) : 1;           // 0: plane inside the VNA, 1: at the circuit
+          const shown = step < 3 ? 0 : ease(t / .2);                   // the matching circuit instead of the box
+          const pts = Array.from({ length: 241 }, (_, i) => at(t * i / 240));
+          const g = pts[pts.length - 1];
+          trail.setAttribute('points', step ? toPoints(pts.map(px)) : '');
+          place(dot, px(g));
+          zval.textContent = `${F0 / 1e6} MHz: ${zText(zOf(g))}`;
           bad.forEach((el, i) => el.setAttribute('opacity', opacity[i].toFixed(3)));
           moving.forEach(([el, dx]) => el.setAttribute('transform', `translate(${(dx * m).toFixed(2)} 0)`));
           box.setAttribute('width', (boxW + PLANE * m).toFixed(2));
           edge.setAttribute('opacity', (EDGE * m).toFixed(3));
           const swap = ease(m * 3 - 1);
           for (const [old, next] of names) { old.setAttribute('opacity', 1 - swap); next.setAttribute('opacity', swap); }
+          parts.forEach(el => el.setAttribute('opacity', shown.toFixed(3)));
+          hint.setAttribute('opacity', (1 - shown).toFixed(3));
+          ['c2', 'l', 'c1'].forEach((k, i) => {                        // a part lights up while the dot takes it
+            const s = step < 3 ? -1 : ((t - .2) / .8) * 3 - i, on = clamp(s * 4) * (1 - clamp((s - .75) * 4));
+            part(k).style.setProperty('--on', (on * 100).toFixed(1) + '%');
+          });
         };
-        const drawBad = t => draw(ease(t), bad.map((_, i) => ease(t * bad.length - i)), 0);
-        const drawFix = (t, from) => draw(from.k * (1 - ease(t)),
-          from.opacity.map((o, i) => o + ((GONE.includes(i) ? 0 : DIM) - o) * ease(t * bad.length - i)), ease(t));
-        const run = frame => {
+
+        let raf = null, playing = false, drawn = -1;                 // drawn: the step whose end state is on screen
+        const state = () => steps.filter(el => el.classList.contains('visible')).length;
+        const run = (step, ms) => {
           cancelAnimationFrame(raf);
-          frame(0);                                                  // right away, so the end state never flashes
+          scene(step, 0);                                            // right away, so the end state never flashes
+          playing = true; drawn = step;
           let t0 = null;
-          const step = ts => {
+          const frame = ts => {
             t0 ??= ts;
-            const t = Math.min(1, (ts - t0) / MS);
-            frame(t);
-            if (t < 1) raf = requestAnimationFrame(step);
+            const t = Math.min(1, (ts - t0) / ms);
+            scene(step, t);
+            if (t < 1) raf = requestAnimationFrame(frame); else playing = false;
           };
-          raf = requestAnimationFrame(step);
+          raf = requestAnimationFrame(frame);
         };
-        const rest = () => {                                         // finished, without animation
-          cancelAnimationFrame(raf);
-          if (trigger.classList.contains('visible')) drawFix(1, { k: 1, opacity: bad.map(() => 1) }); else drawBad(1);
-        };
-        // coming back from a later slide, or arriving with rapid navigation, shows the finished curve
-        const arrive = ({ previousSlide: from }) => {
-          if (Reveal.getCurrentSlide() !== slide) return cancelAnimationFrame(raf);
-          const later = from && slide.compareDocumentPosition(from) & Node.DOCUMENT_POSITION_FOLLOWING;
-          if (window.skipTransitions || later || trigger.classList.contains('visible')) rest(); else run(drawBad);
-        };
+        const rest = () => { cancelAnimationFrame(raf); playing = false; drawn = state(); scene(drawn, 1); };   // finished, without animation
+        let arrived = 0;                                             // when this slide was last arrived at
+        const arrive = () => { arrived = performance.now(); rest(); };
         Reveal.on('ready', arrive);
         Reveal.on('slidechanged', arrive);
+        // reveal.js shows the fragments of a URL like #/interconnect/1 after 'ready', without an event: follow the classes too
+        new MutationObserver(() => { if (!playing && state() !== drawn) rest(); })
+          .observe(steps[0].parentNode, { subtree: true, attributeFilter: ['class'] });
+        // a click animates its step. Fragments shown while arriving (a URL with a fragment in it) or several at once show the end state
         Reveal.on('fragmentshown', e => {
-          if (e.fragment !== trigger) return;
-          const from = now;                                          // also when clicked before the curve has finished curling
-          run(t => drawFix(t, from));
+          const shown = e.fragments || [e.fragment];
+          if (!shown.some(el => steps.includes(el))) return;
+          const step = state(), click = shown.length === 1 && performance.now() - arrived > 300 && !window.skipTransitions;
+          if (click && Reveal.getCurrentSlide() === slide) run(step, step === 3 ? MS_MATCH : MS_BAD); else rest();
         });
-        Reveal.on('fragmenthidden', e => { if (e.fragment === trigger) rest(); });
+        Reveal.on('fragmenthidden', e => { if (steps.includes(e.fragment)) rest(); });
         rest();
       }
 

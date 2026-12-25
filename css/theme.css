@@ -423,7 +423,8 @@ table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400
 .light .errfig text, .light .errfig .lcnode { fill: var(--cB); }
 .light .errfig .lcline { stroke: var(--cB); }
 /* parts of the matching circuit: --on is set by the tuning script, 0 % plain to 100 % accent */
-.errfig .tune .lcpart .lcline { stroke: color-mix(in srgb, var(--c4) var(--on, 0%), var(--cA)); }
+.errfig .lcpart .lcline { stroke: color-mix(in srgb, var(--c4) var(--on, 0%), var(--cA)); }
+.errfig .vhint { fill: none; stroke: var(--cA); stroke-width: 3; stroke-dasharray: 12 10; opacity: .7; }   /* where the matching circuit will go */
 .light .errfig .lcdot, .light .errfig .smark { fill: var(--c9); }
 .light .errfig .sgrid * { stroke: var(--c8); }
 .light .errfig .srim { stroke: var(--c9); }
