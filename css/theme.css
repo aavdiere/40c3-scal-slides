@@ -251,16 +251,10 @@ table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400
 /* die photo: whole die first, then zoom to SCal's bond pads, the 248x294 px at (733, 290) in the 1272x1906 photo.
    That part is wider than the die, so the frame widens along with the zoom.
    Then the circuit between the pads, turned 90° clockwise. The origin is the centre of that circuit. */
-.reveal .diezoom { width: 721px; overflow: hidden; transition: width 1200ms ease-in-out; }
-.reveal .diezoom img { display: block; width: 721px; height: 1080px; max-width: none; max-height: none; margin: 0; transform-origin: 483.8px 247.9px; transition: transform 1200ms ease-in-out; }
-.reveal .diezoom:has(.fragment.visible) { width: 911px; }
-.reveal .diezoom:has(.fragment.visible) img { transform: translate(-40px, 294px) rotate(0deg) scale(6.481); }
-.reveal .diezoom:has(.core.visible) img { transform: translate(-28px, 292px) rotate(90deg) scale(10.3); }
-.diezoom svg { position: absolute; left: 0; top: 0; width: 911px; height: 1080px; opacity: 0; }
-.diezoom:has(.core.visible) svg { opacity: 1; transition: opacity 400ms 1100ms; }
-.diezoom svg :is(rect, path) { fill: none; stroke: var(--c4); stroke-width: 3; }
-.diezoom svg text { fill: #fff; font-family: var(--mono-bold); font-size: 28px; }
-.diezoom svg text.port { fill: var(--c4); }
+.reveal .diezoom { width: 721px; overflow: hidden; }
+.reveal .diezoom img { display: block; width: 721px; height: 1080px; max-width: none; max-height: none; margin: 0; }
+.diezoom svg { position: absolute; left: 0; top: 0; width: 721px; height: 1080px; }
+.diezoom svg rect { fill: none; stroke: var(--c4); stroke-width: 6; }
 
 /* patents slide: the SOLT drawing under the table, the line drawing next to it */
 .patfigs { display: grid; grid-template-columns: 780px 1fr; gap: 56px; margin-top: 24px; align-items: end; }
