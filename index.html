@@ -2625,7 +2625,7 @@
       // along (a₁ and b₁ slide past the cable, the VNA extends to the edge of the circuit). Click 3: the matching circuit replaces
       // the box, and the dot walks the textbook path to the centre: shunt C2, series L, shunt C1.
       function curl(fig, slide, svg) {
-        const { RL, C1, L, C2 } = window.piMatch, f = F0, MS_BAD = 4000 / 1.5, MS_MATCH = 3000;   // ms per click: interconnects and calibration, matching circuit
+        const { RL, C1, L, C2 } = window.piMatch, f = F0, MS_BAD = 4000 / 1.5, MS_MATCH = 3000 / 1.5;   // ms per click: interconnects and calibration, matching circuit
         const series = ([re, im], Lx) => {                           // z = (1 + Γ)/(1 − Γ) + jωL/Z0, back to Γ
           const d = (1 - re) ** 2 + im * im, r = (1 - re * re - im * im) / d, x = 2 * im / d + 2 * Math.PI * f * Lx / Z0;
           const e = (r + 1) ** 2 + x * x;
