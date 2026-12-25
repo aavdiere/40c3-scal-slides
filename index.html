@@ -403,7 +403,7 @@
           left, so b1 is 90 % the size of a1 (82 % of the power), both arrows line up, close to open. Turn the f knob (pot 1)
           or drag the slider, linear from 1 to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
           disappears and the dot lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
-          everything is reflected. The parts light up in pink as they come into play: first 1 pF, then 39 nH, then 2 pF.
+          everything is reflected. The parts light up in pink as they come into play: at the start only 1 kΩ, which fades out over the first few clicks; then 1 pF, then 39 nH, then 2 pF.
           At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.</aside>
       </section>
 
@@ -2290,16 +2290,17 @@
         // incident or reflected wave at the input: arrow at height y, its name dy below that
         const wave = (cls, name, y, dy, d) => `<path class="lcline ${cls}" d="${d}" /><text class="vwave ${cls}" x="38" y="${y + dy}" text-anchor="middle">${name}</text>`;
         const text = (x, y, s, anchor = 'start') => `<text class="lcval" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
-        // C1, L and C2 are separate from the other wires, each with its leads and value, so that the Smith slide can colour them
+        // C1, L, C2 and R are separate from the other wires, each with its leads and value, so that the Smith slide can colour them
         const part = (name, d, label) => `<g class="lcpart" data-part="${name}"><path class="lcline" d="${d}" />${values ? label : ''}</g>`;
-        g.innerHTML = `<path class="lcline" d="M0,0 H${c1} M${c2},0 H${r} V${m - rh / 2} M${r},${m + rh / 2} V${h} H${values ? 0 : 10}" />`
+        g.innerHTML = `<path class="lcline" d="M0,0 H${c1} M${c2},0 H${r} M${r},${h} H${values ? 0 : 10}" />`
           + part('c1', cap(c1), text(c1 + 40, m + 9, '2 pF')) + part('c2', cap(c2), text(c2 + 40, m + 9, '1 pF'))
           + part('l', `M${c1},0 H${l} ${arcs}H${c2}`, text(l + 4 * a, -30, '39 nH', 'middle'))
-          + `<rect class="lcline" x="${r - rw}" y="${m - rh / 2}" width="${2 * rw}" height="${rh}" />`
+          // the resistor too, with square ends on its leads so that the corners with the wires stay closed
+          + `<g class="lcpart" data-part="r"><path class="lcline" stroke-linecap="square" d="M${r},0 V${m - rh / 2} M${r},${m + rh / 2} V${h}" />`
+          + `<rect class="lcline" x="${r - rw}" y="${m - rh / 2}" width="${2 * rw}" height="${rh}" />${values ? text(r + 28, m + 9, '1 kΩ') : ''}</g>`
           + [c1, c2].map(x => `<circle class="lcnode" cx="${x}" cy="0" r="5" /><circle class="lcnode" cx="${x}" cy="${h}" r="5" />`).join('')
           + (values
             ? `<circle class="lcdot" cx="0" cy="0" r="8" /><circle class="lcdot" cx="0" cy="${h}" r="8" />`
-              + text(r + 28, m + 9, '1 kΩ')
               + (waves
                 ? wave('vg', 'a₁', m - 32, -16, `M0,${m - 32} H76 M65,${m - 42} L76,${m - 32} L65,${m - 22}`)
                   + wave('vp', 'b₁', m + 32, 38, `M76,${m + 32} H0 M11,${m + 22} L0,${m + 32} L11,${m + 42}`)
@@ -2551,9 +2552,10 @@
         const FBOT = 1e6, FTOP = 20e9, SPREAD = 8, MATCH = 500;
         const freqAt = v => v <= MATCH ? FBOT + (F0 - FBOT) * v / MATCH : F0 + (FTOP - F0) * Math.expm1(SPREAD * (v - MATCH) / (1000 - MATCH)) / Math.expm1(SPREAD);
         const STEP = 20, PULL = 10, HOLD = 3;      // slider units per click and snap range; clicks to turn the knob off the match
-        // Accent colour of the parts, 0–1 by slider position: 1 pF, 39 nH and 2 pF fade in one after the other up to the
-        // match, then 1 pF and 39 nH fade out again and 2 pF stays. [fade in from, to, fade out from, to]
-        const ACCENT = { c2: [0, 140, 580, 740], l: [160, 320, 740, 900], c1: [320, MATCH] };
+        // Accent colour of the parts, 0–1 by slider position: 1 kΩ is on at the start and fades out over the first few
+        // clicks; 1 pF, 39 nH and 2 pF fade in one after the other up to the match, then 1 pF and 39 nH fade out again
+        // and 2 pF stays. [fade in from, to, fade out from, to]
+        const ACCENT = { r: [-1, 0, 40, 160], c2: [0, 140, 580, 740], l: [160, 320, 740, 900], c1: [320, MATCH] };
         const fade = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
         const accent = v => {
           for (const [part, [a, b, c, d]] of Object.entries(ACCENT)) {
