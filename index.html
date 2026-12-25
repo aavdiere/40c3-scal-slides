@@ -492,8 +492,8 @@
           <span class="fragment" data-err="fix"></span>
         </div>
         <aside class="notes">On arrival the delays, adapters and cable fade in one by one while the measured curve (0 to 2 GHz) curls away from the true one. Green: the circuit itself, as on the previous slide.
-          Pink: what the VNA shows. Delays inside the instrument and the cable all add up and turn the curve clockwise, just over one
-          extra turn per GHz; calculated for 12 cm of ideal cable in total. A delay only rotates, but the two imperfect adapters
+          Pink: what the VNA shows. Delays inside the instrument and the cable all add up and turn the curve clockwise, about one and a
+          half extra turns per GHz; calculated for 15.8 cm of ideal cable in total. A delay only rotates, but the two imperfect adapters
           (modelled as 0.6 and 0.9 pF to ground) add reflections of their own: even the match at 868 MHz is gone.
           Fixtures do the same, and wireless isn’t better.
           The circuit never changed. All of this is systematic, so we can calculate it away: calibration. don't say original, say physically correct.
@@ -2503,7 +2503,7 @@
     (() => {
       const R = 250, CX = 270, CY = 262, FMAX = 2e9, MS = 2500, N = 1600;
       const { F0, Z0, z, gamma } = window.piMatch;
-      const VEL = 2e8, CABLE = 0.11, INNER = 0.01, CA = 0.6e-12, CB = 0.9e-12;   // 12 cm in total, adapter capacitances
+      const VEL = 2e8, CABLE = 0.11, INNER = 0.048, CA = 0.6e-12, CB = 0.9e-12;   // 15.8 cm in total (a bare 1 kΩ would read ≈ 2.3 Ω at 868 MHz), adapter capacitances
       const px = ([re, im]) => [CX + R * re, CY - R * im];
       // reflection seen through a lossless line, and past a capacitor to ground
       const line = ([re, im], f, len) => {
