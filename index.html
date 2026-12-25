@@ -345,92 +345,64 @@
       <section id="vna" data-background-color="#031202">
         <p class="eyebrow">The instrument</p>
         <h2>A vector network analyzer (VNA) measures these reflections</h2>
-        <div class="lcfig vnafig">
-          <svg viewBox="0 0 1664 540" role="img"
-            aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our circuit. One directional coupler taps the sent wave a1 into a receiver, another taps the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is an arrow that stands still: a complex number.">
-            <defs>
-              <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
-              <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
-              <marker id="vna-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DFEED5" /></marker>
-            </defs>
-            <!-- instrument -->
-            <rect class="vbox" x="2" y="2" width="1100" height="536" />
-            <text class="vname" x="28" y="56">VNA</text>
-
-            <!-- source and main line -->
-            <circle class="lcline" cx="130" cy="400" r="36" />
-            <path class="lcline" d="M108,400 q11,-24 22,0 t22,0" />
-            <text x="130" y="348" text-anchor="middle">source</text>
-            <text class="lcval" data-ph="f" x="220" y="482"></text>
-            <!-- a wire pair, like the cable of the live demo: signal, and ground right below it -->
-            <path class="lcline" d="M166,400 H1320 M130,436 V500 H200 V432 H1330 V500" />
-
-            <!-- couplers and receivers -->
-            <path class="lcline vg" d="M300,378 H345 V162 H384" marker-end="url(#vna-g)" />
-            <path class="lcline vp" d="M640,378 H595 V162 H556" marker-end="url(#vna-p)" />
-            <!-- a1 and b1 as phasors in one dial, so the phase between them shows; the script turns them and sets S11 -->
-            <g data-ph="ab" transform="translate(470 162)">
-              <circle class="phrim" r="82" /><path class="phaxis" d="M-82,0 H82 M0,-82 V82" />
-              <path class="pharc" data-ph="arc" />
-              <path class="lcline vg" data-ph="a" d="M0,0 H82" marker-end="url(#vna-g)" />
-              <path class="lcline vp" data-ph="b" d="M0,0 H82" marker-end="url(#vna-p)" />
-              <text class="lcval" data-ph="phi" text-anchor="middle">φ</text>
-            </g>
-            <text x="372" y="138" text-anchor="end">sent <tspan class="vwave vg">a₁</tspan></text>
-            <text x="566" y="138">reflected <tspan class="vwave vp">b₁</tspan></text>
-
-            <!-- the ratio -->
-            <g transform="translate(880 162)">
-              <circle class="phrim" r="82" /><path class="phaxis" d="M-82,0 H82 M0,-82 V82" />
-              <path class="pharc" data-ph="sarc" />
-              <path class="lcline phs" data-ph="s" d="M0,0 H82" marker-end="url(#vna-s)" />
-              <text class="lcval" data-ph="sphi" text-anchor="middle">φ</text>
-            </g>
-            <text x="880" y="58" text-anchor="middle">ratio <tspan class="vwave phw">S₁₁</tspan></text>
-            <text class="vratio" x="880" y="286" text-anchor="middle">S₁₁ = <tspan class="vp">b₁</tspan> / <tspan class="vg">a₁</tspan></text>
-            <text class="lcval" data-ph="val" x="880" y="322" text-anchor="middle"></text>
-            <text x="880" y="354" text-anchor="middle">size + phase = complex number</text>
-
-            <!-- port and device under test -->
-            <circle class="lcdot" cx="1102" cy="400" r="10" /><circle class="lcdot" cx="1102" cy="432" r="10" />
-            <text class="lcval" x="1126" y="500">port 1</text>
-            <g data-pi="small" transform="translate(1320 400)"></g>
-            <text class="lcval" x="1490" y="350" text-anchor="middle">our circuit</text>
-            <path class="lcline vg" d="M1136,374 H1286" marker-end="url(#vna-g)" />
-            <path class="lcline vp" d="M1286,458 H1136" marker-end="url(#vna-p)" />
-          </svg>
-        </div>
-        <aside class="notes">A wave goes in, part of it bounces back. Each wave has a size and a phase, so each is a complex
-          number: an arrow. Length is the size, angle is the phase. Both arrows turn at the signal frequency (slowed down
-          enormously here), but the angle φ between them never changes. Divide them and the turning cancels: S11 stands still.
-          Its length says how much comes back, its angle how far b1 is shifted against a1. Shown: our matching circuit,
-          starting at 0 Hz: only the 1 kΩ is left, so b1 is 90 % the size of a1 (82 % of the power) and both arrows line up. Turn the f knob (pot 1)
-          and b1 falls behind; at 868 MHz it disappears, that is the match. The next slide
-          starts at 0 Hz again. The circle around the S11 arrow is about to become the Smith chart.</aside>
-      </section>
-
-      <section id="smith" class="light" data-background-color="#DFEED5">
-        <p class="eyebrow">The Smith chart</p>
-        <h2>Horrifying students since 1939</h2>
         <div class="errfig" data-err="tune">
-          <div class="tune">
-            <div class="stack">
-              <p>From that ratio we can calculate impedance.</p>
-            </div>
-            <svg viewBox="0 0 1040 240" role="img"
-              aria-label="The matching circuit from before: 2 picofarad to ground, 39 nanohenry in series, then 1 picofarad and 1 kilo-ohm to ground, with its input impedance at the chosen frequency.">
-              <g data-pi="flat" transform="translate(60 64)"></g>
-              <text class="lcval sread" data-err="f" x="730" y="124"></text>
-              <text class="lcval sread sz" data-err="z" x="730" y="176"></text>
+          <div class="tune vnafig">
+            <svg viewBox="0 0 1040 514" role="img"
+              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the sent wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it.">
+              <defs>
+                <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
+                <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
+              </defs>
+              <!-- instrument -->
+              <rect class="vbox" x="2" y="2" width="598" height="508" />
+              <text class="vname" x="24" y="52">VNA</text>
+
+              <!-- source and main line, a wire pair: signal, and ground right below it -->
+              <circle class="lcline" cx="70" cy="380" r="34" />
+              <path class="lcline" d="M50,380 q10,-22 20,0 t20,0" />
+              <text x="70" y="330" text-anchor="middle">source</text>
+              <text class="lcval" data-ph="f" x="150" y="462"></text>
+              <path class="lcline" d="M104,380 H735 M70,414 V480 H130 V412 H745 V480" />
+
+              <!-- couplers, and a1 and b1 as phasors in one dial, so the phase between them shows; the script turns them -->
+              <path class="lcline vg" d="M120,358 H150 V150 H224" marker-end="url(#vna-g)" />
+              <path class="lcline vp" d="M500,358 H470 V150 H396" marker-end="url(#vna-p)" />
+              <g data-ph="ab" transform="translate(310 150)">
+                <circle class="phrim" r="82" /><path class="phaxis" d="M-82,0 H82 M0,-82 V82" />
+                <path class="pharc" data-ph="arc" />
+                <path class="lcline vg" data-ph="a" d="M0,0 H82" marker-end="url(#vna-g)" />
+                <path class="lcline vp" data-ph="b" d="M0,0 H82" marker-end="url(#vna-p)" />
+                <text class="lcval" data-ph="phi" text-anchor="middle">φ</text>
+              </g>
+              <text x="218" y="126" text-anchor="end">sent <tspan class="vwave vg">a₁</tspan></text>
+              <text x="402" y="126">reflected <tspan class="vwave vp">b₁</tspan></text>
+
+              <!-- the ratio, plotted on the Smith chart -->
+              <text class="vratio" x="310" y="296" text-anchor="middle" style="font-size:34px">S₁₁ = <tspan class="vp">b₁</tspan> / <tspan class="vg">a₁</tspan></text>
+              <text class="lcval" data-ph="val" x="310" y="330" text-anchor="middle"></text>
+
+              <!-- port and device under test -->
+              <circle class="lcdot" cx="600" cy="380" r="10" /><circle class="lcdot" cx="600" cy="412" r="10" />
+              <text class="lcval" x="622" y="482">port 1</text>
+              <g data-pi="small" transform="translate(735 380)"></g>
+              <text class="lcval" x="905" y="326" text-anchor="middle">our circuit</text>
+              <path class="lcline vg" d="M630,354 H704" marker-end="url(#vna-g)" />
+              <path class="lcline vp" d="M704,438 H630" marker-end="url(#vna-p)" />
             </svg>
             <label class="fctl">f <input data-err="slider" type="range" min="0" max="1000" step="any" value="0"></label>
           </div>
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
-            aria-label="Smith chart with short at the left edge, open at the right edge and 50 ohm in the centre. A dot shows the matching circuit at the chosen frequency; it reaches the centre at 868 megahertz."></svg>
+            aria-label="Smith chart with short at the left edge, open at the right edge and 50 ohm in the centre. S11 of the matching circuit at the chosen frequency is a dot on it, with the impedance below; it reaches the centre at 868 megahertz."></svg>
         </div>
-        <aside class="notes">Only teach the three points the audience needs for the results slides. The dot starts at 0 Hz. Turn the f knob
-          (pot 1) or drag the slider, linear from 0 to 868 MHz, then in ever bigger steps to 20 GHz: the dot is the matching circuit from before. At 0 Hz only the 1 kΩ is left,
-          close to open. At 868 MHz it lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
+        <aside class="notes">A wave goes in, part of it bounces back. Each wave has a size and a phase, so each is a complex
+          number: an arrow. Length is the size, angle is the phase. Both arrows turn at the signal frequency (slowed down
+          enormously here), but the angle φ between them never changes. Divide them and the turning cancels: S11 stands still.
+          Its length says how much comes back, its angle how far b1 is shifted against a1. That standing arrow is the line
+          from the centre of the Smith chart to the pink dot, and from it we can calculate impedance (shown below the chart).
+          Only teach the three points the audience needs for the results slides. The dot starts at 0 Hz: only the 1 kΩ is
+          left, so b1 is 90 % the size of a1 (82 % of the power), both arrows line up, close to open. Turn the f knob (pot 1)
+          or drag the slider, linear from 0 to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
+          disappears and the dot lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
           everything is reflected. The parts light up in pink as they come into play: first 1 pF, then 39 nH, then 2 pF.
           At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.</aside>
       </section>
@@ -2343,8 +2315,8 @@
     })();
   </script>
   <script>
-    // VNA slide: a1 and b1 = S11 · a1 as rotating phasors, S11 as the arrow that stands still. Values of piMatch at the
-    // frequency of the Smith slide, whose script calls vnaPhasors() with every change; MIDI pot 1 works on both slides.
+    // VNA slide: a1 and b1 = S11 · a1 as rotating phasors; S11 itself stands still, on the slide's Smith chart. Values of
+    // piMatch at the frequency of that chart, whose script calls vnaPhasors() with every change.
     (() => {
       const R = 82, TURN = 4000;                            // ms per turn
       const slide = document.getElementById('vna'), $ = k => slide.querySelector(`[data-ph="${k}"]`);
@@ -2365,11 +2337,9 @@
       window.vnaPhasors = (f, label) => {
         const [re, im] = window.piMatch.gamma(f);
         size = Math.hypot(re, im); phase = Math.atan2(im, re);
-        arrow('s', size, phase);
-        angle('sarc', 'sphi', 0);
         const show = (ks, on) => ks.forEach(k => { $(k).style.display = on ? '' : 'none'; });
-        show(['b', 's', 'arc', 'sarc'], size > 0.005);                // matched: nothing comes back, so no phase either
-        show(['phi', 'sphi'], size > 0.005 && Math.abs(phase) > 0.3);  // no room for the letter in a narrow angle
+        show(['b', 'arc'], size > 0.005);                // matched: nothing comes back, so no phase either
+        show(['phi'], size > 0.005 && Math.abs(phase) > 0.3);  // no room for the letter in a narrow angle
         const deg = Math.round(phase * 180 / Math.PI);
         $('val').textContent = size > 0.005 ? `= ${size.toFixed(2)} ∠ ${deg < 0 ? '−' : ''}${Math.abs(deg)}°` : '= 0';
         $('f').textContent = label;
@@ -2524,7 +2494,7 @@
     })();
   </script>
   <script>
-    // Smith charts of the piMatch circuit. "tune": one dot, at the frequency of the slider or MIDI pot 1. "ideal": the
+    // Smith charts of the piMatch circuit. "tune": S11 as a line from the centre to a dot, at the frequency of the slider or MIDI pot 1. "ideal": the
     // finished curve, 0 to 2 GHz. "real": on arrival that curve curls into the one seen through cable and adapters, and back on click. Green: true, pink: what the VNA shows.
     (() => {
       const R = 250, CX = 270, CY = 262, FMAX = 2e9, MS = 2500, N = 1600;
@@ -2597,17 +2567,20 @@
           add(svg, 'circle', { class: 'smark', cx: CX + R * re, cy: CY, r: 9 });
           add(svg, 'text', { class: 'lcval slab', x: CX + R * re + dx, y: CY - 26, 'text-anchor': anchor }, label);
         }
-        const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
+        const s11 = add(svg, 'path', { class: 's11' }), dot = add(svg, 'circle', { class: 'sdot', r: 13 });
+        const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
           pos = Math.max(0, Math.min(1000, v));
           slider.value = pos;
           const f = freqAt(pos);
-          place(dot, px(gamma(f)));
+          const at = px(gamma(f));
+          place(dot, at);
+          s11.setAttribute('d', `M${CX},${CY} L${at.map(v => v.toFixed(2)).join()}`);
           accent(pos);
           const [re, im] = z(f).map(x => Math.abs(x) < 9.95 ? Math.round(x * 10) / 10 : Math.round(x));
-          const label = $('f').textContent = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
-          window.vnaPhasors(f, label);                                 // the VNA slide shows the same frequency
-          $('z').textContent = `Z = ${re}${im ? ` ${im < 0 ? '−' : '+'} j${Math.abs(im)}` : ''} Ω`;
+          const label = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
+          window.vnaPhasors(f, label);                                 // the phasors next to it show the same frequency
+          zval.textContent = `Z = ${re}${im ? ` ${im < 0 ? '−' : '+'} j${Math.abs(im)}` : ''} Ω`;
         };
         slider.addEventListener('input', () => show(Math.abs(slider.value - MATCH) < PULL ? MATCH : +slider.value));
         slider.addEventListener('change', () => slider.blur());       // arrow keys keep changing slides
@@ -2617,10 +2590,9 @@
           const next = pos + d * STEP;
           show(pos !== MATCH && (pos - MATCH) * (next - MATCH) <= 0 ? MATCH : next);   // stop on the match when crossing it
         };
-        const slides = [slide, document.getElementById('vna')];
-        for (const s of slides) window.freqKnobs.set(s, knob);
+        window.freqKnobs.set(slide, knob);
         const reset = () => { held = 0; show(0); };
-        Reveal.on('slidechanged', e => { if (slides.includes(e.currentSlide)) reset(); });   // start afresh on both slides
+        Reveal.on('slidechanged', e => { if (e.currentSlide === slide) reset(); });   // start afresh
         reset();
       }
 
