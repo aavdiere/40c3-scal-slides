@@ -5,6 +5,7 @@ Run from anywhere, after changing a schematic; needs kicad-cli. Writes assets/im
 the same units as data-view in index.html.
 """
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -31,6 +32,7 @@ COLOURS = {
     '#939390': '#5C665A', '#9B9B98': '#5C665A', '#A4A4A1': '#5C665A',   # unpopulated parts
 }
 DROP = {'heater-board': (185, 134.5, 272.5, 158.5)}   # left out of the picture: x0 y0 x1 y1 in mm; the switch truth table
+POPULATE = {'heater-board'}   # draw the unpopulated parts like any other: no cross, not gray
 STROKE = 1.4   # thicker lines than on paper, for the projector
 
 
@@ -64,8 +66,13 @@ def convert(svg, drop=None):
 
 with tempfile.TemporaryDirectory() as tmp:
     for name, board in BOARDS.items():
+        source = KICAD / board
+        if name in POPULATE:   # in a copy, the board itself keeps its flags
+            source = Path(shutil.copytree(source, Path(tmp) / 'src' / board))
+            sch = source / f'{board}.kicad_sch'
+            sch.write_text(sch.read_text().replace('(dnp yes)', '(dnp no)'))
         subprocess.run(['kicad-cli', 'sch', 'export', 'svg', '--exclude-drawing-sheet', '--no-background-color',
-                        '-o', tmp, KICAD / board / f'{board}.kicad_sch'], check=True, stdout=subprocess.DEVNULL)
+                        '-o', tmp, source / f'{board}.kicad_sch'], check=True, stdout=subprocess.DEVNULL)
         target = SLIDES / 'assets/img' / f'sch-{name}.svg'
         target.write_text(convert((Path(tmp) / f'{board}.svg').read_text(), DROP.get(name)))
         print(target.relative_to(SLIDES), target.stat().st_size // 1024, 'kB')
