@@ -1518,30 +1518,6 @@
         <aside class="notes">This is an idea, nothing is built yet. Rigol and R&amp;S protocols still need reversing.</aside>
       </section>
 
-      <section id="future" class="light" data-background-color="#DFEED5">
-        <p class="eyebrow">What comes next</p>
-        <h2>The distributed line</h2>
-        <div class="patfigs" style="grid-template-columns:640px 1fr; gap:72px; margin-top:40px; align-items:start">
-          <div class="stack">
-            <p style="font-size:36px; line-height:1.4">One transmission line, with <span class="hl">16 PIN diodes</span> to ground along the way.</p>
-            <p>Each diode shorts the line at a different distance from the port: a different phase, so a different
-              impedance.</p>
-            <p>Turn them all off and it is a thru.</p>
-            <p style="margin-top:48px">Future ECals: maybe no fixed standards at all, but deliberately <span
-                class="hl">different impedances</span>.</p>
-          </div>
-          <figure>
-            <figcaption><b>Electronic calibration method and apparatus</b> · US5537046, Fig. 5</figcaption>
-            <img src="assets/img/patent-us5537046-fig5.png"
-              alt="Patent drawing: a chain of transmission line sections T1 to T17 between port 1 and port 2, with a switchable PIN diode to ground at every junction">
-          </figure>
-        </div>
-        <aside class="notes">Callback to the patents slide: so far everything was the switched SOLT patent, this is the
-          other one. Also on the list: wafer-level standards (switched calibration on-chip) and smarter maths (models
-          instead of measurements, more complex calibration methods). Reference Brecht’s thesis for the advanced
-          calibration methods. Check that Keysight is fine being quoted.</aside>
-      </section>
-
       <!-- ===== s8: open questions and thanks. ===== -->
 
       <section id="asks" data-background-color="#031202">
@@ -2027,6 +2003,30 @@
         </div>
         <img class="landed" src="assets/img/board-usb.webp" alt="The USB riser, seen from the front">
         <aside class="notes">Power: USB-C with ESD protection, a feed-through capacitor on the 5 V, a linear regulator to 3.4 V for the digital side. STM32F042: eight pins for the RF switches, one ADC input for the temperature, two LEDs. Two 8-pin headers to the main board: 5 V, ground, eight switch lines, two for the heater. PB8 is also the boot pin, hence the 10k pull-down on S4C2. Crossed out = not populated, e.g. R5 for a digital heater loop. Programming goes through bare pads: no connector to pay for. The programmer can power the board through D3.</aside>
+      </section>
+
+      <section id="future" class="light" data-visibility="uncounted" data-background-color="#DFEED5">
+        <p class="eyebrow">What comes next</p>
+        <h2>The distributed line</h2>
+        <div class="patfigs" style="grid-template-columns:640px 1fr; gap:72px; margin-top:40px; align-items:start">
+          <div class="stack">
+            <p style="font-size:36px; line-height:1.4">One transmission line, with <span class="hl">16 PIN diodes</span> to ground along the way.</p>
+            <p>Each diode shorts the line at a different distance from the port: a different phase, so a different
+              impedance.</p>
+            <p>Turn them all off and it is a thru.</p>
+            <p style="margin-top:48px">Future ECals: maybe no fixed standards at all, but deliberately <span
+                class="hl">different impedances</span>.</p>
+          </div>
+          <figure>
+            <figcaption><b>Electronic calibration method and apparatus</b> · US5537046, Fig. 5</figcaption>
+            <img src="assets/img/patent-us5537046-fig5.png"
+              alt="Patent drawing: a chain of transmission line sections T1 to T17 between port 1 and port 2, with a switchable PIN diode to ground at every junction">
+          </figure>
+        </div>
+        <aside class="notes">Callback to the patents slide: so far everything was the switched SOLT patent, this is the
+          other one. Also on the list: wafer-level standards (switched calibration on-chip) and smarter maths (models
+          instead of measurements, more complex calibration methods). Reference Brecht’s thesis for the advanced
+          calibration methods. Check that Keysight is fine being quoted.</aside>
       </section>
 
     </div>
