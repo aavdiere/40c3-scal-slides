@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Liberating RF calibration: build your own electronic calibration module</title>
   <link rel="stylesheet" href="assets/reveal.js/reveal.css">
-  <link rel="stylesheet" href="css/theme.css?v=39">
+  <link rel="stylesheet" href="css/theme.css?v=40">
 </head>
 
 <body>
@@ -2144,6 +2144,45 @@
       };
       for (const e of ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden']) Reveal.on(e, report);
       window.addEventListener('focus', report);                    // catches up after a server restart
+    })();
+  </script>
+  <script>
+    // Overview browse mode: in the overview, the keys move a highlight of their own (.browsed) and pan to it, while the
+    // current slide stays put, and with it the URL and the speaker view. Enter or a click goes to the highlighted slide,
+    // Esc (or o) back to the current one, as reveal.js closes the overview on the current slide.
+    (() => {
+      let b = null;                                                // browsed horizontal index, while the overview is open
+      const slides = () => Reveal.getHorizontalSlides();
+      const pan = () => {                                          // reveal's overview transform, centred on b instead
+        const el = Reveal.getSlidesElement(), w = Reveal.getComputedSlideSize().width + 70;   // 70: reveal's gap
+        el.style.transform = el.style.transform.replace(/translateX\([^)]*\)/, `translateX(${-b * w}px)`);
+      };
+      const browse = h => {
+        b = Math.max(0, Math.min(slides().length - 1, h));
+        slides().forEach((el, i) => el.classList.toggle('browsed', i === b));
+        pan();
+      };
+      Reveal.on('overviewshown', () => browse(Reveal.getIndices().h));
+      Reveal.on('overviewhidden', () => { b = null; slides().forEach(el => el.classList.remove('browsed')); });
+      addEventListener('resize', () => { if (b !== null) pan(); });   // after reveal's own handler, which recentres
+      const steps = { arrowleft: -1, h: -1, pageup: -1, p: -1, arrowright: 1, l: 1, pagedown: 1, n: 1, ' ': 1 };
+      addEventListener('keydown', e => {                           // capture phase: before reveal.js sees the key
+        if (b === null || !Reveal.isOverview() || e.ctrlKey || e.metaKey || e.altKey) return;
+        const key = e.key.toLowerCase(), last = slides().length - 1;
+        if (key === 'enter') {
+          const to = b;
+          Reveal.toggleOverview(false);
+          Reveal.slide(to, 0);
+        } else if (key === 'home') browse(0);
+        else if (key === 'end') browse(last);
+        else if (key in steps) {
+          const d = key === ' ' && e.shiftKey ? -1 : steps[key];
+          browse(e.shiftKey && key !== ' ' ? (d < 0 ? 0 : last) : b + d);
+        } else if (key === 'arrowup' || key === 'arrowdown' || key === 'k' || key === 'j') ;   // no vertical slides
+        else return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
     })();
   </script>
   <script>

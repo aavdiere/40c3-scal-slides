@@ -639,3 +639,9 @@ section.landing > :not(.landed) { animation: flight-land 450ms both; }
 #demo .ffplay { display: none; align-self: flex-start; margin-top: 48px; padding: 16px 28px; border: 0; background: var(--cB); color: var(--cA); font: 48px/1 var(--head); white-space: nowrap; cursor: pointer; }
 #demo .ffplay:is(:hover, :focus-visible) { color: var(--c0); }
 #demo.offline.recorded:is(:not(.playing), .ended) .ffplay { display: block; }
+
+/* overview browse mode (script in index.html): the browsed slide gets the outline, the current one a faint one */
+.reveal.overview .slides > section { display: flex !important; }  /* reveal hides slides > 10 from the current one */
+.reveal.overview .backgrounds > .slide-background { display: block !important; }
+.reveal.overview .slides section.present { outline-color: rgba(150, 150, 150, .15); }
+.reveal.overview .slides section.browsed { outline: 10px solid rgba(150, 150, 150, .6); outline-offset: 10px; }
