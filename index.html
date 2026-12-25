@@ -1378,84 +1378,11 @@
           </div>
         </div>
         <aside class="notes">Shout-out to Aisler (and ask for RF money). B-roll: milling the case with camera.
-          Next: the RF riser flies out and stays in its schematic. On the way to the next schematic it goes back and the next board comes by itself. Going back plays the inverse.</aside>
+          Next: the case flies out and stays on its slide. Going back plays the inverse. The board schematics are in the backup slides.</aside>
       </section>
 
-      <!-- The schematics of the three boards. data-view: x y width height of a block, in mm on the KiCad sheet.
-           The pictures come from tools/schematics.py.
-           data-flight: clips in assets/video, played one after the other when coming from the slide before, and the inverse
-           when going back to it. They and the .landed boards, where the clips end, come from tools/board-clips/build.sh. -->
-      <section id="sch-rf" class="schslide" data-flight="rf-out" data-background-color="#031202">
-        <div class="txt">
-          <p class="eyebrow" style="width:max-content">Schematic 1/3 · RF riser</p>
-          <h2>Four switches, seven standards</h2>
-          <h3 style="margin-top:48px">At the port</h3>
-          <p style="margin-top:12px"><span class="hl">Load, short, open</span>, or on to the second switch. The load is two 100&nbsp;Ω, 0.1&nbsp;% resistors in parallel.</p>
-          <h3 style="margin-top:40px">In between</h3>
-          <p style="margin-top:12px"><span class="hl">Thru</span>, a <span class="hl">3&nbsp;dB attenuator</span>, and an <span class="hl">open and short</span> further from the port: the offset standards.</p>
-        </div>
-        <div class="sch" data-view="37 58.6 169 117" data-pad="20">
-          <img src="assets/img/sch-rf-riser.svg" alt="Schematic of the RF riser: two SMA ports, four SP4T switches and the calibration standards">
-          <i></i>
-        </div>
-        <img class="landed" src="assets/img/board-rf.webp" alt="The RF riser, seen from the front">
-        <aside class="notes">No clicks here: the next one goes to the main board. Port 2 is the mirror image of port 1. Seven states per port: load, short, open, thru, attenuator, offset open, offset short. Unconnected switch pins are the opens. Attenuator: pi of 292, 17.6 and 292 ohm. Not shown: the pogo pins, the 10k thermistor and the heater, which is just a copper trace.</aside>
-      </section>
-
-      <section id="sch-heater" class="schslide" data-flight="rf-in heater-out" data-background-color="#031202">
-        <div class="txt">
-          <p class="eyebrow" style="width:max-content">Schematic 2/3 · Main board</p>
-          <h2>Keep it warm, keep it quiet</h2>
-          <div class="schsteps">
-            <div class="all">
-              <p>An analogue heater loop, plus a filter on every line that goes to the RF riser.</p>
-            </div>
-            <div class="fragment current-visible" data-view="19 61 100 63.5">
-              <h3>Setpoint</h3>
-              <p>Two resistors set the temperature: <span class="hl">about 41&nbsp;°C</span>.</p>
-              <p>An op-amp buffers it. The analogue side has its own regulator, separate from the digital one.</p>
-            </div>
-            <div class="fragment current-visible" data-view="97 61 119 63.5">
-              <h3>Heater drive</h3>
-              <p>A second op-amp compares the thermistor with the setpoint, with a gain of 10&nbsp;000.</p>
-              <p>It drives a MOSFET that feeds the heater straight from USB 5&nbsp;V.</p>
-            </div>
-            <div class="fragment current-visible" data-view="127 16.4 82.7 38.1">
-              <h3>Reading it back</h3>
-              <p>The difference from the setpoint, amplified 10×, goes to the STM32’s ADC.</p>
-              <p>So the firmware knows when it’s warm.</p>
-            </div>
-            <div class="fragment current-visible" data-view="19 130.7 152.6 63.5">
-              <h3>Filtering</h3>
-              <p>Each control line passes a <span class="hl">feed-through capacitor</span> before it enters the case.</p>
-            </div>
-          </div>
-        </div>
-        <div class="sch" data-view="19 16.4 260.5 178">
-          <img src="assets/img/sch-heater-board.svg" alt="Schematic of the heater main board: analogue regulator, heater control loop, setpoint sensing and filtered calibration interface">
-          <i></i>
-        </div>
-        <img class="landed" src="assets/img/board-heater.webp" alt="The heater main board, seen from the front">
-        <aside class="notes">Clicks: setpoint, drive, read-back, filtering. Setpoint: 10k over 5.6k, so the loop settles where the 10k NTC reads 5.6k. Setpoint and thermistor divider share the same rail, so its exact voltage cancels out. The box with 0.3/(1+sRC) is the thermal model from the heater slide.</aside>
-      </section>
-
-      <section id="sch-usb" class="schslide" data-flight="heater-in usb-out" data-background-color="#031202">
-        <div class="txt">
-          <p class="eyebrow" style="width:max-content">Schematic 3/3 · USB riser</p>
-          <h2>USB in, eight control lines out</h2>
-          <p style="margin-top:48px">An STM32 talks to the VNA over USB, <span class="hl">without a crystal</span>, and sets the RF switches.</p>
-          <p style="margin-top:20px">2&nbsp;Mbit of SPI flash holds the <span class="hl">calibration data</span>.</p>
-        </div>
-        <div class="sch" data-view="19 19 236 165">
-          <img src="assets/img/sch-usb-riser.svg" alt="Schematic of the USB riser: USB-C input, regulator, STM32 microcontroller, flash, programming header and board connector">
-          <i></i>
-        </div>
-        <img class="landed" src="assets/img/board-usb.webp" alt="The USB riser, seen from the front">
-        <aside class="notes">No clicks here: the next one goes to the case. Power: USB-C with ESD protection, a feed-through capacitor on the 5 V, a linear regulator to 3.4 V for the digital side. STM32F042: eight pins for the RF switches, one ADC input for the temperature, two LEDs. Two 8-pin headers to the main board: 5 V, ground, eight switch lines, two for the heater. PB8 is also the boot pin, hence the 10k pull-down on S4C2. Crossed out = not populated, e.g. R5 for a digital heater loop. Programming goes through bare pads: no connector to pay for. The programmer can power the board through D3.</aside>
-      </section>
-
-      <!-- last part of the exploded view: the case, laid out like the schematics -->
-      <section id="case" class="schslide" data-flight="usb-in case-out" data-background-color="#031202">
+      <!-- the case flies out of the exploded view, laid out like the schematics (backup) -->
+      <section id="case" class="schslide" data-flight="case-out" data-background-color="#031202">
         <div class="txt">
           <p class="eyebrow" style="width:max-content">Milled metal case</p>
           <h2>Milled on a desktop CNC</h2>
@@ -2061,6 +1988,79 @@
           Check against the N4694 factory data at 10 MHz: with 12.7 Ω for the port switch and 24 Ω per bit switch, this circuit gives
           36.7, 86.7 and 30.8 Ω for 0x15, 0x25 and 0x35; the EEPROM says 36.5, 86.1 and 29.3 Ω. It is an equivalent circuit: only the
           resistance is fitted, so the physical layout can differ.</aside>
+      </section>
+
+      <!-- Backup: the schematics of the three boards. data-view: x y width height of a block, in mm on the KiCad sheet.
+           The pictures come from tools/schematics.py.
+           data-flight: clips in assets/video, played one after the other when coming from the slide before, and the inverse
+           when going back to it. The RF riser has none: here it follows the port A states slide, not the exploded view. They and the .landed boards, where the clips end, come from tools/board-clips/build.sh. -->
+      <section id="sch-rf" class="schslide" data-visibility="uncounted" data-background-color="#031202">
+        <div class="txt">
+          <p class="eyebrow" style="width:max-content">Schematic 1/3 · RF riser</p>
+          <h2>Four switches, seven standards</h2>
+          <h3 style="margin-top:48px">At the port</h3>
+          <p style="margin-top:12px"><span class="hl">Load, short, open</span>, or on to the second switch. The load is two 100&nbsp;Ω, 0.1&nbsp;% resistors in parallel.</p>
+          <h3 style="margin-top:40px">In between</h3>
+          <p style="margin-top:12px"><span class="hl">Thru</span>, a <span class="hl">3&nbsp;dB attenuator</span>, and an <span class="hl">open and short</span> further from the port: the offset standards.</p>
+        </div>
+        <div class="sch" data-view="37 58.6 169 117" data-pad="20">
+          <img src="assets/img/sch-rf-riser.svg" alt="Schematic of the RF riser: two SMA ports, four SP4T switches and the calibration standards">
+          <i></i>
+        </div>
+        <img class="landed" src="assets/img/board-rf.webp" alt="The RF riser, seen from the front">
+        <aside class="notes">No clicks here: the next one goes to the main board. Port 2 is the mirror image of port 1. Seven states per port: load, short, open, thru, attenuator, offset open, offset short. Unconnected switch pins are the opens. Attenuator: pi of 292, 17.6 and 292 ohm. Not shown: the pogo pins, the 10k thermistor and the heater, which is just a copper trace.</aside>
+      </section>
+
+      <section id="sch-heater" class="schslide" data-visibility="uncounted" data-flight="rf-in heater-out" data-background-color="#031202">
+        <div class="txt">
+          <p class="eyebrow" style="width:max-content">Schematic 2/3 · Main board</p>
+          <h2>Keep it warm, keep it quiet</h2>
+          <div class="schsteps">
+            <div class="all">
+              <p>An analogue heater loop, plus a filter on every line that goes to the RF riser.</p>
+            </div>
+            <div class="fragment current-visible" data-view="19 61 100 63.5">
+              <h3>Setpoint</h3>
+              <p>Two resistors set the temperature: <span class="hl">about 41&nbsp;°C</span>.</p>
+              <p>An op-amp buffers it. The analogue side has its own regulator, separate from the digital one.</p>
+            </div>
+            <div class="fragment current-visible" data-view="97 61 119 63.5">
+              <h3>Heater drive</h3>
+              <p>A second op-amp compares the thermistor with the setpoint, with a gain of 10&nbsp;000.</p>
+              <p>It drives a MOSFET that feeds the heater straight from USB 5&nbsp;V.</p>
+            </div>
+            <div class="fragment current-visible" data-view="127 16.4 82.7 38.1">
+              <h3>Reading it back</h3>
+              <p>The difference from the setpoint, amplified 10×, goes to the STM32’s ADC.</p>
+              <p>So the firmware knows when it’s warm.</p>
+            </div>
+            <div class="fragment current-visible" data-view="19 130.7 152.6 63.5">
+              <h3>Filtering</h3>
+              <p>Each control line passes a <span class="hl">feed-through capacitor</span> before it enters the case.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sch" data-view="19 16.4 260.5 178">
+          <img src="assets/img/sch-heater-board.svg" alt="Schematic of the heater main board: analogue regulator, heater control loop, setpoint sensing and filtered calibration interface">
+          <i></i>
+        </div>
+        <img class="landed" src="assets/img/board-heater.webp" alt="The heater main board, seen from the front">
+        <aside class="notes">Clicks: setpoint, drive, read-back, filtering. Setpoint: 10k over 5.6k, so the loop settles where the 10k NTC reads 5.6k. Setpoint and thermistor divider share the same rail, so its exact voltage cancels out. The box with 0.3/(1+sRC) is the thermal model from the heater slide.</aside>
+      </section>
+
+      <section id="sch-usb" class="schslide" data-visibility="uncounted" data-flight="heater-in usb-out" data-background-color="#031202">
+        <div class="txt">
+          <p class="eyebrow" style="width:max-content">Schematic 3/3 · USB riser</p>
+          <h2>USB in, eight control lines out</h2>
+          <p style="margin-top:48px">An STM32 talks to the VNA over USB, <span class="hl">without a crystal</span>, and sets the RF switches.</p>
+          <p style="margin-top:20px">2&nbsp;Mbit of SPI flash holds the <span class="hl">calibration data</span>.</p>
+        </div>
+        <div class="sch" data-view="19 19 236 165">
+          <img src="assets/img/sch-usb-riser.svg" alt="Schematic of the USB riser: USB-C input, regulator, STM32 microcontroller, flash, programming header and board connector">
+          <i></i>
+        </div>
+        <img class="landed" src="assets/img/board-usb.webp" alt="The USB riser, seen from the front">
+        <aside class="notes">Power: USB-C with ESD protection, a feed-through capacitor on the 5 V, a linear regulator to 3.4 V for the digital side. STM32F042: eight pins for the RF switches, one ADC input for the temperature, two LEDs. Two 8-pin headers to the main board: 5 V, ground, eight switch lines, two for the heater. PB8 is also the boot pin, hence the 10k pull-down on S4C2. Crossed out = not populated, e.g. R5 for a digital heater loop. Programming goes through bare pads: no connector to pay for. The programmer can power the board through D3.</aside>
       </section>
 
     </div>
