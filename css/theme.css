@@ -601,6 +601,9 @@ section:has(.to50.visible) > .coaxfig :is(.cval, circle, .cnear):is(.at30, .at77
 .hexdump:has(.sec4.current-fragment) i.fragment.ptr4.visible { opacity: 1; }
 .hexdump em, .hexdump em .fragment { color: rgb(3 18 2 / 0.4); }
 .hexdump:not(:has(.fragment.visible)) em.now, .hexdump em.current-fragment, .hexdump em .current-fragment { color: var(--cB); }
+/* fields to skip over (serial, lot code, frequency break): they come with another click, but stay gray, never in focus */
+.hexdump i.quiet { opacity: 0.4 !important; }
+.hexdump em.quiet { color: rgb(3 18 2 / 0.4) !important; }
 .hexkey { display: flex; align-items: center; gap: 20px; margin-top: 24px; font-size: 24px; }
 .hexkey i { padding: 0 12px; }
 
