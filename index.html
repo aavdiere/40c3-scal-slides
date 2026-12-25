@@ -1158,9 +1158,10 @@
           </tr>
         </table>
         <aside class="notes">The vendor requests the Keysight software uses, as implemented in the SCal firmware. The
-          highlighted three (0x01, 0x02, 0x04) are the ones from the captures, and all the emulator needs. The others
-          write the EEPROM, read the firmware revision, drive the LEDs and read the sensors. Reads and writes share one
-          address, which moves on after every packet.</aside>
+          highlighted three (0x01, 0x02, 0x04) are the ones from the earlier FieldFox captures, and all the emulator
+          needs. The other five turned up while sniffing the PNA-X and playing around in its software: they write the
+          EEPROM, read the firmware revision, drive the LEDs and read the sensors. Reads and writes share one address,
+          which moves on after every packet.</aside>
       </section>
 
       <section id="eeprom" class="light" data-background-color="#DFEED5">
