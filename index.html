@@ -399,9 +399,9 @@
           enormously here), but the angle φ between them never changes. Divide them and the turning cancels: S11 stands still.
           Its length says how much comes back, its angle how far b1 is shifted against a1. That standing arrow is the pink dot
           on the Smith chart, and from it we can calculate impedance (shown below the chart).
-          Only teach the three points the audience needs for the results slides. The dot starts at 0 Hz: only the 1 kΩ is
+          Only teach the three points the audience needs for the results slides. The dot starts at 1 MHz: almost only the 1 kΩ is
           left, so b1 is 90 % the size of a1 (82 % of the power), both arrows line up, close to open. Turn the f knob (pot 1)
-          or drag the slider, linear from 0 to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
+          or drag the slider, linear from 1 to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
           disappears and the dot lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
           everything is reflected. The parts light up in pink as they come into play: first 1 pF, then 39 nH, then 2 pF.
           At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.</aside>
@@ -2545,11 +2545,11 @@
       window.freqKnobs = new Map();
       function tune(fig, slide, svg) {
         const $ = k => fig.querySelector(`[data-err="${k}"]`), slider = $('slider');
-        // slider position 0–1000: linear from 0 Hz to F0, then the distance from F0 grows
+        // slider position 0–1000: linear from FBOT to F0, then the distance from F0 grows
         // exponentially up to FTOP: small steps just above the match (a higher SPREAD makes them smaller), big ones at the end. F0 sits in the
         // middle (MATCH), so both halves take the same number of knob clicks: 500 / STEP.
-        const FTOP = 20e9, SPREAD = 8, MATCH = 500;
-        const freqAt = v => v <= MATCH ? F0 * v / MATCH : F0 + (FTOP - F0) * Math.expm1(SPREAD * (v - MATCH) / (1000 - MATCH)) / Math.expm1(SPREAD);
+        const FBOT = 1e6, FTOP = 20e9, SPREAD = 8, MATCH = 500;
+        const freqAt = v => v <= MATCH ? FBOT + (F0 - FBOT) * v / MATCH : F0 + (FTOP - F0) * Math.expm1(SPREAD * (v - MATCH) / (1000 - MATCH)) / Math.expm1(SPREAD);
         const STEP = 20, PULL = 10, HOLD = 3;      // slider units per click and snap range; clicks to turn the knob off the match
         // Accent colour of the parts, 0–1 by slider position: 1 pF, 39 nH and 2 pF fade in one after the other up to the
         // match, then 1 pF and 39 nH fade out again and 2 pF stays. [fade in from, to, fade out from, to]
