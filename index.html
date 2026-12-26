@@ -304,44 +304,6 @@
           sends a bit.</aside>
       </section>
 
-      <section id="lc-match" data-background-color="#031202">
-        <p class="eyebrow">Narrowband matching</p>
-        <h2>50 Ω without a 50 Ω resistor</h2>
-        <div class="lcfig">
-          <svg viewBox="0 0 1664 540" role="img"
-            aria-label="Left: the incident wave a1 goes into, and the reflected wave b1 comes out of, a 2 picofarad shunt capacitor, a 39 nanohenry series inductor and a 1 picofarad shunt capacitor in front of a 1 kilo-ohm load. Right: power reflected towards a 50 ohm source against frequency from 0 to 2 gigahertz. It starts at 82 percent, drops to zero at 868 megahertz and rises to almost 100 percent at 2 gigahertz. The vertical axis then changes from linear to logarithmic, and the frequency axis zooms in to 852 to 884 megahertz while the vertical axis moves to 0.00001 to 1 percent. At most about 1 percent is reflected there. Finally the vertical labels change from percent to plain ratios, 0.01 to 0.0000001, then to bel, −2 to −7 B, then to decibel, −20 to −70 dB.">
-            <!-- shunt C, series L, shunt C, 1 kΩ load: drawn by the piMatch script -->
-            <g data-pi="wide" transform="translate(60 180)"></g>
-            <!-- |Γ|² of that network with ideal parts, 50 Ω reference: grid and curve are drawn by the script below -->
-            <text x="800" y="24">Power reflected back to a 50 Ω source</text>
-            <g data-lc="grid"></g>
-            <g data-lc="xaxis"></g>
-            <polyline class="lccurve" data-lc="curve" clip-path="url(#lcclip)" />
-            <clipPath id="lcclip"><rect x="800" y="55" width="820" height="428" /></clipPath>
-            <rect class="lcbox" data-lc="box" opacity="0" />
-            <circle class="lcmark" data-lc="mark" cx="1155.9" cy="480" r="9" />
-            <g data-lc="note">
-              <text class="lcval" x="1222" y="424">868 MHz (LoRa): <tspan class="vp">b₁</tspan> = 0</text>
-              <text x="1222" y="456">nothing comes back</text>
-            </g>
-          </svg>
-          <!-- animation steps: each click merges its data-lc-step into the graph state -->
-          <span class="fragment" data-lc-step='{"log":1}'></span>
-          <span class="fragment" data-lc-step='{"zoom":1}'></span>
-          <span class="fragment" data-lc-step='{"unit":1}'></span>
-          <span class="fragment" data-lc-step='{"unit":2}'></span>
-          <span class="fragment" data-lc-step='{"unit":3}'></span>
-        </div>
-        <aside class="notes">The load is 1 kΩ, yet at 868 MHz the source sees 50 Ω. The coil and the two capacitors are reactive, so they
-          don’t burn power: all of it ends up in the load. Away from that frequency the match falls apart, which is fine for
-          LoRa or Wi-Fi and useless for a broadband instrument. Curve calculated with ideal, lossless parts.
-          Click: the vertical axis changes from linear to logarithmic, still in percent, down to 0.01 %.
-          Click: zoom in to 868 MHz ± 16 MHz, vertical axis now 1 % down to 0.00001 %. Even at the edges
-          only about 1 % comes back.
-          Click: the same axis written as plain ratios: 1 % is 0.01, and so on.
-          Click: count the zeros, that is the logarithm: 0.01 is −2 bel. Click: times ten, −20 decibel.</aside>
-      </section>
-
       <section id="vna" data-background-color="#031202">
         <p class="eyebrow">The instrument</p>
         <h2>A vector network analyzer (VNA) measures these reflections</h2>
@@ -1815,6 +1777,44 @@
         </div>
         <aside class="notes">The iteration 2 slide with the disclaimer on top. The spring-loaded pins now sit on
           the RF riser; they should have been on the main board.</aside>
+      </section>
+
+      <section id="lc-match" data-visibility="uncounted" data-background-color="#031202">
+        <p class="eyebrow">Narrowband matching</p>
+        <h2>50 Ω without a 50 Ω resistor</h2>
+        <div class="lcfig">
+          <svg viewBox="0 0 1664 540" role="img"
+            aria-label="Left: the incident wave a1 goes into, and the reflected wave b1 comes out of, a 2 picofarad shunt capacitor, a 39 nanohenry series inductor and a 1 picofarad shunt capacitor in front of a 1 kilo-ohm load. Right: power reflected towards a 50 ohm source against frequency from 0 to 2 gigahertz. It starts at 82 percent, drops to zero at 868 megahertz and rises to almost 100 percent at 2 gigahertz. The vertical axis then changes from linear to logarithmic, and the frequency axis zooms in to 852 to 884 megahertz while the vertical axis moves to 0.00001 to 1 percent. At most about 1 percent is reflected there. Finally the vertical labels change from percent to plain ratios, 0.01 to 0.0000001, then to bel, −2 to −7 B, then to decibel, −20 to −70 dB.">
+            <!-- shunt C, series L, shunt C, 1 kΩ load: drawn by the piMatch script -->
+            <g data-pi="wide" transform="translate(60 180)"></g>
+            <!-- |Γ|² of that network with ideal parts, 50 Ω reference: grid and curve are drawn by the script below -->
+            <text x="800" y="24">Power reflected back to a 50 Ω source</text>
+            <g data-lc="grid"></g>
+            <g data-lc="xaxis"></g>
+            <polyline class="lccurve" data-lc="curve" clip-path="url(#lcclip)" />
+            <clipPath id="lcclip"><rect x="800" y="55" width="820" height="428" /></clipPath>
+            <rect class="lcbox" data-lc="box" opacity="0" />
+            <circle class="lcmark" data-lc="mark" cx="1155.9" cy="480" r="9" />
+            <g data-lc="note">
+              <text class="lcval" x="1222" y="424">868 MHz (LoRa): <tspan class="vp">b₁</tspan> = 0</text>
+              <text x="1222" y="456">nothing comes back</text>
+            </g>
+          </svg>
+          <!-- animation steps: each click merges its data-lc-step into the graph state -->
+          <span class="fragment" data-lc-step='{"log":1}'></span>
+          <span class="fragment" data-lc-step='{"zoom":1}'></span>
+          <span class="fragment" data-lc-step='{"unit":1}'></span>
+          <span class="fragment" data-lc-step='{"unit":2}'></span>
+          <span class="fragment" data-lc-step='{"unit":3}'></span>
+        </div>
+        <aside class="notes">The load is 1 kΩ, yet at 868 MHz the source sees 50 Ω. The coil and the two capacitors are reactive, so they
+          don’t burn power: all of it ends up in the load. Away from that frequency the match falls apart, which is fine for
+          LoRa or Wi-Fi and useless for a broadband instrument. Curve calculated with ideal, lossless parts.
+          Click: the vertical axis changes from linear to logarithmic, still in percent, down to 0.01 %.
+          Click: zoom in to 868 MHz ± 16 MHz, vertical axis now 1 % down to 0.00001 %. Even at the edges
+          only about 1 % comes back.
+          Click: the same axis written as plain ratios: 1 % is 0.01, and so on.
+          Click: count the zeros, that is the logarithm: 0.01 is −2 bel. Click: times ten, −20 decibel.</aside>
       </section>
 
       <section id="fifty" data-visibility="uncounted" data-background-color="#031202">
