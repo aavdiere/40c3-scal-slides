@@ -482,63 +482,6 @@
           2 pF into the centre. 50 Ω.</aside>
       </section>
 
-      <section id="calibration" class="light" data-background-color="#DFEED5">
-        <p class="eyebrow">Calibration at its core</p>
-        <div class="scalefig">
-          <svg viewBox="0 0 1664 670" role="img"
-            aria-label="An old balance scale. On the left pan: what we assume, the error model and its unknowns. On the right pan: what we know, standards of known impedance that give equations. In balance: more assumptions need fewer known impedances, and the other way around.">
-            <!-- column and foot -->
-            <path class="brass" d="M818,70 H846 L854,590 H810 z" />
-            <path class="brass" d="M796,570 H868 V592 H796 z M770,592 H894 Q904,626 990,634 V662 H674 V634 Q760,626 770,592 z" />
-            <!-- beam, with a pan at each end -->
-            <g transform="translate(832 70)">
-              <g>
-                <path class="brass" d="M-500,-9 Q-250,-14 -60,-30 Q0,-44 60,-30 Q250,-14 500,-9 V9 Q250,10 60,24 Q0,34 -60,24 Q-250,10 -500,9 z" />
-                <path class="needle" d="M-7,30 L0,190 L7,30 z" />
-                <g transform="translate(-500 0)">
-                  <path class="chain" d="M0,0 L-316,430 M0,0 L316,430 M0,0 V430" />
-                  <g transform="translate(0 412)">
-                    <g class="weights">
-                      <path d="M-114,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                      <path d="M-30,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                      <path d="M54,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                    </g>
-                    <rect class="sbox" x="-270" y="-176" width="540" height="190" />
-                    <rect class="sbar" x="-270" y="-176" width="540" height="58" />
-                    <text class="stitle" y="-133" text-anchor="middle">What we assume</text>
-                    <text y="-78" text-anchor="middle"><tspan x="0" dy="0">The error model sets how many</tspan><tspan x="0" dy="36">unknowns sit between the VNA</tspan><tspan x="0" dy="36">and the device</tspan></text>
-                  </g>
-                  <path class="brass" d="M-324,426 H324 Q270,468 90,470 H-90 Q-270,468 -324,426 z" />
-                  <circle class="brass" r="13" />
-                </g>
-                <g transform="translate(500 0)">
-                  <path class="chain" d="M0,0 L-316,430 M0,0 L316,430 M0,0 V430" />
-                  <g transform="translate(0 412)">
-                    <g class="weights">
-                      <path d="M-114,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                      <path d="M-30,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                      <path d="M54,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
-                    </g>
-                    <rect class="sbox" x="-270" y="-176" width="540" height="190" />
-                    <rect class="sbar" x="-270" y="-176" width="540" height="58" />
-                    <text class="stitle" y="-133" text-anchor="middle">What we know</text>
-                    <text y="-78" text-anchor="middle"><tspan x="0" dy="0">Standards of known impedance:</tspan><tspan x="0" dy="36">each one measured adds</tspan><tspan x="0" dy="36">equations to solve them</tspan></text>
-                  </g>
-                  <path class="brass" d="M-324,426 H324 Q270,468 90,470 H-90 Q-270,468 -324,426 z" />
-                  <circle class="brass" r="13" />
-                </g>
-              </g>
-              <circle class="brass" r="24" /><circle class="pivot" r="8" />
-            </g>
-          </svg>
-        </div>
-        <aside class="notes">Calibration balances two things: what we assume about the system, and what we measure that we
-          already know.
-          The more we assume, the fewer known impedances we need. Example: assume there is no leakage between the ports, and
-          there are fewer unknowns to solve.
-          The other way around: assume less, and we need more known impedances to get enough equations.</aside>
-      </section>
-
       <section id="calmethods" data-background-color="#031202">
         <p class="eyebrow">Calibration methods</p>
         <h2>Standards evolve as good precision becomes more difficult to achieve</h2>
@@ -2099,6 +2042,63 @@
           other one. Also on the list: wafer-level standards (switched calibration on-chip) and smarter maths (models
           instead of measurements, more complex calibration methods). Reference Brecht’s thesis for the advanced
           calibration methods. Check that Keysight is fine being quoted.</aside>
+      </section>
+
+      <section id="calibration" class="light" data-visibility="uncounted" data-background-color="#DFEED5">
+        <p class="eyebrow">Calibration at its core</p>
+        <div class="scalefig">
+          <svg viewBox="0 0 1664 670" role="img"
+            aria-label="An old balance scale. On the left pan: what we assume, the error model and its unknowns. On the right pan: what we know, standards of known impedance that give equations. In balance: more assumptions need fewer known impedances, and the other way around.">
+            <!-- column and foot -->
+            <path class="brass" d="M818,70 H846 L854,590 H810 z" />
+            <path class="brass" d="M796,570 H868 V592 H796 z M770,592 H894 Q904,626 990,634 V662 H674 V634 Q760,626 770,592 z" />
+            <!-- beam, with a pan at each end -->
+            <g transform="translate(832 70)">
+              <g>
+                <path class="brass" d="M-500,-9 Q-250,-14 -60,-30 Q0,-44 60,-30 Q250,-14 500,-9 V9 Q250,10 60,24 Q0,34 -60,24 Q-250,10 -500,9 z" />
+                <path class="needle" d="M-7,30 L0,190 L7,30 z" />
+                <g transform="translate(-500 0)">
+                  <path class="chain" d="M0,0 L-316,430 M0,0 L316,430 M0,0 V430" />
+                  <g transform="translate(0 412)">
+                    <g class="weights">
+                      <path d="M-114,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                      <path d="M-30,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                      <path d="M54,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                    </g>
+                    <rect class="sbox" x="-270" y="-176" width="540" height="190" />
+                    <rect class="sbar" x="-270" y="-176" width="540" height="58" />
+                    <text class="stitle" y="-133" text-anchor="middle">What we assume</text>
+                    <text y="-78" text-anchor="middle"><tspan x="0" dy="0">The error model sets how many</tspan><tspan x="0" dy="36">unknowns sit between the VNA</tspan><tspan x="0" dy="36">and the device</tspan></text>
+                  </g>
+                  <path class="brass" d="M-324,426 H324 Q270,468 90,470 H-90 Q-270,468 -324,426 z" />
+                  <circle class="brass" r="13" />
+                </g>
+                <g transform="translate(500 0)">
+                  <path class="chain" d="M0,0 L-316,430 M0,0 L316,430 M0,0 V430" />
+                  <g transform="translate(0 412)">
+                    <g class="weights">
+                      <path d="M-114,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                      <path d="M-30,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                      <path d="M54,-176 l6,-40 h16 v-8 h-6 v-12 h28 v12 h-6 v8 h16 l6,40 z" />
+                    </g>
+                    <rect class="sbox" x="-270" y="-176" width="540" height="190" />
+                    <rect class="sbar" x="-270" y="-176" width="540" height="58" />
+                    <text class="stitle" y="-133" text-anchor="middle">What we know</text>
+                    <text y="-78" text-anchor="middle"><tspan x="0" dy="0">Standards of known impedance:</tspan><tspan x="0" dy="36">each one measured adds</tspan><tspan x="0" dy="36">equations to solve them</tspan></text>
+                  </g>
+                  <path class="brass" d="M-324,426 H324 Q270,468 90,470 H-90 Q-270,468 -324,426 z" />
+                  <circle class="brass" r="13" />
+                </g>
+              </g>
+              <circle class="brass" r="24" /><circle class="pivot" r="8" />
+            </g>
+          </svg>
+        </div>
+        <aside class="notes">Calibration balances two things: what we assume about the system, and what we measure that we
+          already know.
+          The more we assume, the fewer known impedances we need. Example: assume there is no leakage between the ports, and
+          there are fewer unknowns to solve.
+          The other way around: assume less, and we need more known impedances to get enough equations.</aside>
       </section>
 
     </div>
