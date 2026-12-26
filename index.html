@@ -314,6 +314,7 @@
               <defs>
                 <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
                 <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
+                <marker id="vna-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DFEED5" /></marker>
               </defs>
               <!-- instrument -->
               <rect class="vbox" x="2" y="2" width="558" height="508" />
@@ -356,7 +357,7 @@
               <g data-refl="grid"></g>
               <clipPath id="reflclip"><rect x="690" y="45" width="370" height="208" /></clipPath>
               <polyline class="lccurve" data-refl="curve" clip-path="url(#reflclip)" />
-              <path class="lcline vp" data-refl="arrow" marker-end="url(#vna-p)" />
+              <path class="lcline" data-refl="arrow" marker-end="url(#vna-w)" />
               <circle class="lcmark" data-refl="dot" r="9" />
             </svg>
             <label class="fctl">f <input data-err="slider" type="range" min="0" max="1000" step="any" value="0"></label>
@@ -2681,7 +2682,7 @@
         let pos = 0, held = 0;
         add(svg, 'text', { class: 'sname', x: CX, y: -20, 'text-anchor': 'middle' }, '(Phillip) Smith Chart');
         marks(svg);
-        const s11 = add(svg, 'path', { class: 'lcline vp', 'marker-end': 'url(#vna-p)' });   // S11 as an arrow, from 50 Ω to the dot
+        const s11 = add(svg, 'path', { class: 'lcline', 'marker-end': 'url(#vna-w)' });   // S11 as an arrow, from 50 Ω to the dot
         const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
