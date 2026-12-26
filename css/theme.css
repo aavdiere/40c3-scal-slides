@@ -324,9 +324,9 @@ table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400
 .lcfig .lcline { fill: none; stroke: var(--cA); stroke-width: 4; }
 .lcfig .lcnode { fill: var(--cA); }
 .lcfig .lcdot { fill: var(--c0); }
-.lcfig .lcgrid { stroke: var(--c9); stroke-width: 2; }
-.lcfig .lccurve { fill: none; stroke: var(--c0); stroke-width: 5; stroke-linejoin: round; }
-.lcfig .lcmark { fill: var(--c4); stroke: var(--cB); stroke-width: 3; }
+:is(.lcfig, .vnafig) .lcgrid { stroke: var(--c9); stroke-width: 2; }
+:is(.lcfig, .vnafig) .lccurve { fill: none; stroke: var(--c0); stroke-width: 5; stroke-linejoin: round; }
+:is(.lcfig, .vnafig) .lcmark { fill: var(--c4); stroke: var(--cB); stroke-width: 3; }
 .lcfig .lcbox { fill: none; stroke: var(--c4); stroke-width: 3; }
 /* switches: dashed outline, contacts and the selected position */
 .lcfig .lcswitch { fill: none; stroke: var(--c8); stroke-width: 3; stroke-dasharray: 10 6; }
