@@ -373,7 +373,7 @@ table.tbl th { color: var(--c0); font-family: var(--mono-bold); font-weight: 400
 .statefig:has(.use-a.current-fragment, .use-line.current-fragment) :is(td.bin .pb, .bitkey .pb) { opacity: 0.25; }
 .statefig .concl { position: absolute; left: 80px; bottom: 16px; font-size: 36px; line-height: 1.35; }
 
-/* VNA block diagram (on top of .lcfig): green = sent wave, pink = what comes back or through */
+/* VNA block diagram (on top of .lcfig): green = reference wave, pink = what comes back or through */
 .vnafig .vbox { fill: none; stroke: var(--c0); stroke-width: 4; }
 .vnafig .vname { fill: var(--c0); font-family: var(--head); font-size: 56px; }
 .lcfig .vwave { font-family: var(--mono-bold); font-size: 32px; }

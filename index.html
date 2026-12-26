@@ -348,7 +348,7 @@
         <div class="errfig" data-err="tune">
           <div class="tune vnafig">
             <svg viewBox="0 0 1040 514" role="img"
-              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the sent wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve dips to the bottom at 868 megahertz, and a dot marks the chosen frequency when it is in that range.">
+              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the reference wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve dips to the bottom at 868 megahertz, and a dot marks the chosen frequency when it is in that range.">
               <defs>
                 <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
                 <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
@@ -374,7 +374,7 @@
                 <path class="lcline vp" data-ph="b" d="M0,0 H82" marker-end="url(#vna-p)" />
                 <text class="lcval" data-ph="phi" text-anchor="middle">φ</text>
               </g>
-              <text x="190" y="108" text-anchor="middle">sent <tspan class="vwave vg">a₁</tspan></text>
+              <text x="190" y="108" text-anchor="middle">reference <tspan class="vwave vg">a₁</tspan></text>
               <text x="440" y="108" text-anchor="middle">reflected <tspan class="vwave vp">b₁</tspan></text>
 
               <!-- the ratio, plotted on the Smith chart -->
@@ -422,7 +422,7 @@
         <div class="errfig" data-err="ideal">
           <div>
             <svg viewBox="0 0 1040 514" role="img"
-              aria-label="Simplified VNA front-end: a source, two couplers that tap the sent wave a1 and the reflected wave b1, and the matching circuit directly on port 1.">
+              aria-label="Simplified VNA front-end: a source, two couplers that tap the reference wave a1 and the reflected wave b1, and the matching circuit directly on port 1.">
               <!-- own arrowheads: reveal.js unloads slides further away, and their markers with them -->
               <defs>
                 <marker id="err-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
@@ -441,7 +441,7 @@
                   <path class="lcline vg" d="M145,258 H190 V138" marker-end="url(#err-g)" />
                   <rect class="lcline vg" x="140" y="74" width="100" height="60" />
                   <text class="vwave vg" x="190" y="115" text-anchor="middle">a₁</text>
-                  <text x="190" y="54" text-anchor="middle">sent</text>
+                  <text x="190" y="54" text-anchor="middle">reference</text>
                 </g>
                 <g data-fe="b">
                   <path class="lcline vp" d="M485,258 H440 V138" marker-end="url(#err-p)" />
