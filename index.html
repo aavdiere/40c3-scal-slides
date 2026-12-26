@@ -348,7 +348,7 @@
         <div class="errfig" data-err="tune">
           <div class="tune vnafig">
             <svg viewBox="0 0 1040 514" role="img"
-              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the sent wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve is drawn up to the chosen frequency and dips to the bottom at 868 megahertz.">
+              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the sent wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve dips to the bottom at 868 megahertz, and a dot marks the chosen frequency when it is in that range.">
               <defs>
                 <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
                 <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
@@ -389,12 +389,12 @@
               <path class="lcline vg" d="M590,354 H704" marker-end="url(#vna-g)" />
               <path class="lcline vp" d="M704,438 H590" marker-end="url(#vna-p)" />
 
-              <!-- |S₁₁|² around the match, as the matching slide leaves it: drawn by the script, up to the chosen frequency -->
+              <!-- |S₁₁|² around the match, as the matching slide leaves it: drawn by the script, with a dot at the chosen frequency -->
               <text x="690" y="20">Power reflected back</text>
               <g data-refl="grid"></g>
               <clipPath id="reflclip"><rect x="690" y="45" width="370" height="208" /></clipPath>
               <polyline class="lccurve" data-refl="curve" clip-path="url(#reflclip)" />
-              <circle class="lcmark" data-refl="tip" r="9" />
+              <circle class="lcmark" data-refl="dot" r="9" />
             </svg>
             <label class="fctl">f <input data-err="slider" type="range" min="0" max="1000" step="any" value="0"></label>
           </div>
@@ -412,8 +412,8 @@
           disappears and the dot lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
           everything is reflected. The parts light up in pink as they come into play: at the start only 1 kΩ, which fades out over the first few clicks; then 1 pF, then 39 nH, then 2 pF.
           At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.
-          The graph in the middle is the zoomed one from the previous slide, 868 ± 16 MHz in dB. It stays empty until f gets
-          there, then the curve is drawn up to f: the left half on reaching the match, the right half over the next six clicks (the first two only free the knob).</aside>
+          The graph in the middle is the zoomed one from the previous slide, 868 ± 16 MHz in dB. A pink dot
+          appears on it once f is in that range: at the bottom on the match, then up the right side.</aside>
       </section>
 
       <section id="vna-ideal" data-background-color="#031202">
@@ -2555,10 +2555,10 @@
     })();
   </script>
   <script>
-    // VNA slide: reflected power in dB, 868 ± 16 MHz, drawn from the left edge up to the current frequency. The Smith chart
-    // script calls vnaRefl() with every change. The tip glides there: one knob click covers the whole left half.
+    // VNA slide: reflected power in dB, 868 ± 16 MHz, with a dot at the current frequency while that is in range. The
+    // Smith chart script calls vnaRefl() with every change.
     (() => {
-      const X0 = 690, X1 = 1060, YTOP = 50, YBOT = 250, DBTOP = -20, DBBOT = -70, N = 640, TAU = 150;   // TAU: ms, time constant of the glide
+      const X0 = 690, X1 = 1060, YTOP = 50, YBOT = 250, DBTOP = -20, DBBOT = -70, N = 640;
       const { F0, gamma } = window.piMatch, FLO = F0 - 16e6, FHI = F0 + 16e6;
       const $ = k => document.querySelector(`#vna [data-refl="${k}"]`);
       const x = f => X0 + (X1 - X0) * (f - FLO) / (FHI - FLO);
@@ -2572,26 +2572,14 @@
       for (const [f, label] of [[FLO, '852'], [F0, '868'], [FHI, '884 MHz']]) grid += `<text x="${x(f)}" y="286" text-anchor="middle">${label}</text>`;
       $('grid').innerHTML = grid;
 
-      const all = Array.from({ length: N + 1 }, (_, i) => FLO + (FHI - FLO) * i / N);   // F0 is one of them
-      let tip = FLO, goal = FLO, raf = null, last = 0;
-      const draw = () => {
-        const fs = tip > FLO ? [...all.filter(f => f < tip), tip] : [];
-        $('curve').setAttribute('points', fs.map(f => `${x(f).toFixed(1)},${y(f).toFixed(1)}`).join(' '));
-        $('tip').style.display = tip > FLO && tip < FHI ? '' : 'none';
-        $('tip').setAttribute('cx', x(tip).toFixed(1));
-        $('tip').setAttribute('cy', Math.min(YBOT, y(tip)).toFixed(1));
-      };
-      const step = ts => {
-        tip += (goal - tip) * (1 - Math.exp(-Math.max(0, ts - last) / TAU));
-        last = ts;
-        if (Math.abs(goal - tip) < 5e4) tip = goal;
-        draw();
-        raf = tip === goal ? null : requestAnimationFrame(step);
-      };
-      window.vnaRefl = (f, jump) => {
-        goal = Math.max(FLO, Math.min(FHI, f));
-        if (jump) { cancelAnimationFrame(raf); raf = null; tip = goal; draw(); }
-        else if (raf === null && tip !== goal) { last = performance.now(); raf = requestAnimationFrame(step); }
+      const pts = Array.from({ length: N + 1 }, (_, i) => FLO + (FHI - FLO) * i / N);   // F0 is one of them
+      $('curve').setAttribute('points', pts.map(f => `${x(f).toFixed(1)},${y(f).toFixed(1)}`).join(' '));
+      window.vnaRefl = f => {
+        const on = f >= FLO && f <= FHI;
+        $('dot').style.display = on ? '' : 'none';
+        if (!on) return;
+        $('dot').setAttribute('cx', x(f).toFixed(1));
+        $('dot').setAttribute('cy', Math.min(YBOT, y(f)).toFixed(1));
       };
     })();
   </script>
@@ -2681,7 +2669,7 @@
         marks(svg);
         const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
-        const show = (v, jump) => {
+        const show = v => {
           pos = Math.max(0, Math.min(1000, v));
           slider.value = pos;
           const f = freqAt(pos);
@@ -2689,7 +2677,7 @@
           accent(pos);
           const label = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
           window.vnaPhasors(f, label);                                 // the phasors next to it show the same frequency
-          window.vnaRefl(f, jump);                                    // and so does the reflected power
+          window.vnaRefl(f);                                          // and so does the reflected power
           zval.textContent = zText(z(f));
         };
         slider.addEventListener('input', () => show(Math.abs(slider.value - MATCH) < PULL ? MATCH : +slider.value));
@@ -2701,7 +2689,7 @@
           show(pos !== MATCH && (pos - MATCH) * (next - MATCH) <= 0 ? MATCH : next);   // stop on the match when crossing it
         };
         window.freqKnobs.set(slide, knob);
-        const reset = () => { held = 0; show(0, true); };
+        const reset = () => { held = 0; show(0); };
         Reveal.on('slidechanged', e => { if (e.currentSlide === slide) reset(); });   // start afresh
         reset();
       }
