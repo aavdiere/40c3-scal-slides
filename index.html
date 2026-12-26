@@ -348,7 +348,7 @@
         <div class="errfig" data-err="tune">
           <div class="tune vnafig">
             <svg viewBox="0 0 1040 514" role="img"
-              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the reference wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve dips to the bottom at 868 megahertz, and a dot marks the chosen frequency when it is in that range.">
+              aria-label="Simplified VNA block diagram. A source sends a wave out of port 1 into our matching circuit. One directional coupler taps the reference wave a1, another the reflected wave b1. Both are drawn as arrows with a size and a phase in one dial, rotating together with a fixed angle phi between them. Their ratio S11 = b1 / a1 is a complex number, shown on the Smith chart next to it. Above the circuit, a graph of the reflected power from 852 to 884 megahertz, −20 to −70 dB: the curve dips to the bottom at 868 megahertz, and a dot, with an arrow up to it from the bottom axis, marks the chosen frequency when it is in that range.">
               <defs>
                 <marker id="vna-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
                 <marker id="vna-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
@@ -394,12 +394,13 @@
               <g data-refl="grid"></g>
               <clipPath id="reflclip"><rect x="690" y="45" width="370" height="208" /></clipPath>
               <polyline class="lccurve" data-refl="curve" clip-path="url(#reflclip)" />
+              <path class="lcline vp" data-refl="arrow" marker-end="url(#vna-p)" />
               <circle class="lcmark" data-refl="dot" r="9" />
             </svg>
             <label class="fctl">f <input data-err="slider" type="range" min="0" max="1000" step="any" value="0"></label>
           </div>
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
-            aria-label="Smith chart with short at the left edge, open at the right edge and 50 ohm in the centre. S11 of the matching circuit at the chosen frequency is a dot on it, with the impedance below; it reaches the centre at 868 megahertz."></svg>
+            aria-label="Smith chart with short at the left edge, open at the right edge and 50 ohm in the centre. S11 of the matching circuit at the chosen frequency is a dot on it, with an arrow from the centre to it and the impedance below; it reaches the centre at 868 megahertz."></svg>
         </div>
         <aside class="notes">A wave goes in, part of it bounces back. Each wave has a size and a phase, so each is a complex
           number: an arrow. Length is the size, angle is the phase. Both arrows turn at the signal frequency (slowed down
@@ -413,7 +414,9 @@
           everything is reflected. The parts light up in pink as they come into play: at the start only 1 kΩ, which fades out over the first few clicks; then 1 pF, then 39 nH, then 2 pF.
           At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.
           The graph in the middle is the zoomed one from the previous slide, 868 ± 16 MHz in dB. A pink dot
-          appears on it once f is in that range: down the left side, at the bottom on the match, then up the right side.</aside>
+          appears on it once f is in that range: down the left side, at the bottom on the match, then up the right side.
+          The arrow from 50 Ω to the dot on the Smith chart is S11. Near the match it is too short to see there; the arrow
+          in the graph shows its size, in dB, up from the bottom axis.</aside>
       </section>
 
       <section id="vna-ideal" data-background-color="#031202">
@@ -2383,10 +2386,16 @@
       const slide = document.getElementById('vna'), $ = k => slide.querySelector(`[data-ph="${k}"]`);
       let size = 0, phase = 0;
       const at = (len, ang) => `${(len * Math.cos(ang)).toFixed(2)},${(-len * Math.sin(ang)).toFixed(2)}`;
-      const arrow = (k, len, ang) => {
-        $(k).setAttribute('d', `M0,0 L${at(R * len, ang)}`);
-        // the head is 5 stroke widths long: thin short arrows out, so that it never takes up more than half the arrow
-        $(k).style.strokeWidth = Math.min(4, R * len / 10).toFixed(2);
+      // the head is 5 stroke widths long: thin short arrows out, so that it never takes up more than half the arrow
+      const thin = (el, len) => { el.style.strokeWidth = Math.min(4, len / 10).toFixed(2); };
+      const arrow = (k, len, ang) => { $(k).setAttribute('d', `M0,0 L${at(R * len, ang)}`); thin($(k), R * len); };
+      // arrow from [x0, y0] up to the edge of a dot of radius r at [x1, y1], for the two graphs next to the dial; none if that leaves no length
+      window.arrowToDot = (el, [x0, y0], [x1, y1], r) => {
+        const d = Math.hypot(x1 - x0, y1 - y0), len = d - r, k = len / d;
+        el.style.display = len > 1 ? '' : 'none';
+        if (len <= 1) return;
+        el.setAttribute('d', `M${x0.toFixed(1)},${y0.toFixed(1)} L${(x0 + (x1 - x0) * k).toFixed(1)},${(y0 + (y1 - y0) * k).toFixed(1)}`);
+        thin(el, len);
       };
       const angle = (arc, label, from) => {                            // φ, from the arrow at `from` to the one at from + phase
         $(arc).setAttribute('d', `M${at(28, from)} A28,28 0 0 ${phase < 0 ? 1 : 0} ${at(28, from + phase)}`);
@@ -2576,10 +2585,12 @@
       $('curve').setAttribute('points', pts.map(f => `${x(f).toFixed(1)},${y(f).toFixed(1)}`).join(' '));
       window.vnaRefl = f => {
         const on = f >= FLO && f <= FHI;
-        $('dot').style.display = on ? '' : 'none';
+        for (const k of ['dot', 'arrow']) $(k).style.display = on ? '' : 'none';
         if (!on) return;
-        $('dot').setAttribute('cx', x(f).toFixed(1));
-        $('dot').setAttribute('cy', Math.min(YBOT, y(f)).toFixed(1));
+        const px = x(f), py = Math.min(YBOT, y(f));
+        $('dot').setAttribute('cx', px.toFixed(1));
+        $('dot').setAttribute('cy', py.toFixed(1));
+        window.arrowToDot($('arrow'), [px, YBOT], [px, py], 9);       // the size of S11, too small to see on the Smith chart here
       };
     })();
   </script>
@@ -2670,6 +2681,7 @@
         let pos = 0, held = 0;
         add(svg, 'text', { class: 'sname', x: CX, y: -20, 'text-anchor': 'middle' }, '(Phillip) Smith Chart');
         marks(svg);
+        const s11 = add(svg, 'path', { class: 'lcline vp', 'marker-end': 'url(#vna-p)' });   // S11 as an arrow, from 50 Ω to the dot
         const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
@@ -2677,6 +2689,7 @@
           slider.value = pos;
           const f = freqAt(pos);
           place(dot, px(gamma(f)));
+          window.arrowToDot(s11, [CX, CY], px(gamma(f)), 13);
           accent(pos);
           const label = f < 999.5e6 ? `f = ${Math.round(f / 1e6)} MHz` : `f = ${(f / 1e9).toFixed(2)} GHz`;
           window.vnaPhasors(f, label);                                 // the phasors next to it show the same frequency
