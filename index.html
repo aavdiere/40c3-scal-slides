@@ -2681,8 +2681,8 @@
         };
         let pos = 0, held = 0;
         add(svg, 'text', { class: 'sname', x: CX, y: -20, 'text-anchor': 'middle' }, '(Phillip) Smith Chart');
+        const s11 = add(svg, 'path', { class: 'lcline', 'marker-end': 'url(#vna-w)' });   // S11 as an arrow, from 50 Ω to the dot; below all dots
         marks(svg);
-        const s11 = add(svg, 'path', { class: 'lcline', 'marker-end': 'url(#vna-w)' });   // S11 as an arrow, from 50 Ω to the dot
         const dot = add(svg, 'circle', { class: 'sdot', r: 13 });
         const zval = add(svg, 'text', { class: 'lcval sread', x: CX, y: 572, 'text-anchor': 'middle' });
         const show = v => {
