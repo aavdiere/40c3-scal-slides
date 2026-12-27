@@ -30,15 +30,7 @@
           <p class="cover-name">Achim Vandierendonck (aavdiere)</p>
           <p>IDLab Design · Ghent University &amp; imec</p>
         </div>
-        <aside class="notes">Hi, I’m Achim. This talk is about building my own electronic calibration module for vector
-          network analysers, and convincing a Keysight instrument to treat it as one of its own.
-          <p>Show of hands:</p>
-          <ol>
-            <li>Who has designed high-speed or RF hardware? (Anything above roughly 100 MHz counts.)</li>
-            <li>Who has calibrated a network analyser? (Bonus point if you enjoyed it.)</li>
-          </ol>
-          <p>If most hands go up on both, skim the eleven refresher slides.</p>
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 0:00, took 0:48</strong></p>
           <p>Okay, hi. Before we start, can I see a show of hands: who here has RF or high-frequency design experience? Let’s say anything above 100 MHz.</p>
           <p>And who here has calibrated a network analyser before? I am counting NanoVNAs.</p>
@@ -71,9 +63,7 @@
           alt="Seven small copper circuit boards connected in a row with SMA connectors: a student-built 0–1 GHz signal generator">
         <p class="lede" style="margin-top:24px; max-width:none; text-align:center"><span class="hl">Goal in
             life</span><br>convincing students to exercise their free will on hardware projects</p>
-        <aside class="notes">Keep this short. The free-will line is the joke; the bio establishes I do RF for a living,
-          so the shortcuts I take later are deliberate.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 0:48, took 0:57</strong></p>
           <p>First of all, you shouldn’t. You’ve got free will, you don’t need to listen to anything I say.</p>
           <p>But if you want to: my name is Achim. I’m an electrical engineer by day, and when I get home I’m also an electrical engineer by night. I am a postdoc at Ghent University, associated with imec, where I do analog and mixed-signal IC design. We do everything from electronic to photonic ICs, for high-speed broadband, RF and quantum communication.</p>
@@ -93,8 +83,7 @@
         <p class="lede">If that sounded like an incantation: this is for you.</p>
         <p class="lede" style="margin-top:32px">If you already know it: bear with me, audiences are hard to estimate.
         </p>
-        <aside class="notes">Statement slide. Set expectations for both halves of the room.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 1:46, took 0:25</strong></p>
           <p>First I want to start with a little refresher on what people call RF black magic. If that sounds like magic to you, then this is for you. If it sounds familiar, then I’m sorry: it’s quite difficult to gauge the audience, and this is my first time here at 40C3. So just bear with me while I go over this.</p>
         </aside>
@@ -187,10 +176,7 @@
           </div>
         </div>
         <p style="position:absolute; left:128px; right:128px; bottom:36px; font-size:22px; color:var(--body-dark)">* Through a second conductor, almost always. Exceptions: waveguides (one hollow conductor) and the Goubau line (a single wire guiding a surface wave, Goubau 1950). There the loop closes through the fields.</p>
-        <aside class="notes">Start the running diagram here: a source with output impedance, a line, a load. The wire is
-          only half the circuit: the current that goes out on the top wire comes back on the bottom one. The line is the
-          pair of conductors, not the wire alone. Click the source for a pulse.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 2:11, took 0:26</strong></p>
           <p>What you’re typically used to when working with microcontrollers or basic electronics is that you have some sort of output driver, your GPIO pin. You send some UART over a small trace or a breadboard wire to some other device, the gate of a transistor. That works, you can send data over it. We did that quite a long time ago.</p>
         </aside>
@@ -213,9 +199,7 @@
           </div>
         </div>
         <p class="credit">Portraits: Wikimedia Commons, public domain</p>
-        <aside class="notes">The next slide replaces the wire with its distributed L–C model. Check the history details
-          before the talk.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 2:38, took 0:24</strong></p>
           <p>And then they said: why not do it over a very long distance? So they laid the first transatlantic cable, connected both ends, started transmitting, and could not receive anything at all.</p>
           <p>Luckily there were some very clever guys at the time who figured out what went wrong. They came up with what is now called transmission line theory: the telegrapher’s equations.</p>
@@ -324,10 +308,7 @@
             <label>R_out 0.02 Ω · R_in 10 kΩ <input data-z="ratio" type="range" min="-1000" max="0" value="-1000"> R_out 50 Ω · R_in 50 Ω</label>
           </div>
         </div>
-        <aside class="notes">Same animation, now with the wire drawn as its lumped equivalent: each slice of line has a
-          little series inductance and a little shunt capacitance to the return conductor. Same controls; the pad still
-          sends a bit.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 3:02, took 1:40</strong></p>
           <p>They saw that the wire is not a negligible point-to-point connection. You can see it as a distributed chain of inductors and capacitors.</p>
           <p>For very short wires or very low frequencies, those capacitors have a very high impedance, so they might as well not be there. The inductors have a very low impedance, so they might as well be shorts. You get back to our original case.</p>
@@ -398,22 +379,7 @@
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
             aria-label="Smith chart with short at the left edge, open at the right edge and 50 ohm in the centre. S11 of the matching circuit at the chosen frequency is a dot on it, with an arrow from the centre to it and the impedance below; it reaches the centre at 868 megahertz."></svg>
         </div>
-        <aside class="notes">A wave goes in, part of it bounces back. Each wave has a size and a phase, so each is a complex
-          number: an arrow. Length is the size, angle is the phase. Both arrows turn at the signal frequency (slowed down
-          enormously here), but the angle φ between them never changes. Divide them and the turning cancels: S11 stands still.
-          Its length says how much comes back, its angle how far b1 is shifted against a1. That standing arrow is the pink dot
-          on the Smith chart, and from it we can calculate impedance (shown below the chart).
-          Only teach the three points the audience needs for the results slides. The dot starts at 1 MHz: almost only the 1 kΩ is
-          left, so b1 is 90 % the size of a1 (82 % of the power), both arrows line up, close to open. Turn the f knob (pot 1)
-          or drag the slider, from 1 MHz in ever smaller steps to 868 MHz, then in ever bigger steps to 20 GHz. b1 falls behind; at 868 MHz it
-          disappears and the dot lands in the centre: matched. The knob catches there. Beyond that it runs off to the edge:
-          everything is reflected. The parts light up in pink as they come into play: at the start only 1 kΩ, which fades out over the first few clicks; then 1 pF, then 39 nH, then 2 pF.
-          At the match all three are on. Above it 1 pF fades out, then 39 nH, until only 2 pF is left.
-          The graph in the middle is the zoomed one from the previous slide, 868 ± 16 MHz in dB. A pink dot
-          appears on it once f is in that range: down the left side, at the bottom on the match, then up the right side.
-          The arrow from 50 Ω to the dot on the Smith chart is S11. Near the match it is too short to see there; the arrow
-          in the graph shows its size, in dB, up from the bottom axis.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 4:43, took 3:00</strong></p>
           <p>To make sure there are no mismatches, we need to know what impedance is there. We measure it and make sure that it is matched to 50 ohm. That’s what a network analyser is for.</p>
           <p>When you’re looking at narrowband signals, within a limited frequency range, that 50 ohm does not have to be a physical resistor. It just has to behave as if it were 50 ohm within the frequency band of interest.</p>
@@ -470,10 +436,7 @@
           <svg data-err="chart" viewBox="0 0 540 590" role="img"
             aria-label="Smith chart. The curve from 0 to 2 gigahertz runs from near open through the centre at 868 megahertz to the edge."></svg>
         </div>
-        <aside class="notes">Same VNA as before, with our matching circuit right on the port. The curve covers 0 to 2 GHz:
-          it starts near open (1 kΩ), passes through the centre at 868 MHz and ends at the edge.
-          This is what we want to see.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 7:44, took 0:09</strong></p>
           <p>This is what we need to measure, and an ideal VNA would be able to measure it just fine. However, that’s not what we have.</p>
         </aside>
@@ -517,18 +480,7 @@
           <span class="fragment" data-step="fix"></span>
           <span class="fragment" data-step="match"></span>
         </div>
-        <aside class="notes">One frequency only, 868 MHz, and for now only the 1 kΩ: the dashed box is where our matching circuit will go.
-          An ideal VNA reads 1 kΩ, a dot near open.
-          [click] But: delays inside the instrument, a cable, and an adapter at both ends. They come in one by one from the circuit
-          outwards, and the dot follows each one: an adapter (modelled as 0.6 and 0.9 pF to ground) kinks it, a line only turns it
-          around the centre. 15.8 cm of ideal cable in total. The VNA now reads about 2.3 Ω: the 1 kΩ looks like almost a short, the
-          other side of the chart. Fixtures do the same, and wireless isn’t better.
-          The circuit never changed. All of this is systematic, so we can calculate it away: calibration. don't say original, say physically correct.
-          [click] The correction: the same path backwards. Meanwhile a₁ and b₁ move past the cable and become a′₁ and b′₁, and the VNA extends to the edge of our circuit:
-          that edge is the new calibration plane. The dim line is where the instrument itself ends. Cable, adapters and delay are still there (dimmed), but no longer in the result: the dot is back on the physically correct 1 kΩ.
-          [click] Only now does the matching circuit go in, and it does its job: 1 pF along a circle of constant conductance, 39 nH along a circle of constant resistance,
-          2 pF into the centre. 50 Ω.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 7:53, took 1:13</strong></p>
           <p>We measure our device so that we know where we are on the Smith chart, and can make that matching network.</p>
           <p>[click] But due to all of the non-idealities in your measurement setup, the cable and the parts inside the VNA, it could look like our circuit has a completely different impedance. We know that it has a very high input impedance, yet in our band of interest, at 868 MHz, it looks like a short. If you were to start matching from that short, that wouldn’t be representative at all, because that’s not the real impedance.</p>
@@ -574,8 +526,7 @@
           </figure>
         </div>
         <p class="credit">Photo: “<a href="https://commons.wikimedia.org/wiki/File:SMA_calibration_kit_for_VNA.jpg">SMA calibration kit for VNA</a>” by Elgull, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped)</p>
-        <aside class="notes">Keep it brief: the point is that standards are hard, which sets up the ECal idea.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 9:06, took 1:35</strong></p>
           <p>At higher frequencies, calibration becomes more difficult. If you have a NanoVNA, you’re very much aware of short, open, load, through. You connect very accurate impedances, make a whole set of equations, invert them and solve for all those non-ideal components. With that you have effectively calibrated.</p>
           <p>Another way is through, reflect, line. There you can get away with less ideal standards: the standard doesn’t have to be perfectly 50 ohm. However, the line length limits the bandwidth that your calibration is valid for.</p>
@@ -592,9 +543,7 @@
         <p class="lede">Every standard must be screwed on, torqued and screwed off again. So: switch them automatically,
           and swap <i>exact</i> standards for <i>exactly known</i> ones.</p>
         <p style="margin-top:40px">Measure once, very well. Use many times. → HP/Agilent/Keysight’s <b>ECal</b>.</p>
-        <aside class="notes">AI robot joke goes here: “we could train a humanoid robot to torque SMA connectors… or we
-          could use four RF switches.”
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 10:41, took 0:25</strong></p>
           <p>And the biggest inaccuracy of them all is us, humans. We need to screw the standards off and screw them back on. Hopefully we torque them correctly and the reference plane is right. Or we screw them on too much and the pin has opened a little bit. All of that wears the calibration standards out, and that’s not ideal. There is a solution for this.</p>
         </aside>
@@ -618,9 +567,7 @@
           <p class="big" style="font-size:120px; line-height:1; padding:36px 0 0; color:var(--cA)">€300k+</p>
         </div>
         <p class="credit">Photos: Keysight Technologies</p>
-        <aside class="notes">The hook of the talk. Prices checked in December 2026: a new N4691D is listed at $29k to $32k, and
-          Keysight gives about $408k as the typical new price of a 4-port N5242B PNA-X. Sets up both directions: SCal on a Keysight VNA, and a Keysight ECal on a NanoVNA.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 11:07, took 1:00</strong></p>
           <p>Keysight came up with it: an electronic calibration kit. It’s the device you see on the left. You plug it in over USB and connect your cables once, and it goes through all of the standards automatically. It knows exactly what the standards are, loads them in, calculates the error network, and you’re off: you have calibrated.</p>
           <p>You only have to screw on the connectors once, and then a second time for your device under test, which already greatly reduces those inaccuracies. The kit has also been measured once, up to very high standards, with a metrology-grade calibration, which makes it very reliable to reuse.</p>
@@ -654,8 +601,7 @@
           </div>
         </div>
         <p class="credit">Photos: Keysight Technologies; NanoVNA: “<a href="https://commons.wikimedia.org/wiki/File:NanoVNA.jpg">NanoVNA</a>” by Elgull, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped)</p>
-        <aside class="notes">Left: the NanoVNA. Right: my colleague Jonas's home-made open, load and short.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 12:07, took 0:25</strong></p>
           <p>We have VNAs at home. There are very expensive VNAs, but by now almost everyone who does something in electronics either has a NanoVNA or has interacted with one. But for calibration standards, we still have the individual, limited components at home.</p>
         </aside>
@@ -689,8 +635,7 @@
           </div>
         </div>
         <p class="credit">Photos: Maury Microwave; Siglent; LibreCAL: Jan Käberich, github.com/jankae/LibreCAL</p>
-        <aside class="notes">Be generous to LibreCal — I haven’t used it but I’m eager to.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 12:32, took 0:44</strong></p>
           <p>I will talk about how I made such a switched calibration kit. A small disclaimer: there are devices like this already on the market. You have some from Maury, the MicroCal, and from Siglent. However, they are fully closed source, so you don’t know how they work. And while they might operate with a Keysight, they don’t work natively. The other way around is possible: you can use a Keysight ECal on a Siglent, for example. But it’s still not documented anywhere how these things actually work.</p>
           <p>Then you have the LibreCAL, which is an awesome project, an open-source electronic calibration kit. However, there’s no native VNA support: you always need an external tool.</p>
@@ -745,10 +690,7 @@
             alt="Inside a Keysight ECal module: the gold-plated RF signal path between ports A and B, with the switches at each port">
           <p class="credit" style="left:auto; right:16px; bottom:10px; margin:0; color:#fff; text-shadow:0 0 6px #000">Source: ❤️ youtube.com/@TheSignalPath (TSP #204)</p>
         </figure>
-        <aside class="notes">Right: diodes along a transmission line short it at different points, giving many
-          impedance states. Left: switches select short, open, load or thru; this is the topology of the v1 board on
-          the next slide.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 13:17, took 1:10</strong></p>
           <p>I wanted one that worked natively, purely with Keysight to start with, so we can use it for student labs and for other projects. So how do we get started? We look into patents. In the ’90s they patented lots of ideas on how to do this ECal, and the most promising one is the short, open, load and through.</p>
           <p>[click] If you look inside such a Keysight ECal, you can see roughly what’s there. You have your input and a switch network that has a short, which you can see on top, or the through. And there’s also an attenuator path, which is very interesting. Why is there another standard next to short, open, load and through?</p>
@@ -761,8 +703,7 @@
         <h2>Rome wasn’t built in one day</h2>
         <div class="tlfig" data-stop="v1"></div>   <!-- filled by the timeline script -->
         <span class="fragment" data-tl-zoom="3000"></span>   <!-- ms until it zooms by itself -->
-        <aside class="notes">First the full arrow, then after 3 seconds (or a click) it zooms in on February 2023, where it started. Mention that the talk goes by topic, so we will jump back in time twice.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 14:27, took 0:14</strong></p>
           <p>This project wasn’t done in one day. I started with it in February of 2023, with a very crude test. I just wanted to know: is this possible, will this work?</p>
         </aside>
@@ -831,8 +772,7 @@
             <text class="lcval" x="222" y="324">50 Ω load</text><text class="lcval" x="518" y="324" text-anchor="end">50 Ω load</text>
           </svg>
         </div>
-        <aside class="notes">Show switch datasheet price. The Dutch line: “what you do yourself, you do better.”
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 14:42, took 0:27</strong></p>
           <p>So I took a very cheap FR4 four-layer stack-up from Aisler. I found some cheap switches from Infineon that worked up to 6 GHz, which was my target. I put them on a PCB with some lumped resistors, and done: I made exactly what the patent says, a short, open, load, through, myself.</p>
         </aside>
@@ -854,11 +794,7 @@
         <img src="assets/img/solt-ecal-pnax.webp"
           alt="The first SCal board connected between two cables of a Keysight PNA-X, its switch lines on a ribbon cable to an FTDI USB adapter, with S-parameters on the analyser's screen"
           class="shot" style="position:absolute; right:128px; top:128px; height:824px; margin:0">
-        <aside class="notes">Swapping the cables invalidates the first calibration, so both ECals start from the same
-          uncalibrated setup. My calibration: twelve-term in scikit-rf, with the saved measurements of my standards as
-          ideals. Follow-up idea: repeatability test — repeatedly connect and disconnect the manual
-          standards, build error networks from every combination, compare parameter variance with the ECal approach.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 15:10, took 0:27</strong></p>
           <p>Then I could calibrate with a real VNA. I calibrated it with the ECal from Keysight, and then I measured my device, so I could get all of the correct coefficients. Then I changed the cables to get a different setup, and calibrated again: once with the Keysight ECal, once with mine. And then I did a third, independent measurement.</p>
         </aside>
@@ -942,15 +878,7 @@
         <p style="margin-top:12px">Lessons: confusing silkscreen · keep open and short far apart · too capacitive</p>
         <!-- <p style="margin-top:12px">My 50 Ω load acts as if 0.8 pF sits across it. Main suspect: the copper triangle that joins the -->
           <!-- two 100&nbsp;Ω resistors.</p> -->
-        <aside class="notes">Open/short track the N4691D closely; the through is within 0.05 dB of it up to 6 GHz, and
-          ripples above that (0.9 dB off near 10 GHz). So the usable band is up to 6 GHz. Remarks from the note: silkscreen confusion (allow rotation
-          symmetry?), open and short should be as far apart as possible.
-          Capacitive: the load is 51 Ω at 10 MHz, but its S11 is −18 dB at 1 GHz and −8.5 dB at 3 GHz. In time domain the
-          impedance dips to about 36 Ω on the way to the load; the through dips to about 41 Ω at the same spot, so the
-          shared path (launch, traces, switch) is part of it. Main suspect: the
-          triangle joining the two 100 Ω resistors. It is 1 mm² of copper, 0.1 mm above ground: about 0.46 pF, calculated
-          from the layout, not measured. Fix: a smaller triangle, or no ground right under it. The calibration still works, because the load is measured and not assumed to be ideal.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 15:37, took 0:23</strong></p>
           <p>For how quick a job it was, it’s actually very close to the real thing. At about 6 GHz you can see in the through that they don’t really match anymore, and above 8 GHz it’s completely lost. But that’s okay: the switches are only rated for up to 6 GHz, and I didn’t take any precautions.</p>
         </aside>
@@ -975,8 +903,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>Two and a half years later</h2>
         <div class="tlfig" data-stop="sniffing"></div>   <!-- filled by the timeline script -->
-        <aside class="notes">From the first board to August 2025: the hardware worked, now the instrument has to accept it.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 16:13, took 0:10</strong></p>
           <p>That brings us to August of last year, when I did some USB sniffing.</p>
         </aside>
@@ -1029,9 +956,7 @@
         <p class="credit" style="bottom:22px">Photos: Great Scott Gadgets, Keysight Technologies</p>
         <img class="tallpic" src="assets/img/fieldfox-cynthion-ecal.webp" style="margin:0; max-width:none; max-height:none"
           alt="Keysight FieldFox connected through a Cynthion USB analyser to an Agilent N4691-60006 ECal module">
-        <aside class="notes">Normally the ECal plugs straight into the FieldFox. The Cynthion goes in between, and the laptop
-          with Packetry sees everything. Credit prior reversing work clearly.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 16:23, took 0:18</strong></p>
           <p>I bought this very awesome Cynthion device from Great Scott Gadgets. I have it here somewhere. I put it in line with the VNA and checked what goes over it. Then I could start decoding all of the things that went through it.</p>
         </aside>
@@ -1055,8 +980,7 @@
             <p>States stored in the ECal, or in the VNA firmware?</p>
           </div>
         </div>
-        <aside class="notes">Set up the mystery: what is in the box, and what does the VNA already know?
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 16:41, took 1:03</strong></p>
           <p>Before starting such a project, I always have to start with some questions, I have a research brain. How does the VNA know that there’s an ECal connected? A USB device has a unique identifier, the VID and the PID, so I thought that could have something to do with it. And indeed: if one of them is connected, the VNA knows “that’s one of mine”.</p>
           <p>Then the question is: how does it know what functionality is built in? How many ports there are, the frequency range, all that extra stuff. This could be built into the firmware of the VNA, which maps it using the unique identifiers. I hoped that was not the case, because then there was nothing left to do. Or it could be on the ECal itself. That would be awesome.</p>
@@ -1090,12 +1014,7 @@
             alt="Keysight FieldFox handheld microwave analyzer">
           <p class="credit">Photo: Keysight Technologies</p>
         </figure>
-        <aside class="notes">Side tangent: updating the FieldFox. B-roll: crashing FieldFox clip. Trick that helped:
-          disconnect ECal and instrument from the sniffer before starting capture, reconnect after.
-          The FieldFox got unbearably slow before it crashed.
-          Captures: connect, show / detect ECals, open cal menu, failed cal, full 2-port cal 10 MHz–20 GHz, confidence
-          check, user characterisation.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 17:45, took 1:46</strong></p>
           <p>I’ve got a FieldFox, which is the device I have here in front of the table, the one shown on screen, and I have two calibration kits. Why two? One of the ports on the top one is broken. When I connected that one, it ran USB at 12 megabit and it just worked through the sniffer, I was glad. Then I connected the newer one, the one we bought to replace it, and it didn’t work.</p>
           <p>Small tangent. When we got that new ECal from Keysight, we had to send in the FieldFox for maintenance. We said: why? It’s USB, you can just connect it, an ECal is not a complicated device. No, no, no: the new ECal was incompatible with the VNA. That made me think that maybe the ECal standards are saved inside the VNA, and that’s why it’s being updated. But it needed its CPU upgraded, and at the time we didn’t know why.</p>
@@ -1123,9 +1042,7 @@
           </svg>
           <span class="fragment" data-pk-scroll></span>
         </div>
-        <aside class="notes">Confirmed with a VNA simulator and the ECal USB driver loaded: unhandled vendor request
-          0x01 is the state setter.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 19:31, took 0:41</strong></p>
           <p>When you connect it, you see a whole list show up. Together with some help from what was available online, I figured out that there are two requests at startup, 0x04 and 0x02. One sets the address, and the other one says: I want this many bytes read.</p>
           <p>[click] And the first thing it does is send a whole bunch of these and start reading all of them. That’s quite a lot. That’s nice: it means there’s some memory on the device, and it freely gives me all of it.</p>
@@ -1152,11 +1069,7 @@
           </div>
         </div>
         <p style="margin-top:32px">A full 1-port calibration. <span class="hl" style="color:var(--c4)">Remember these values, they come back later.</span></p>
-        <aside class="notes">This is the whole capture of a 1-port calibration on the FieldFox: five vendor requests, one every half
-          second or so. 0x24 open, 0x35 offset short, 0x27 short, 0x25 load, and 0x2A thru at the end.
-          Packetry itself lists the values in decimal (36, 53, 39, 37, 42); they are shown in hex here.
-          Pause here and ask the audience to keep these values in mind: they come back in the EEPROM.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 20:13, took 0:21</strong></p>
           <p>Secondly, I did a calibration very slowly, so I could see which standards were being set, and I wrote down when that happened. You can see open, offset short, short, load and thru: it goes through all of these standards. 0x24, 0x35, 0x27, 0x25: remember these values, they come back.</p>
         </aside>
@@ -1213,12 +1126,7 @@
             <td>Temperature and humidity</td>
           </tr>
         </table>
-        <aside class="notes">The vendor requests the Keysight software uses, as implemented in the SCal firmware. The
-          highlighted three (0x01, 0x02, 0x04) are the ones from the earlier FieldFox captures, and all the emulator
-          needs. The other five turned up while sniffing the PNA-X and playing around in its software: they write the
-          EEPROM, read the firmware revision, drive the LEDs and read the sensors. Reads and writes share one address,
-          which moves on after every packet.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 20:34, took 0:24</strong></p>
           <p>Aside from those, I also found some other requests that are of interest: one to write to the EEPROM instead of only reading it, one to erase it, one to get the firmware version, one to get the LEDs blinking, and one to read the temperature, because there’s also a heater inside, with a temperature sensor.</p>
         </aside>
@@ -1269,17 +1177,7 @@
         <p class="hexkey"><i class="s">string</i><i class="i">16-bit int</i><i class="d">64-bit float</i><i class="f">32-bit float</i><i class="a">32-bit address</i></p>
         <img class="hp85060c fragment current-visible" data-fragment-index="0" src="assets/img/hp85060c.png" alt="1990s network analyzer setup with an electronic calibration control unit and its calibration module">
         <p class="credit fragment current-visible" data-fragment-index="0" style="left:auto; right:32px; bottom:22px">Recreation: Nano Banana 3</p>
-        <aside class="notes">Click 1 also shows the instrument the firmware name comes from; it goes away on the next click.
-          This is the start of the N4691-60006 EEPROM; rows with only ff are left out. The serial number, lot code and frequency break
-          stay gray: they come with another click, to skip over them. At click 13 it scrolls
-          to the data: frequencies, then the port A states at 0x1490, the values to remember (decoded in the backup slide #states).
-          Then port B, thru, confidence, end of data. The addresses on top light up with the section they point to. The data ends
-          at 0x13824; back at the top, 0x13888 and 0x13c70 are that plus 100 and plus 1100. The ECal carries its own
-          characterisation, so the VNA needs no per-unit data. That is what makes emulation possible. Binwalk entropy helped
-          confirm the address scheme. At click 8
-          (the frequencies): everything is little-endian, so read the bytes backwards: 47 02 is 0x0247, or 583. The N4691D has the
-          same layout, only the USB speed differs. The VNA reads the rest in 0x1000 chunks, the last one at 0x13000.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 20:58, took 3:49</strong></p>
           <p>Now, looking at the EEPROM, I have it listed here. What can we see inside of it?</p>
           <p>[click] It starts with HP85060C ECAL. This is not the device that we have. There used to be an ECal controller to switch all of the states in your ECal, a dedicated instrument called the HP 85060C. Probably for backwards compatibility, they just kept the header the same as before.</p>
@@ -1327,11 +1225,7 @@
           alt="FieldFox showing a .NET stack trace after a crash">
         <img class="tallpic fragment" data-fragment-index="1" src="assets/img/fieldfox-cynthion-scal-v1.webp" style="margin:0; max-width:none; max-height:none"
           alt="Revision 1 SCal PCB cabled to both ports of a Keysight FieldFox, with a Cynthion between them on the table">
-        <aside class="notes">Step 1: the FieldFox lists the emulated ECal as ACHIM-60006. Step 2: edit values in the EEPROM and see
-          what the FieldFox accepts; the photo is one of the crashes. Step 3: a custom EEPROM with the revision 1 board's own
-          characterisation data. Later this moved to SCal's own STM32, with the same USB identity.
-          B-roll / demo: FieldFox + Cynthion + SCal + laptop, detecting SCal as an ECal.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 24:48, took 0:50</strong></p>
           <p>So I started playing around with this. I read out the EEPROM, used Facedancer to pretend that I’m an ECal, and changed my name in it. So I can replay it and be my own calibration kit.</p>
           <p>[click] Then I started changing lots of other values, and some of those the VNA didn’t really like: it just crashed. That’s how I knew that the end address in the EEPROM is quite an important one.</p>
@@ -1395,16 +1289,7 @@
               <text x="798" y="620">EM Simulation</text>
           </svg>
         </div>
-        <aside class="notes">The filter is passive, so it cannot amplify: uncorrected, the NanoVNA reads up to +2.1 dB in the
-          passband. Corrected with the ECal, the peak is −1.4 dB, a plausible insertion loss. Same sweep, 1.1 to 1.7 GHz, 201
-          points, plotted in full. Smith chart: outside the
-          passband the filter reflects nearly everything, so S11 belongs near the rim. Corrected it is there (|S11| about 0.95),
-          uncorrected it reads about 0.7 and is rotated by the cables. The NanoVNA only measures S11 and S21, so the correction is a one-path
-          2-port, assuming a reciprocal, symmetric filter. Script: scal-tools/nanovna_cal.py.
-          Gray dashed: the Momentum EM simulation of this hairpin filter with εr = 3.48 and reduced copper roughness, adjusted
-          after an earlier FieldFox measurement of the filter (peak −1.9 dB). Its S11 is rotated by 80° because the simulation has
-          other reference planes than the measurement.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 25:38, took 0:44</strong></p>
           <p>We can also do the reverse: use the €25k Keysight ECal on our €50 NanoVNA, which I have here. The NanoVNA by itself is not really that good: it gives us gain for a passive filter. I measured one of these bandpass filters with it.</p>
           <p>If you look at the S11, you can clearly see what’s happening. Without calibration the Smith chart is wholly distorted, while with calibration the curves line up quite well with what the simulations expected. It looks like the input of a Chebyshev filter.</p>
@@ -1419,8 +1304,7 @@
         <p class="eyebrow">Part three</p>
         <h1>Keeping it at cool (read: hot)</h1>
         <p class="lede">The characterisation only holds if the standards don’t drift. Drift comes from temperature changes.</p>
-        <aside class="notes">Transition into temperature stability.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 26:22, took 0:15</strong></p>
           <p>The third part of this project is the temperature control. Those calibration standards shouldn’t drift. One way to make sure of that is to keep them at a constant temperature, slightly above ambient. That’s also how Keysight does it.</p>
         </aside>
@@ -1430,8 +1314,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>Rewind: one year earlier</h2>
         <div class="tlfig" data-stop="heater"></div>   <!-- filled by the timeline script -->
-        <aside class="notes">Back to August 2024. The heater work ran in parallel, and started a year before the USB sniffing.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 26:38, took 0:02</strong></p>
           <p>So I had to implement it.</p>
         </aside>
@@ -1497,8 +1380,7 @@
           </div>
         </div>
         <p class="credit">LibreCAL photo: Jan Käberich, github.com/jankae/LibreCAL</p>
-        <aside class="notes">B-roll: heater test graph.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 26:40, took 0:22</strong></p>
           <p>I could look at how the LibreCAL does it: they have two dedicated resistors. I didn’t want to do that, I wanted to play around with those four-layer PCBs. So I thought: why not embed the heating structure inside of the PCB? I ordered a test board and measured its step response, so that I could make an equivalent model out of it and do some sizing later.</p>
         </aside>
@@ -1508,8 +1390,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>Almost two years later</h2>
         <div class="tlfig" data-stop="v2"></div>   <!-- filled by the timeline script -->
-        <aside class="notes">July 2026: everything so far comes together in the second iteration.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 27:03, took 0:08</strong></p>
           <p>And then, almost two years later, when this conference came around, I wanted to submit something, so I went to work and combined all of that.</p>
         </aside>
@@ -1546,9 +1427,7 @@
             <p>2-layer STM32 controller on pin headers</p>
           </div>
         </div>
-        <aside class="notes">Shout-out to Aisler (and ask for RF money). B-roll: milling the case with camera.
-          The case and the board schematics are in the backup slides.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 27:11, took 0:41</strong></p>
           <p>I went for a modular design. We have the main board on the bottom, which does the temperature control. On that is mounted an RF riser, which has the switches. There’s no logic there. The main board heavily filters all of the pins going to the RF riser, so that no signal leaks through. And then I have a USB riser which does the control and has the flash built in.</p>
           <p>That way I could keep everything relatively cheap, and modular, so it can be updated in the future. And I also milled a metal case around it.</p>
@@ -1564,10 +1443,7 @@
         <img class="ffscreen" alt="Live screen of the FieldFox">
         <video class="ffscreen" src="assets/video/fieldfox-demo.webm" muted playsinline preload="auto"
           aria-label="Recording of the FieldFox screen during the demo"></video>
-        <aside class="notes">Live demo. The FieldFox screen appears here by itself once serve.py reaches it over LAN;
-          it fades when the connection drops. Without it, a button appears that plays the recorded video. Bring: FieldFox,
-          Ethernet cable, overhead camera.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 28:05, took 2:16</strong></p>
           <p>Then I can show that it works. I have a VNA here in front of me. If we go to calibration, mechanical calibration, we need to change the connectors to the ones on our cal kit. You can see that it lists some of the calibration kits that are built in.</p>
           <p>Now, if I connect my calibration kit, you can see we have an ECAL40C3 present, which you can select, and start the calibration. The VNA is very happily going through our calibration. It takes a little bit of time to start.</p>
@@ -1601,11 +1477,7 @@
             </ul>
           </div>
         </div>
-        <aside class="notes">Honest limitations slide. Heater: analogue PID worked but is hard to tune; a digital loop needs a
-          DAC, likely sigma-delta, so spurs again. Heater power is quadratic in current, and the rest burns in the MOSFET.
-          Idea: bond the MOSFET to the case as a second heater. RF: the SMA footprint and RF transitions are unoptimised. FR4 prepreg isn’t great for RF, but RO4350B or RO4003C
-          costs real money.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 30:21, took 1:34</strong></p>
           <p>As with any hobby project, this is not perfect, if I say so myself. For the heater I went the very simple route, a two-level on/off approach: you can see it toggling on and off when you attach a multimeter. An analogue PID would be better, but that’s a little bit harder to tune. You could also use a digital loop, but then you have to make sure that all of the DAC and ADC spurs are filtered out. Otherwise they will leak into your RF band of interest.</p>
           <p>The MOSFET that I use to turn it on and off also wastes a lot of heat. The heating is very non-linear, because the power in that internal resistor depends on I squared. You could use the MOSFET as a secondary heat source.</p>
@@ -1621,8 +1493,7 @@
         <p class="eyebrow">Part four: the future</p>
         <h1>Leaving the hobbyist realm</h1>
         <p class="lede">(Mis)using leftover silicon area to achieve more</p>
-        <aside class="notes">Transition into the silicon version, then what comes next.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 31:55, took 0:10</strong></p>
           <p>Then I want to take a very quick look towards the future. We’re going to leave the hobbyist realm a little bit, and I’m going to misuse some of the connections that I have as a researcher.</p>
         </aside>
@@ -1632,8 +1503,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>Now available on glass</h2>
         <div class="tlfig" data-stop="silicon"></div>   <!-- filled by the timeline script -->
-        <aside class="notes">Back to April 2025. The silicon version ran in parallel too, before iteration 2 and before the USB sniffing.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 32:05, took 0:05</strong></p>
           <p>I actually made a third iteration: I put it on silicon.</p>
         </aside>
@@ -1658,9 +1528,7 @@
             <rect x="406" y="156" width="160" height="184" />
           </svg>
         </div>
-        <aside class="notes">The die photo exists in the repo (PhICCoADC die photo commit). Stan is the colleague whose
-          silicon area I “borrowed”.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 32:11, took 0:23</strong></p>
           <p>In one of our internal runs, on one of our chips, I stole some silicon area and put my own silicon version of this ECal on there. It was done in X-FAB XT018, 180 nanometre, which is fine. The switches don’t need to be very fast, they just need to have low capacitance and low loss, which is ideal with an older node.</p>
         </aside>
@@ -1678,9 +1546,7 @@
           <p style="margin-top:28px; font-size:44px"><span class="hl">Thanks, Stan!</span></p>
           <p style="margin-top:12px">For the silicon area<br>and the wirebonding.</p>
         </div>
-        <aside class="notes">The chip on its carrier board, which has the same footprint as iteration 2. Stan is the colleague
-          whose silicon area I “borrowed”, and who also did the wirebonding.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 32:34, took 0:19</strong></p>
           <p>Thanks to Stan, both for lending me his silicon area and for wirebonding the chip for me. I also made the RF riser board for it. The chip has been wirebonded onto it, but unfortunately it has not been measured yet, so those results are still to come.</p>
         </aside>
@@ -1690,8 +1556,7 @@
         <p class="eyebrow">Timeline</p>
         <h2>And that brings us to today</h2>
         <div class="tlfig" data-stop="now"></div>   <!-- filled by the timeline script -->
-        <aside class="notes">Pans straight on to 40C3: everything so far brings us to today. From here on it is about what comes next.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 32:54, took 0:03</strong></p>
           <p>And that brings us to today, to this talk. What can we do with this?</p>
         </aside>
@@ -1707,8 +1572,7 @@
           <p style="font-size:42px; margin-top:56px">One module for <span class="hl">Keysight · R&amp;S · Rigol · Siglent</span> instruments.</p>
           <p style="margin-top:56px">Still to do: reverse the R&amp;S and Rigol protocols.</p>
         </div>
-        <aside class="notes">This is an idea, nothing is built yet. Rigol and R&amp;S protocols still need reversing.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 32:57, took 0:43</strong></p>
           <p>I know that the VNA reads all of the module’s data when it finds it. Now, this is only for Keysight. However, history tells us that whatever Keysight does, all of the others do quite similarly. So hopefully I can take a Rohde &amp; Schwarz one and see how that works. If it also works by VID and PID, my calibration kit could, when plugged in, iterate through all of the VIDs and PIDs until the host starts reading data from it, and then I know I’ve got the correct one.</p>
           <p>That would be nice, because then I could use one calibration kit natively on all of the instruments that we have in the lab.</p>
@@ -1727,8 +1591,7 @@
           <p style="font-size:42px; line-height:1.4">Why are frequencies <span class="hl">64-bit</span> floats but S&#8209;parameters <span class="hl">32-bit</span>?</p>
           <p style="grid-column:2; font-size:42px; line-height:1.4">What are the fields that <span class="hl">never seem to be used</span>?</p>
         </div>
-        <aside class="notes">The EEPROM-read script will be on my GitHub; the link is on the closing slide.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 33:41, took 0:41</strong></p>
           <p>I do have some questions for you, before you start asking me questions. If any of you have a four-port USB ECal from Keysight whose EEPROM I could read, let me know. Or if you have a Rohde &amp; Schwarz or Siglent one, and a Cynthion that you can sniff it with: please do.</p>
           <p>And then questions for Keysight. Why are the frequencies stored in 64-bit floats, but your real calibration data, which seems more important, only in 32 bits? And while you’re answering that one, please let me know what all of the other fields in the EEPROM are that I wasn’t able to figure out.</p>
@@ -1756,8 +1619,7 @@
             alt="The assembled SCal: a milled aluminium case with two SMA connectors on a green controller board">
         </div>
         <p class="credit">ECal photo: Keysight Technologies</p>
-        <aside class="notes">Close and open the floor.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 34:22, took 0:46</strong></p>
           <p>Lastly, special thanks go out to my research group at the university, for lending me the equipment to do this. The HP/Agilent/Keysight equipment group, which was a great help: they had some initial EEPROM files that I could use. Great Scott Gadgets, for the Cynthion and the HackRF, they’re awesome devices. And also Aisler, for very cheap European-made PCBs. If you ever need to do some hobbyist RF stuff, hit me up, I’ve got equipment.</p>
           <p>Thank you all.</p>
@@ -2191,8 +2053,7 @@
           <img src="assets/img/case-outside.webp" alt="Underside of the bottom half, with the same holes and visible milling marks">
         </div>
         <img class="landed" src="assets/img/board-case.webp" alt="The closed case">
-        <aside class="notes">No clicks here: the next one goes to the schematics. Top: the Carvera at work, with the camera filming. Below: the bottom half, inside and underside.
-          <hr>
+        <aside class="notes">
           <p><strong>Rehearsal 27 Dec, from 27:48, took 0:11</strong></p>
           <p>I played around with CNCing and it worked out quite well, except that when I turned it around, the alignment wasn’t that great. You can see it here: there’s a line going through my case. But that’s just aesthetics.</p>
         </aside>
