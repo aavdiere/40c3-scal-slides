@@ -1547,32 +1547,11 @@
           </div>
         </div>
         <aside class="notes">Shout-out to Aisler (and ask for RF money). B-roll: milling the case with camera.
-          Next: the case flies out and stays on its slide. Going back plays the inverse. The board schematics are in the backup slides.
+          The case and the board schematics are in the backup slides.
           <hr>
           <p><strong>Rehearsal 27 Dec, from 27:11, took 0:41</strong></p>
           <p>I went for a modular design. We have the main board on the bottom, which does the temperature control. On that is mounted an RF riser, which has the switches. There’s no logic there. The main board heavily filters all of the pins going to the RF riser, so that no signal leaks through. And then I have a USB riser which does the control and has the flash built in.</p>
           <p>That way I could keep everything relatively cheap, and modular, so it can be updated in the future. And I also milled a metal case around it.</p>
-        </aside>
-      </section>
-
-      <!-- the case flies out of the exploded view, laid out like the schematics (backup) -->
-      <section id="case" class="schslide" data-flight="case-out" data-background-color="#031202">
-        <div class="txt">
-          <p class="eyebrow" style="width:max-content">Milled metal case</p>
-          <h2>Milled on a desktop CNC</h2>
-          <p style="margin-top:48px">Two aluminium halves around the RF riser: <span class="hl">RF shielding and thermal buffer</span>.</p>
-          <p style="margin-top:20px">The rows of holes let the spring-loaded pins through to the main board.</p>
-        </div>
-        <div class="casepics">
-          <img src="assets/img/case-milling.webp" alt="A Makera Carvera desktop CNC milling the case, filmed by a camera on a tripod">
-          <img src="assets/img/case-inside.webp" alt="Inside of the milled bottom half: a pocket for the RF riser, two rows of pin holes and four screw holes">
-          <img src="assets/img/case-outside.webp" alt="Underside of the bottom half, with the same holes and visible milling marks">
-        </div>
-        <img class="landed" src="assets/img/board-case.webp" alt="The closed case">
-        <aside class="notes">No clicks here: the next one goes to the demo. Top: the Carvera at work, with the camera filming. Below: the bottom half, inside and underside.
-          <hr>
-          <p><strong>Rehearsal 27 Dec, from 27:48, took 0:11</strong></p>
-          <p>I played around with CNCing and it worked out quite well, except that when I turned it around, the alignment wasn’t that great. You can see it here: there’s a line going through my case. But that’s just aesthetics.</p>
         </aside>
       </section>
 
@@ -2198,10 +2177,31 @@
           resistance is fitted, so the physical layout can differ.</aside>
       </section>
 
+      <!-- Backup: the milled case, laid out like the schematics that follow -->
+      <section id="case" class="schslide" data-visibility="uncounted" data-background-color="#031202">
+        <div class="txt">
+          <p class="eyebrow" style="width:max-content">Milled metal case</p>
+          <h2>Milled on a desktop CNC</h2>
+          <p style="margin-top:48px">Two aluminium halves around the RF riser: <span class="hl">RF shielding and thermal buffer</span>.</p>
+          <p style="margin-top:20px">The rows of holes let the spring-loaded pins through to the main board.</p>
+        </div>
+        <div class="casepics">
+          <img src="assets/img/case-milling.webp" alt="A Makera Carvera desktop CNC milling the case, filmed by a camera on a tripod">
+          <img src="assets/img/case-inside.webp" alt="Inside of the milled bottom half: a pocket for the RF riser, two rows of pin holes and four screw holes">
+          <img src="assets/img/case-outside.webp" alt="Underside of the bottom half, with the same holes and visible milling marks">
+        </div>
+        <img class="landed" src="assets/img/board-case.webp" alt="The closed case">
+        <aside class="notes">No clicks here: the next one goes to the schematics. Top: the Carvera at work, with the camera filming. Below: the bottom half, inside and underside.
+          <hr>
+          <p><strong>Rehearsal 27 Dec, from 27:48, took 0:11</strong></p>
+          <p>I played around with CNCing and it worked out quite well, except that when I turned it around, the alignment wasn’t that great. You can see it here: there’s a line going through my case. But that’s just aesthetics.</p>
+        </aside>
+      </section>
+
       <!-- Backup: the schematics of the three boards. data-view: x y width height of a block, in mm on the KiCad sheet.
            The pictures come from tools/schematics.py.
            data-flight: clips in assets/video, played one after the other when coming from the slide before, and the inverse
-           when going back to it. The RF riser has none: here it follows the port A states slide, not the exploded view. They and the .landed boards, where the clips end, come from tools/board-clips/build.sh. -->
+           when going back to it. The RF riser has none: here it follows the case slide, not the exploded view. They and the .landed boards, where the clips end, come from tools/board-clips/build.sh. -->
       <section id="sch-rf" class="schslide" data-visibility="uncounted" data-background-color="#031202">
         <div class="txt">
           <p class="eyebrow" style="width:max-content">Schematic 1/3 · RF riser</p>
