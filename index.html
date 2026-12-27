@@ -673,8 +673,8 @@
         <p class="eyebrow">Timeline</p>
         <h2>Rome wasn’t built in one day</h2>
         <div class="tlfig" data-stop="v1"></div>   <!-- filled by the timeline script -->
-        <span class="fragment" data-tl-zoom></span>
-        <aside class="notes">First the full arrow, then click to zoom in on February 2023, where it started. Mention that the talk goes by topic, so we will jump back in time twice.</aside>
+        <span class="fragment" data-tl-zoom="3000"></span>   <!-- ms until it zooms by itself -->
+        <aside class="notes">First the full arrow, then after 3 seconds (or a click) it zooms in on February 2023, where it started. Mention that the talk goes by topic, so we will jump back in time twice.</aside>
       </section>
 
       <section id="v1" style="padding:0" data-background-color="#031202">
@@ -3368,6 +3368,17 @@
         if (zoom) {
           Reveal.on('fragmentshown', e => { if (e.fragment === zoom) go(true); });
           Reveal.on('fragmenthidden', e => { if (e.fragment === zoom) go(false, false); });
+          // zooms by itself after data-tl-zoom ms; a click before that does it sooner, stepping back does not restart it
+          const delay = +zoom.dataset.tlZoom;
+          let timer = null;
+          const arm = () => {
+            clearTimeout(timer);
+            if (!delay || /receiver/i.test(location.search) || Reveal.getCurrentSlide() !== slide || zoomed()) return;
+            timer = setTimeout(() => { if (!zoomed() && !Reveal.isOverview()) Reveal.nextFragment(); }, delay);
+          };
+          for (const e of ['ready', 'slidechanged']) Reveal.on(e, arm);
+          if (Reveal.isReady()) arm();                                  // 'ready' may have fired before this script ran
+          for (const e of ['fragmentshown', 'fragmenthidden']) Reveal.on(e, () => clearTimeout(timer));
         }
         go(false, !zoom);
       });
