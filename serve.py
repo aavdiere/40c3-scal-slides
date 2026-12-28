@@ -334,6 +334,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     hub = MidiHub()
     fieldfox = FieldFoxHub()
     slide = None        # last report from a page
+    static = False      # set per request, once it turns out to be for a file
 
     def do_GET(self):
         if self.path.split("?")[0] == "/midi":
@@ -352,6 +353,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.screenshot()
         else:
             super().do_GET()
+
+    def send_head(self):
+        self.static = True
+        return super().send_head()
+
+    def end_headers(self):
+        # Files: the browser asks each time whether its copy is still current (304 if so), so a
+        # reloaded page or a reopened speaker view never shows an old deck.
+        if self.static:
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
     def do_POST(self):
         if self.path != "/slide":
