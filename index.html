@@ -393,55 +393,6 @@
         </aside>
       </section>
 
-      <section id="vna-ideal" data-background-color="#031202">
-        <p class="eyebrow">What we’d hoped for</p>
-        <h2>An ideal VNA shows the circuit,<br>and nothing but the circuit</h2>
-        <div class="errfig" data-err="ideal">
-          <div>
-            <svg viewBox="0 0 1040 514" role="img"
-              aria-label="Simplified VNA front-end: a source, two couplers that tap the reference wave a1 and the reflected wave b1, and the matching circuit directly on port 1.">
-              <!-- own arrowheads: reveal.js unloads slides further away, and their markers with them -->
-              <defs>
-                <marker id="err-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
-                <marker id="err-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
-              </defs>
-              <!-- front-end; the interconnect slide reuses it and moves the data-fe parts -->
-              <g id="vna-frontend">
-                <rect class="vbox" data-fe="box" x="2" y="2" width="558" height="508" />
-                <text class="vname" x="24" y="52">VNA</text>
-                <!-- 100 lower than drawn, at the height of the VNA slide's wires -->
-                <g transform="translate(0 100)">
-                <circle class="lcline" cx="70" cy="280" r="34" />
-                <path class="lcline" d="M50,280 q10,-22 20,0 t20,0" />
-                <path class="lcline" d="M104,280 H735 M70,314 V380 H130 V312 H745 V380" />
-                <g data-fe="a">
-                  <path class="lcline vg" d="M145,258 H190 V138" marker-end="url(#err-g)" />
-                  <rect class="lcline vg" x="140" y="74" width="100" height="60" />
-                  <text class="vwave vg" x="190" y="115" text-anchor="middle">a₁</text>
-                  <text x="190" y="54" text-anchor="middle">reference</text>
-                </g>
-                <g data-fe="b">
-                  <path class="lcline vp" d="M485,258 H440 V138" marker-end="url(#err-p)" />
-                  <rect class="lcline vp" x="390" y="74" width="100" height="60" />
-                  <text class="vwave vp" x="440" y="115" text-anchor="middle">b₁</text>
-                  <text x="440" y="54" text-anchor="middle">reflected</text>
-                </g>
-                <g data-pi="small" transform="translate(735 280)"></g>
-                <g data-fe="port"><circle class="lcdot" cx="560" cy="280" r="10" /><circle class="lcdot" cx="560" cy="312" r="10" /></g>
-                <text class="lcval" x="905" y="226" text-anchor="middle">our circuit</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-          <svg data-err="chart" viewBox="0 0 540 590" role="img"
-            aria-label="Smith chart. The curve from 0 to 2 gigahertz runs from near open through the centre at 868 megahertz to the edge."></svg>
-        </div>
-        <aside class="notes">
-          <p><strong>Rehearsal 27 Dec, from 7:44, took 0:09</strong></p>
-          <p>This is what we need to measure, and an ideal VNA would be able to measure it just fine. However, that’s not what we have.</p>
-        </aside>
-      </section>
-
       <!-- ===== s3: Why calibration exists, how it works, and why humans are the weakest link. ===== -->
 
       <section id="interconnect" data-background-color="#031202">
@@ -451,6 +402,11 @@
           <div>
             <svg viewBox="0 0 1040 514" role="img"
               aria-label="The same VNA front-end with only the 1 kilo-ohm resistor on port 1, behind a dashed box with a question mark where a matching circuit will go. On click, delays inside the instrument, a cable and an adapter at both ends of the cable appear. On the next click the measuring points move past the cable and the VNA outline extends to the edge of the circuit; a dim line marks where the instrument itself ends. On the last click the box is replaced by the matching circuit.">
+              <!-- own arrowheads: reveal.js unloads slides further away, and their markers with them -->
+              <defs>
+                <marker id="err-real-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
+                <marker id="err-real-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
+              </defs>
               <!-- where the instrument itself ends, once the outline has moved on to the circuit -->
               <g data-err="edge" opacity="0"><path class="vbox" d="M560,2 V510" /><circle class="lcdot" cx="560" cy="380" r="10" /><circle class="lcdot" cx="560" cy="412" r="10" /></g>
               <g data-err="frontend"></g>   <!-- filled by the script -->
@@ -1816,6 +1772,56 @@
           the RF riser; they should have been on the main board.</aside>
       </section>
 
+      <!-- Backup: the ideal VNA; the interconnect slide copies its front-end -->
+      <section id="vna-ideal" data-visibility="uncounted" data-background-color="#031202">
+        <p class="eyebrow">What we’d hoped for</p>
+        <h2>An ideal VNA shows the circuit,<br>and nothing but the circuit</h2>
+        <div class="errfig" data-err="ideal">
+          <div>
+            <svg viewBox="0 0 1040 514" role="img"
+              aria-label="Simplified VNA front-end: a source, two couplers that tap the reference wave a1 and the reflected wave b1, and the matching circuit directly on port 1.">
+              <!-- own arrowheads: reveal.js unloads slides further away, and their markers with them -->
+              <defs>
+                <marker id="err-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#75B54B" /></marker>
+                <marker id="err-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EB5D9D" /></marker>
+              </defs>
+              <!-- front-end; the interconnect slide reuses it and moves the data-fe parts -->
+              <g id="vna-frontend">
+                <rect class="vbox" data-fe="box" x="2" y="2" width="558" height="508" />
+                <text class="vname" x="24" y="52">VNA</text>
+                <!-- 100 lower than drawn, at the height of the VNA slide's wires -->
+                <g transform="translate(0 100)">
+                <circle class="lcline" cx="70" cy="280" r="34" />
+                <path class="lcline" d="M50,280 q10,-22 20,0 t20,0" />
+                <path class="lcline" d="M104,280 H735 M70,314 V380 H130 V312 H745 V380" />
+                <g data-fe="a">
+                  <path class="lcline vg" d="M145,258 H190 V138" marker-end="url(#err-g)" />
+                  <rect class="lcline vg" x="140" y="74" width="100" height="60" />
+                  <text class="vwave vg" x="190" y="115" text-anchor="middle">a₁</text>
+                  <text x="190" y="54" text-anchor="middle">reference</text>
+                </g>
+                <g data-fe="b">
+                  <path class="lcline vp" d="M485,258 H440 V138" marker-end="url(#err-p)" />
+                  <rect class="lcline vp" x="390" y="74" width="100" height="60" />
+                  <text class="vwave vp" x="440" y="115" text-anchor="middle">b₁</text>
+                  <text x="440" y="54" text-anchor="middle">reflected</text>
+                </g>
+                <g data-pi="small" transform="translate(735 280)"></g>
+                <g data-fe="port"><circle class="lcdot" cx="560" cy="280" r="10" /><circle class="lcdot" cx="560" cy="312" r="10" /></g>
+                <text class="lcval" x="905" y="226" text-anchor="middle">our circuit</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <svg data-err="chart" viewBox="0 0 540 590" role="img"
+            aria-label="Smith chart. The curve from 0 to 2 gigahertz runs from near open through the centre at 868 megahertz to the edge."></svg>
+        </div>
+        <aside class="notes">
+          <p><strong>Rehearsal 27 Dec, from 7:44, took 0:09</strong></p>
+          <p>This is what we need to measure, and an ideal VNA would be able to measure it just fine. However, that’s not what we have.</p>
+        </aside>
+      </section>
+
       <section id="lc-match" data-visibility="uncounted" data-background-color="#031202">
         <p class="eyebrow">Narrowband matching</p>
         <h2>50 Ω without a 50 Ω resistor</h2>
@@ -2767,6 +2773,8 @@
       // a clone, not <use>: that draws unstyled while the original's slide is hidden
       const frontend = document.getElementById('vna-frontend').cloneNode(true);
       frontend.removeAttribute('id');
+      frontend.querySelectorAll('[marker-end]').forEach(el =>      // the arrowheads of the slide it goes to
+        el.setAttribute('marker-end', el.getAttribute('marker-end').replace('#err-', '#err-real-')));
       document.querySelector('[data-err="frontend"]').append(frontend);
 
       // knob(d): d clicks of the frequency knob, for the slides that have their own frequency; used by onMidi below
